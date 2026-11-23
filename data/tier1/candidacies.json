@@ -1,0 +1,62 @@
+[
+  {
+    "candidacy_id": "cand-bp-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-bhupendra-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-ac41-inc-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-160",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-jm-2022",
+    "election_id": "elec-vs-2022-ac11",
+    "person_id": "p-jignesh-mevani",
+    "party_id": "party-inc",
+    "constituency_id": "ac-11",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-gt-2024",
+    "election_id": "elec-ls-2024-banaskantha",
+    "person_id": "p-geniben-thakor",
+    "party_id": "party-inc",
+    "constituency_id": "pc-banaskantha",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-as-2024",
+    "election_id": "elec-ls-2024-gandhinagar",
+    "person_id": "p-amit-shah",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-gandhinagar",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-md-2024",
+    "election_id": "elec-ls-2024-surat",
+    "person_id": "p-mukesh-dalal",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-surat",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  }
+]

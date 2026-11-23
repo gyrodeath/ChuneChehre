@@ -1,0 +1,32 @@
+[
+  {
+    "log_id": "log-001",
+    "target_table": "admin_unit",
+    "target_id": "dist-vav-tharad",
+    "change_type": "create",
+    "old_value": null,
+    "new_value": {
+      "name_en": "Vav-Tharad",
+      "unit_type": "district",
+      "effective_date": "2025-10-02"
+    },
+    "changed_by": "00000000-0000-0000-0000-000000000001",
+    "changed_at": "2025-10-02T00:00:00Z",
+    "reason": "Official incorporation of 34th Gujarat district pursuant to Revenue Department notification"
+  },
+  {
+    "log_id": "log-002",
+    "target_table": "legal_case",
+    "target_id": "case-jm-001",
+    "change_type": "update",
+    "old_value": {
+      "current_status": "convicted"
+    },
+    "new_value": {
+      "current_status": "acquitted"
+    },
+    "changed_by": "00000000-0000-0000-0000-000000000001",
+    "changed_at": "2026-11-23T10:00:00Z",
+    "reason": "Updated to reflect Sessions Court appellate acquittal order in accordance with Principle 3"
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "election_id": "elec-vs-2022-ac41",
+    "state_code": "GJ",
+    "election_type": "vidhan_sabha",
+    "constituency_id": "ac-41",
+    "election_year": 2022,
+    "polling_date": "2022-12-05",
+    "counting_date": "2022-12-08",
+    "total_voters": 418436,
+    "total_votes_polled": 247055,
+    "nota_votes": 3848,
+    "turnout_pct": 59.04,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "election_id": "elec-vs-2022-ac11",
+    "state_code": "GJ",
+    "election_type": "vidhan_sabha",
+    "constituency_id": "ac-11",
+    "election_year": 2022,
+    "polling_date": "2022-12-05",
+    "counting_date": "2022-12-08",
+    "total_voters": 290884,
+    "total_votes_polled": 192840,
+    "nota_votes": 2130,
+    "turnout_pct": 66.29,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "election_id": "elec-ls-2024-banaskantha",
+    "state_code": "GJ",
+    "election_type": "lok_sabha",
+    "constituency_id": "pc-banaskantha",
+    "election_year": 2024,
+    "polling_date": "2024-05-07",
+    "counting_date": "2024-06-04",
+    "total_voters": 1927840,
+    "total_votes_polled": 1335800,
+    "nota_votes": 11420,
+    "turnout_pct": 69.29,
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "election_id": "elec-ls-2024-gandhinagar",
+    "state_code": "GJ",
+    "election_type": "lok_sabha",
+    "constituency_id": "pc-gandhinagar",
+    "election_year": 2024,
+    "polling_date": "2024-05-07",
+    "counting_date": "2024-06-04",
+    "total_voters": 2154000,
+    "total_votes_polled": 1289000,
+    "nota_votes": 12400,
+    "turnout_pct": 59.84,
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "election_id": "elec-ls-2024-surat",
+    "state_code": "GJ",
+    "election_type": "lok_sabha",
+    "constituency_id": "pc-surat",
+    "election_year": 2024,
+    "polling_date": "2024-05-07",
+    "counting_date": "2024-06-04",
+    "total_voters": 1750000,
+    "total_votes_polled": 0,
+    "nota_votes": 0,
+    "turnout_pct": 0,
+    "source_id": "src-eci-results-2024"
+  }
+]

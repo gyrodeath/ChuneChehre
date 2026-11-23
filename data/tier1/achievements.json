@@ -1,0 +1,44 @@
+[
+  {
+    "achievement_id": "ach-bp-001",
+    "person_id": "p-bhupendra-patel",
+    "title_en": "Implementation of Gujarat Semiconductor Policy 2022-2027",
+    "title_gu": "ગુજરાત સેમિકન્ડક્ટર નીતિ ૨૦૨૨-૨૦૨૭ નો અમલ",
+    "title_hi": "गुजरात सेमीकंडक्टर नीति 2022-2027 का क्रियान्वयन",
+    "description_en": "Notified India’s first dedicated state semiconductor policy, securing high-tech facility approvals in Dholera Special Investment Region (SIR) with audited capital outlays.",
+    "description_gu": "ધોલેરા વિશેષ રોકાણ ક્ષેત્રમાં અદ્યતન ફેસિલિટીઓને મંજૂરી આપતી ભારતની પ્રથમ સમર્પિત રાજ્ય સેમિકન્ડક્ટર નીતિ જાહેર કરી.",
+    "description_hi": "धोलेरा विशेष निवेश क्षेत्र में उच्च तकनीक सुविधाओं को मंजूरी देने वाली भारत की पहली समर्पित राज्य सेमीकंडक्टर नीति अधिसूचित की।",
+    "date_from": "2022-07-27",
+    "date_to": "2024-03-31",
+    "verification_status": "approved",
+    "source_id": "src-gla-official"
+  },
+  {
+    "achievement_id": "ach-gt-001",
+    "person_id": "p-geniben-thakor",
+    "title_en": "Suigam-Vav Canal Water Expansion and Farmer Relief Interventions",
+    "title_gu": "સુઈગામ-વાવ કેનાલ પાણી વિસ્તરણ અને ખેડૂત સહાય પહેલ",
+    "title_hi": "सुईगाम-वाव नहर जल विस्तार और किसान राहत पहल",
+    "description_en": "Secured state budgetary sanctions in the Gujarat Assembly for branch canal dredging and emergency tail-end irrigation supply across 38 drought-prone border villages in Banaskantha.",
+    "description_gu": "બનાસકાંઠાના સરહદી ૩૮ દુષ્કાળગ્રસ્ત ગામોમાં શાખા નહેર અને સિંચાઈ પુરવઠા માટે વિધાનસભામાં બજેટ મંજૂરી અપાવી.",
+    "description_hi": "बनासकांठा के 38 सूखाग्रस्त सीमावर्ती गांवों में शाखा नहर और सिंचाई आपूर्ति हेतु विधानसभा में बजट स्वीकृति दिलाई।",
+    "date_from": "2019-03-01",
+    "date_to": "2023-06-30",
+    "verification_status": "approved",
+    "source_id": "src-gla-official"
+  },
+  {
+    "achievement_id": "ach-as-001",
+    "person_id": "p-amit-shah",
+    "title_en": "Gandhinagar Lok Sabha Smart Village and Solarization Program",
+    "title_gu": "ગાંધીનગર લોકસભા સ્માર્ટ વિલેજ અને સૌર ઊર્જા કાર્યક્રમ",
+    "title_hi": "गांधीनगर लोकसभा स्मार्ट विलेज एवं सौर ऊर्जा कार्यक्रम",
+    "description_en": "Oversaw 98.4% utilization of allocated MPLADS funds for rooftop solar installations in primary health centres and village lake rejuvenation projects.",
+    "description_gu": "પ્રાથમિક આરોગ્ય કેન્દ્રોમાં સોલાર રૂફટોપ અને ગ્રામ્ય તળાવોના પુનર્જીવન માટે ફાળવાયેલી MPLADS ગ્રાન્ટનો ૯૮.૪% ઉપયોગ સુનિશ્ચિત કર્યો.",
+    "description_hi": "प्राथमिक स्वास्थ्य केंद्रों में सौर ऊर्जा और ग्राम तालाबों के जीर्णोद्धार हेतु आवंटित MPLADS निधि का 98.4% उपयोग सुनिश्चित किया।",
+    "date_from": "2019-06-01",
+    "date_to": "2024-03-31",
+    "verification_status": "approved",
+    "source_id": "src-mplads-portal"
+  }
+]

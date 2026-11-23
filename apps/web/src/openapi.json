@@ -1,0 +1,138 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા) API",
+    "description": "Non-partisan public-information API for Gujarat's elected representatives. Strictly source-backed, public-role only, equal-treatment.",
+    "version": "1.0.0",
+    "contact": {
+      "name": "ChuneChehre Data Governance Desk",
+      "url": "https://chunechehre.in/methodology"
+    },
+    "license": {
+      "name": "Open Database License (ODbL) / CC-BY-4.0",
+      "url": "https://creativecommons.org/licenses/by/4.0/"
+    }
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development / test server"
+    },
+    {
+      "url": "https://api.chunechehre.in",
+      "description": "Production edge API (AWS ap-south-1 Mumbai)"
+    }
+  ],
+  "paths": {
+    "/api/v1/locate": {
+      "get": {
+        "summary": "Locate Your Sevak (Representation Ladder)",
+        "description": "Returns the stacked representation ladder from local body/Gram Panchayat up to Union Cabinet/PM based on district/taluka/village dropdowns, PIN code, or client-side coordinates.",
+        "parameters": [
+          { "name": "constituencyId", "in": "query", "schema": { "type": "string" }, "description": "Vidhan Sabha or Lok Sabha constituency ID" },
+          { "name": "districtId", "in": "query", "schema": { "type": "string" }, "description": "District administrative unit ID" },
+          { "name": "talukaId", "in": "query", "schema": { "type": "string" }, "description": "Taluka administrative unit ID" },
+          { "name": "pincode", "in": "query", "schema": { "type": "string" }, "description": "Indian 6-digit postal PIN code (triggers disambiguation if overlapping)" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Representation ladder with explicit coverage badges and boundary delimitation metadata."
+          }
+        }
+      }
+    },
+    "/api/v1/politicians": {
+      "get": {
+        "summary": "Directory of Elected Representatives",
+        "description": "Browse and filter politicians across ruling, opposition, independent, and former members with equal treatment and multi-script search.",
+        "parameters": [
+          { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Search query in Gujarati, Devanagari, or Latin script" },
+          { "name": "level", "in": "query", "schema": { "type": "string" } },
+          { "name": "partyId", "in": "query", "schema": { "type": "string" } },
+          { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } },
+          { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
+        ],
+        "responses": {
+          "200": { "description": "Paginated list of politicians sorted neutrally/alphabetically." }
+        }
+      }
+    },
+    "/api/v1/politicians/{id}": {
+      "get": {
+        "summary": "Politician Full Profile",
+        "description": "Detailed dossier containing 3-script names, party history, offices held, Form 26 statutory affidavits over time, legal cases (status taxonomy, 2-person verified), achievements (source-backed), and legislative activity.",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Complete politician dossier." },
+          "404": { "description": "Politician not found." }
+        }
+      }
+    },
+    "/api/v1/constituencies": {
+      "get": {
+        "summary": "List Constituencies",
+        "description": "Returns 182 Vidhan Sabha ACs and 26 Lok Sabha PCs with reservation status and parent links.",
+        "parameters": [
+          { "name": "level", "in": "query", "schema": { "type": "string", "enum": ["vidhan_sabha", "lok_sabha"] } },
+          { "name": "districtId", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "List of constituencies." }
+        }
+      }
+    },
+    "/api/v1/elections": {
+      "get": {
+        "summary": "Elections in Region",
+        "description": "Past and upcoming official election schedules and candidate results. Silence-period compliant.",
+        "parameters": [
+          { "name": "constituencyId", "in": "query", "schema": { "type": "string" } }
+        ],
+        "responses": {
+          "200": { "description": "Election event with candidate rank, votes, margin, NOTA, and turncoat flags." }
+        }
+      }
+    },
+    "/api/v1/corrections": {
+      "post": {
+        "summary": "Submit Correction / Source / Right of Reply",
+        "description": "Public channel for citizens to report factual errors with sources, and for politicians/representatives to submit a right-of-reply.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["target_table", "target_id", "submission_type", "message"],
+                "properties": {
+                  "target_table": { "type": "string" },
+                  "target_id": { "type": "string" },
+                  "submission_type": { "type": "string", "enum": ["error_report", "source_submission", "right_of_reply"] },
+                  "message": { "type": "string" },
+                  "submitted_by": { "type": "string" },
+                  "contact_email": { "type": "string" },
+                  "reply_text": { "type": "string" },
+                  "reply_evidence_url": { "type": "string" }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "Correction received and queued for editorial review." }
+        }
+      }
+    },
+    "/api/v1/changelog": {
+      "get": {
+        "summary": "Public Change Log",
+        "description": "Immutable public audit log of all data modifications with reasons.",
+        "responses": {
+          "200": { "description": "List of recent public changes." }
+        }
+      }
+    }
+  }
+}

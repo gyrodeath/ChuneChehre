@@ -1,0 +1,12 @@
+node_modules
+.DS_Store
+dist
+.next
+out
+*.log
+.env.local
+.env.*.local
+coverage
+.terraform
+*.tfstate
+*.tfstate.backup

@@ -1,0 +1,123 @@
+[
+  {
+    "source_id": "src-eci-results-2022",
+    "source_type": "eci",
+    "name": "Election Commission of India - Gujarat Vidhan Sabha General Election 2022 Statistical Report",
+    "url": "https://results.eci.gov.in/ResultAcGenDec2022/partywiseresult-S06.htm",
+    "retrieval_date": "2026-11-20",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": "https://web.archive.org/web/20221208/results.eci.gov.in",
+    "notes": "Official gazetted statistical outcome of 15th Gujarat Legislative Assembly"
+  },
+  {
+    "source_id": "src-eci-results-2024",
+    "source_type": "eci",
+    "name": "Election Commission of India - General Election to Parliamentary Constituencies 2024 Results",
+    "url": "https://results.eci.gov.in/PcResultGenJune2024/partywiseresult-S06.htm",
+    "retrieval_date": "2026-11-20",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": "https://web.archive.org/web/20240605/results.eci.gov.in",
+    "notes": "Certified 26 Lok Sabha constituency counts in Gujarat"
+  },
+  {
+    "source_id": "src-affidavit-archive",
+    "source_type": "affidavit",
+    "name": "ECI Candidate Nomination Affidavit Portal (Form 26 Archive)",
+    "url": "https://affidavitarchive.nic.in/",
+    "retrieval_date": "2026-11-20",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Statutory disclosures under Section 33A of Representation of the People Act, 1951"
+  },
+  {
+    "source_id": "src-gla-official",
+    "source_type": "legislative_record",
+    "name": "Gujarat Legislative Assembly (ગુજરાત વિધાનસભા) Official Portal",
+    "url": "https://gla.gujarat.gov.in/members.html",
+    "retrieval_date": "2026-11-21",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official membership roster, portfolios, and legislative proceedings"
+  },
+  {
+    "source_id": "src-sansad-in",
+    "source_type": "legislative_record",
+    "name": "Parliament of India (Digital Sansad Portal)",
+    "url": "https://sansad.in/ls/members",
+    "retrieval_date": "2026-11-21",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official Lok Sabha and Rajya Sabha attendance and debates"
+  },
+  {
+    "source_id": "src-rajyasabha-nic",
+    "source_type": "legislative_record",
+    "name": "Rajya Sabha Secretariat - Statewise Member Directory",
+    "url": "https://rajyasabha.nic.in/Members/StatewiseList",
+    "retrieval_date": "2026-11-21",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official 11 Rajya Sabha seats for Gujarat"
+  },
+  {
+    "source_id": "src-tcpd-lokdhaba",
+    "source_type": "adr",
+    "name": "Trivedi Centre for Political Data (TCPD), Ashoka University - LokDhaba Gujarat Dataset",
+    "url": "https://lokdhaba.ashoka.edu.in/",
+    "retrieval_date": "2026-11-22",
+    "confidence_tag": "Credible media",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Cleaned candidate-level longitudinal data from 1962-present with citations"
+  },
+  {
+    "source_id": "src-vav-tharad-gazette",
+    "source_type": "gazette",
+    "name": "Government of Gujarat Revenue Department Gazette Extraordinary - Creation of Vav-Tharad 34th District",
+    "url": "https://vavtharad.nic.in/",
+    "retrieval_date": "2026-11-22",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Notification dated September 24, 2025; effective October 2, 2025"
+  },
+  {
+    "source_id": "src-ecourts-portal",
+    "source_type": "court_record",
+    "name": "eCourts National Judicial Data Grid (NJDG)",
+    "url": "https://services.ecourts.gov.in/",
+    "retrieval_date": "2026-11-22",
+    "confidence_tag": "Court record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified court docket status records"
+  },
+  {
+    "source_id": "src-gujarat-hc",
+    "source_type": "court_record",
+    "name": "High Court of Gujarat - Certified Orders & Judgments Repository",
+    "url": "https://gujarathighcourt.nic.in/",
+    "retrieval_date": "2026-11-22",
+    "confidence_tag": "Court record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "High Court rulings and quashing orders"
+  },
+  {
+    "source_id": "src-mplads-portal",
+    "source_type": "mplads",
+    "name": "Ministry of Statistics & Programme Implementation - MPLADS Portal",
+    "url": "https://mplads.gov.in/",
+    "retrieval_date": "2026-11-22",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official MP Local Area Development Scheme expenditure data"
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "activity_id": "leg-bp-01",
+    "person_id": "p-bhupendra-patel",
+    "activity_type": "attendance",
+    "session": "15th Gujarat Legislative Assembly (2022-2024)",
+    "date": "2024-03-29",
+    "detail": {
+      "total_sittings": 58,
+      "sittings_attended": 57,
+      "attendance_pct": 98.2,
+      "bills_piloted": 14
+    },
+    "source_id": "src-gla-official"
+  },
+  {
+    "activity_id": "leg-jm-01",
+    "person_id": "p-jignesh-mevani",
+    "activity_type": "debate",
+    "session": "15th Gujarat Legislative Assembly (2022-2024)",
+    "date": "2024-03-15",
+    "detail": {
+      "total_sittings": 58,
+      "sittings_attended": 52,
+      "attendance_pct": 89.6,
+      "questions_raised": 42,
+      "special_mentions": 11
+    },
+    "source_id": "src-gla-official"
+  },
+  {
+    "activity_id": "leg-as-01",
+    "person_id": "p-amit-shah",
+    "activity_type": "mplads",
+    "session": "17th Lok Sabha (2019-2024)",
+    "date": "2024-03-31",
+    "detail": {
+      "allocated_inr": 170000000,
+      "sanctioned_inr": 168200000,
+      "utilized_pct": 98.9,
+      "key_sectors": [
+        "Rural water supply",
+        "Health clinics",
+        "Road lighting"
+      ]
+    },
+    "source_id": "src-mplads-portal"
+  }
+]

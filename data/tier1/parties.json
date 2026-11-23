@@ -1,0 +1,67 @@
+[
+  {
+    "party_id": "party-bjp",
+    "name_en": "Bharatiya Janata Party",
+    "name_gu": "ભારતીય જનતા પાર્ટી",
+    "name_hi": "भारतीय जनता पार्टी",
+    "abbreviation": "BJP",
+    "founded_year": 1980,
+    "official_symbol_url": "/symbols/bjp.svg",
+    "is_national": true,
+    "is_state": true,
+    "is_registered": true,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "party_id": "party-inc",
+    "name_en": "Indian National Congress",
+    "name_gu": "ભારતીય રાષ્ટ્રીય કોંગ્રેસ",
+    "name_hi": "भारतीय राष्ट्रीय कांग्रेस",
+    "abbreviation": "INC",
+    "founded_year": 1885,
+    "official_symbol_url": "/symbols/inc.svg",
+    "is_national": true,
+    "is_state": true,
+    "is_registered": true,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "party_id": "party-aap",
+    "name_en": "Aam Aadmi Party",
+    "name_gu": "આમ આદમી પાર્ટી",
+    "name_hi": "आम आदमी पार्टी",
+    "abbreviation": "AAP",
+    "founded_year": 2012,
+    "official_symbol_url": "/symbols/aap.svg",
+    "is_national": true,
+    "is_state": true,
+    "is_registered": true,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "party_id": "party-sp",
+    "name_en": "Samajwadi Party",
+    "name_gu": "સમાજવાદી પાર્ટી",
+    "name_hi": "समाजवादी पार्टी",
+    "abbreviation": "SP",
+    "founded_year": 1992,
+    "official_symbol_url": "/symbols/sp.svg",
+    "is_national": false,
+    "is_state": true,
+    "is_registered": true,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "party_id": "party-ind",
+    "name_en": "Independent",
+    "name_gu": "અપક્ષ",
+    "name_hi": "निर्दलीय",
+    "abbreviation": "IND",
+    "founded_year": 1952,
+    "official_symbol_url": "/symbols/ind.svg",
+    "is_national": false,
+    "is_state": false,
+    "is_registered": false,
+    "source_id": "src-eci-results-2022"
+  }
+]

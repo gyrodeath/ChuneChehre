@@ -1,0 +1,110 @@
+[
+  {
+    "affidavit_id": "aff-bp-2022",
+    "person_id": "p-bhupendra-patel",
+    "election_id": "elec-vs-2022-ac41",
+    "declared_assets": {
+      "movable_inr": 36340000,
+      "immovable_inr": 45890000,
+      "total_inr": 82230000,
+      "formatted_total": "₹8.22 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 0,
+      "formatted_total": "Nil"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 2845000,
+      "spouse_inr": 1240000
+    },
+    "education_level": "Diploma in Civil Engineering",
+    "education_detail": "Government Polytechnic, Ahmedabad (1981)",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/BhupendraPatel_2022.pdf",
+    "filed_date": "2022-11-16",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-jm-2022",
+    "person_id": "p-jignesh-mevani",
+    "election_id": "elec-vs-2022-ac11",
+    "declared_assets": {
+      "movable_inr": 1215000,
+      "immovable_inr": 0,
+      "total_inr": 1215000,
+      "formatted_total": "₹12.15 Lakh"
+    },
+    "declared_liabilities": {
+      "total_inr": 0,
+      "formatted_total": "Nil"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 380000
+    },
+    "education_level": "LL.B. (Bachelor of Laws)",
+    "education_detail": "D.T. Law College, Gujarat University (2007)",
+    "declared_cases": [
+      {
+        "offence": "Public assembly and protest matters",
+        "court": "Chief Judicial Magistrate, Mehsana",
+        "status": "Bail granted, matter sub-judice"
+      }
+    ],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/JigneshMevani_2022.pdf",
+    "filed_date": "2022-11-17",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-gt-2024",
+    "person_id": "p-geniben-thakor",
+    "election_id": "elec-ls-2024-banaskantha",
+    "declared_assets": {
+      "movable_inr": 2150000,
+      "immovable_inr": 8900000,
+      "total_inr": 11050000,
+      "formatted_total": "₹1.10 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1450000,
+      "formatted_total": "₹14.5 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2022-23",
+      "self_inr": 720000
+    },
+    "education_level": "Senior Secondary (12th Standard)",
+    "education_detail": "Gujarat Secondary and Higher Secondary Education Board",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/GenibenThakor_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-as-2024",
+    "person_id": "p-amit-shah",
+    "election_id": "elec-ls-2024-gandhinagar",
+    "declared_assets": {
+      "movable_inr": 204300000,
+      "immovable_inr": 161000000,
+      "total_inr": 365300000,
+      "formatted_total": "₹36.53 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 15700000,
+      "formatted_total": "₹1.57 Crore"
+    },
+    "declared_income": {
+      "financial_year": "2022-23",
+      "self_inr": 7540000,
+      "spouse_inr": 14200000
+    },
+    "education_level": "B.Sc. (2nd Year - Biochemistry)",
+    "education_detail": "CU Shah Science College, Ahmedabad (1983)",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/AmitShah_2024.pdf",
+    "filed_date": "2024-04-19",
+    "source_id": "src-affidavit-archive"
+  }
+]

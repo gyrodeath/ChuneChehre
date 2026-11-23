@@ -1,0 +1,108 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "state_code": "GJ",
+    "name": "Gujarat Administrative & Delimitation Boundaries",
+    "valid_from": "2025-10-02",
+    "gazette_reference": "Gujarat Revenue Dept Gazette Extraordinary Dt 2025-09-24 (Vav-Tharad 34th District)",
+    "delimitation_order": "Delimitation of Parliamentary and Assembly Constituencies Order, 2008",
+    "last_updated": "2025-10-02",
+    "total_districts": 34,
+    "total_vidhan_sabha_seats": 182,
+    "total_lok_sabha_seats": 26
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "ac-41",
+      "properties": {
+        "constituency_id": "ac-41",
+        "name_en": "Ghatlodia",
+        "name_gu": "ઘાટલોડિયા",
+        "district": "dist-ahmedabad",
+        "center": [72.5342, 23.0722]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.51, 23.05],
+            [72.56, 23.05],
+            [72.56, 23.09],
+            [72.51, 23.09],
+            [72.51, 23.05]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ac-11",
+      "properties": {
+        "constituency_id": "ac-11",
+        "name_en": "Vadgam",
+        "name_gu": "વડગામ",
+        "district": "dist-banaskantha",
+        "center": [72.4842, 24.0822]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.45, 24.05],
+            [72.52, 24.05],
+            [72.52, 24.12],
+            [72.45, 24.12],
+            [72.45, 24.05]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ac-8",
+      "properties": {
+        "constituency_id": "ac-8",
+        "name_en": "Tharad",
+        "name_gu": "થરાદ",
+        "district": "dist-vav-tharad",
+        "center": [71.6242, 24.3922]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [71.55, 24.32],
+            [71.70, 24.32],
+            [71.70, 24.45],
+            [71.55, 24.45],
+            [71.55, 24.32]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "ac-7",
+      "properties": {
+        "constituency_id": "ac-7",
+        "name_en": "Vav",
+        "name_gu": "વાવ",
+        "district": "dist-vav-tharad",
+        "center": [71.4242, 24.3522]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [71.30, 24.25],
+            [71.50, 24.25],
+            [71.50, 24.42],
+            [71.30, 24.42],
+            [71.30, 24.25]
+          ]
+        ]
+      }
+    }
+  ]
+}

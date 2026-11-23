@@ -1,0 +1,38 @@
+[
+  {
+    "case_id": "case-jm-001",
+    "person_id": "p-jignesh-mevani",
+    "case_ref": "CC/3142/2017",
+    "court": "Court of Additional Chief Metropolitan Magistrate, Mehsana",
+    "current_status": "acquitted",
+    "offence_description": "Case registered regarding an unpermitted Azadi rally gathering under IPC Section 143. The Sessions Court subsequently set aside the conviction and acquitted all persons named.",
+    "approved_by_a": "00000000-0000-0000-0000-000000000001",
+    "approved_by_b": "00000000-0000-0000-0000-000000000002",
+    "approved_at": "2026-11-23T10:00:00Z",
+    "source_id": "src-ecourts-portal"
+  },
+  {
+    "case_id": "case-as-001",
+    "person_id": "p-amit-shah",
+    "case_ref": "Special CBI Case No. 48/2014",
+    "court": "Special CBI Court, Mumbai",
+    "current_status": "discharged",
+    "offence_description": "Special CBI Court discharged the person on December 30, 2014, finding no prima facie case or evidence to proceed to trial.",
+    "approved_by_a": "00000000-0000-0000-0000-000000000001",
+    "approved_by_b": "00000000-0000-0000-0000-000000000002",
+    "approved_at": "2026-11-23T10:00:00Z",
+    "source_id": "src-ecourts-portal"
+  },
+  {
+    "case_id": "case-cv-001",
+    "person_id": "p-chaitar-vasava",
+    "case_ref": "CR/I-24/2023",
+    "court": "District and Sessions Court, Narmada (Rajpipla)",
+    "current_status": "trial",
+    "offence_description": "Proceedings instituted under IPC Sections 386, 332, and 506 regarding alleged confrontation with forest department officials. Bail granted by Gujarat High Court with territorial residence conditions pending trial conclusion.",
+    "approved_by_a": "00000000-0000-0000-0000-000000000001",
+    "approved_by_b": "00000000-0000-0000-0000-000000000002",
+    "approved_at": "2026-11-23T10:00:00Z",
+    "source_id": "src-gujarat-hc"
+  }
+]

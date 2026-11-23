@@ -1,0 +1,65 @@
+[
+  {
+    "pincode": "380061",
+    "locality": "Ghatlodia / Memnagar",
+    "district": "dist-ahmedabad",
+    "constituencies": [
+      { "id": "ac-41", "name_en": "Ghatlodia", "name_gu": "ઘાટલોડિયા", "notes": "Covers western portion of Ghatlodia" },
+      { "id": "ac-45", "name_en": "Naranpura", "name_gu": "નારણપુરા", "notes": "Covers eastern border area" }
+    ],
+    "requires_disambiguation": true,
+    "disambiguation_prompt_en": "PIN code 380061 spans two assembly constituencies. Please select your exact locality or ward:",
+    "disambiguation_prompt_gu": "પિન કોડ 380061 બે વિધાનસભા મતવિસ્તારોમાં આવે છે. કૃપા કરીને તમારી ચોક્કસ વિસ્તાર અથવા વોર્ડ પસંદ કરો:"
+  },
+  {
+    "pincode": "385535",
+    "locality": "Tharad",
+    "district": "dist-vav-tharad",
+    "constituencies": [
+      { "id": "ac-8", "name_en": "Tharad", "name_gu": "થરાદ", "notes": "Primary town area" }
+    ],
+    "requires_disambiguation": false
+  },
+  {
+    "pincode": "385575",
+    "locality": "Vav",
+    "district": "dist-vav-tharad",
+    "constituencies": [
+      { "id": "ac-7", "name_en": "Vav", "name_gu": "વાવ", "notes": "Vav town & border villages" }
+    ],
+    "requires_disambiguation": false
+  },
+  {
+    "pincode": "385210",
+    "locality": "Vadgam",
+    "district": "dist-banaskantha",
+    "constituencies": [
+      { "id": "ac-11", "name_en": "Vadgam", "name_gu": "વડગામ", "notes": "Vadgam SC reserved seat" }
+    ],
+    "requires_disambiguation": false
+  },
+  {
+    "pincode": "382010",
+    "locality": "Gandhinagar Sector 1-15",
+    "district": "dist-gandhinagar",
+    "constituencies": [
+      { "id": "ac-36", "name_en": "Gandhinagar North", "name_gu": "ગાંધીનગર ઉત્તર", "notes": "Sectors 1-15" },
+      { "id": "ac-35", "name_en": "Gandhinagar South", "name_gu": "ગાંધીનગર દક્ષિણ", "notes": "Sectors 16-30 & Kudasan" }
+    ],
+    "requires_disambiguation": true,
+    "disambiguation_prompt_en": "PIN code 382010 spans both Gandhinagar North and South. Please choose your sector:",
+    "disambiguation_prompt_gu": "પિન કોડ 382010 ગાંધીનગર ઉત્તર અને દક્ષિણ બંનેમાં ફેલાયેલ છે. કૃપા કરીને તમારું સેક્ટર પસંદ કરો:"
+  },
+  {
+    "pincode": "395003",
+    "locality": "Surat Varachha / Central",
+    "district": "dist-surat",
+    "constituencies": [
+      { "id": "ac-161", "name_en": "Varachha Road", "name_gu": "વરાછા રોડ" },
+      { "id": "ac-162", "name_en": "Karanj", "name_gu": "કારંજ" }
+    ],
+    "requires_disambiguation": true,
+    "disambiguation_prompt_en": "PIN code 395003 spans Varachha Road and Karanj constituencies. Please specify:",
+    "disambiguation_prompt_gu": "પિન કોડ 395003 વરાછા રોડ અને કારંજ બંનેમાં આવે છે. કૃપા કરીને પસંદ કરો:"
+  }
+]

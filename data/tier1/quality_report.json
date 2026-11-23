@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-23T20:37:56.666Z",
+  "metrics": {
+    "total_sources": 11,
+    "total_politicians_indexed": 185,
+    "total_vidhan_sabha_seats": 182,
+    "total_lok_sabha_seats": 26,
+    "total_districts": 34,
+    "total_legal_cases_tracked": 3,
+    "total_achievements_verified": 3,
+    "affidavits_parsed": 4
+  },
+  "checks": [
+    {
+      "name": "Principle 1: Source Schema & Taxonomy Validation",
+      "total_sources": 11,
+      "valid": true,
+      "failures": 0
+    },
+    {
+      "name": "Principle 1: Mandatory Source Traceability (No source, no publication)",
+      "missing_sources": 0,
+      "valid": true
+    },
+    {
+      "name": "Principle 5: Public-Role Privacy Audit (Zero Aadhaar, PAN, phone, home address)",
+      "breaches_found": 0,
+      "valid": true
+    },
+    {
+      "name": "Principle 3: Legal Status Taxonomy & Dual-Reviewer Gate",
+      "total_cases": 3,
+      "invalid_cases": 0,
+      "valid": true
+    },
+    {
+      "name": "Gujarat Context: 182 Vidhan Sabha ACs + 26 Lok Sabha PCs + 34 Districts",
+      "vidhan_sabha_seats": 182,
+      "lok_sabha_seats": 26,
+      "districts_count": 34,
+      "vav_tharad_notified": true,
+      "valid": true
+    }
+  ],
+  "status": "PASSED"
+}

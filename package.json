@@ -1,0 +1,27 @@
+{
+  "name": "chunechehre",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા) - Non-partisan civic information platform for Gujarat's elected representatives",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*",
+    "services/*"
+  ],
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:quality": "node services/ingestion/src/data_quality_report.js",
+    "ingest:tier1": "node services/ingestion/src/ingest_tier1.js",
+    "search:index": "node packages/search/src/indexer.js"
+  },
+  "keywords": [
+    "civic-tech",
+    "gujarat",
+    "elections",
+    "transparency",
+    "public-interest"
+  ],
+  "author": "ChuneChehre Project",
+  "license": "AGPL-3.0-or-later"
+}
