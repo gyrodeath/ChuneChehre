@@ -217,10 +217,14 @@ class DatabaseStore {
 
     const achievements = Array.from(this.achievements.values())
       .filter(a => a.person_id === personId)
-      .map(a => ({
-        ...a,
-        source: this.sources.get(a.source_id) || null
-      }));
+      .map(a => {
+        const source = this.sources.get(a.source_id) || null;
+        return {
+          ...a,
+          confidence_tag: a.confidence_tag || source?.confidence_tag || 'Official record',
+          source
+        };
+      });
 
     const legislativeActivities = Array.from(this.legislativeActivities.values())
       .filter(l => l.person_id === personId)

@@ -1,0 +1,445 @@
+// ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)
+// Comprehensive User Acceptance Testing (UAT) Suite
+// Tests all User Journeys, Core Principles, Security Headers, Edge Cases, and Regulatory Compliance
+
+import { test, describe } from 'node:test';
+import assert from 'node:assert';
+import { Readable } from 'node:stream';
+import { db } from '@chunechehre/database';
+import { MultiScriptSearchEngine } from '@chunechehre/search';
+import { auditDataMinimization } from '@chunechehre/core';
+import { requestHandler } from '../apps/web/src/server.js';
+
+// Helper to simulate HTTP requests against requestHandler
+function apiCall({ url, method = 'GET', body = null }) {
+  return new Promise((resolve) => {
+    const headers = {};
+    let responseBody = '';
+    let statusCode = 200;
+
+    const mockRes = {
+      setHeader(name, val) {
+        headers[name.toLowerCase()] = val;
+      },
+      writeHead(code, head) {
+        statusCode = code;
+        if (head) {
+          Object.entries(head).forEach(([k, v]) => { headers[k.toLowerCase()] = v; });
+        }
+      },
+      end(chunk) {
+        if (chunk) responseBody += chunk;
+        let parsed = null;
+        try {
+          parsed = JSON.parse(responseBody);
+        } catch {
+          parsed = responseBody;
+        }
+        resolve({
+          status: statusCode,
+          headers,
+          body: parsed,
+          rawBody: responseBody
+        });
+      }
+    };
+
+    let reqObj;
+    if (body) {
+      const dataStr = typeof body === 'string' ? body : JSON.stringify(body);
+      reqObj = Readable.from([dataStr]);
+      reqObj.url = url;
+      reqObj.method = method;
+      reqObj.headers = { 'content-type': 'application/json' };
+    } else {
+      reqObj = {
+        url,
+        method,
+        headers: {},
+        on(event, cb) {
+          if (event === 'end') cb();
+          return this;
+        }
+      };
+    }
+
+    requestHandler(reqObj, mockRes);
+  });
+}
+
+describe('ChuneChehre Comprehensive User Acceptance Testing (UAT)', () => {
+  // =========================================================================
+  // UAT-01: Citizen Locates Sevak via Administrative Dropdowns (F1 Mode A)
+  // =========================================================================
+  test('UAT-01: Citizen selects District -> Constituency (Ghatlodia AC 41)', async () => {
+    const res = await apiCall({ url: '/api/v1/locate?constituencyId=ac-41&localBodyId=mc-amc&wardId=ward-amc-01' });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.status, 'success');
+
+    const ladder = res.body.ladder;
+    assert(Array.isArray(ladder), 'Must return representation ladder array');
+    assert(ladder.length >= 5, 'Must have at least 5 tiers/levels in ladder');
+
+    // 1. Tier 1: Chief Minister
+    const cm = ladder.find(l => l.level === 'chief_minister');
+    assert(cm, 'CM level must be present');
+    assert.strictEqual(cm.status, 'available');
+    assert.strictEqual(cm.representative.canonical_name_en, 'Bhupendra Patel');
+    assert.strictEqual(cm.coverage_badge, '100% Official Verified');
+
+    // 2. Tier 1: Lok Sabha MP
+    const mp = ladder.find(l => l.level === 'lok_sabha');
+    assert(mp, 'MP level must be present');
+    assert.strictEqual(mp.representative.canonical_name_en, 'Amit Shah');
+    assert.strictEqual(mp.constituency.name_en, 'Gandhinagar');
+
+    // 3. Tier 1: Vidhan Sabha MLA
+    const mla = ladder.find(l => l.level === 'vidhan_sabha');
+    assert(mla, 'MLA level must be present');
+    assert.strictEqual(mla.representative.canonical_name_en, 'Bhupendra Patel');
+    assert.strictEqual(mla.constituency.name_en, 'Ghatlodia');
+
+    // 4. Tier 2: Municipal Corporation (AMC Ghatlodia Ward 1)
+    const mc = ladder.find(l => l.level === 'municipal_corp');
+    assert(mc, 'MC level must be present');
+    assert.strictEqual(mc.status, 'available');
+    assert.strictEqual(mc.mayor.canonical_name_en, 'Pratibha Jain');
+    assert.strictEqual(mc.corporators.length, 4, 'Must return 4 corporators for the ward');
+
+    // Verify 50% reservation for women in ward
+    const femaleCorporators = mc.corporators.filter(c => c.gender === 'F');
+    assert.strictEqual(femaleCorporators.length, 2, 'Must have exactly 2 female corporators (50% reservation)');
+
+    // 5. Delimitation & boundaries metadata
+    assert(res.body.delimitation_info, 'Must declare delimitation metadata');
+    assert.strictEqual(res.body.delimitation_info.DISTRICTS_COUNT, 34);
+    assert.strictEqual(res.body.delimitation_info.VIDHAN_SABHA_SEATS, 182);
+  });
+
+  // =========================================================================
+  // UAT-02: Equal Treatment & Parity Across Parties (Core Principle 2)
+  // =========================================================================
+  test('UAT-02: Parity between Ruling (BJP) and Opposition (INC) Representative Profiles', async () => {
+    const bjpProfileRes = await apiCall({ url: '/api/v1/politicians/p-bhupendra-patel' });
+    const incProfileRes = await apiCall({ url: '/api/v1/politicians/p-jignesh-mevani' });
+
+    assert.strictEqual(bjpProfileRes.status, 200);
+    assert.strictEqual(incProfileRes.status, 200);
+
+    const bjp = bjpProfileRes.body;
+    const inc = incProfileRes.body;
+
+    // Both profiles have identical top-level structure
+    const expectedKeys = ['person', 'affidavits', 'cases', 'achievements', 'legislativeActivities', 'contests'];
+    expectedKeys.forEach(k => {
+      assert(k in bjp, `BJP profile must contain key: ${k}`);
+      assert(k in inc, `INC profile must contain key: ${k}`);
+    });
+
+    // Verify trilingual name fields
+    ['canonical_name_en', 'canonical_name_gu', 'canonical_name_hi'].forEach(nameKey => {
+      assert(bjp.person[nameKey], `BJP profile must contain ${nameKey}`);
+      assert(inc.person[nameKey], `INC profile must contain ${nameKey}`);
+    });
+
+    // Verify Form 26 Affidavit structure
+    assert(bjp.affidavits.length > 0, 'BJP profile must have affidavits');
+    assert(inc.affidavits.length > 0, 'INC profile must have affidavits');
+    assert(bjp.affidavits[0].declared_assets.formatted_total, 'Must declare formatted assets');
+    assert(inc.affidavits[0].declared_assets.formatted_total, 'Must declare formatted assets');
+    assert(bjp.affidavits[0].source.url, 'Affidavit must link to official source');
+    assert(inc.affidavits[0].source.url, 'Affidavit must link to official source');
+
+    // Verify Achievements carry verified sources and confidence tags
+    assert(bjp.achievements.length > 0, 'Must have achievements');
+    assert(inc.achievements.length > 0, 'Must have achievements');
+    bjp.achievements.forEach(a => {
+      assert(a.source.url, 'Achievement must have source');
+      assert(['Official record', 'Court record', 'Credible media'].includes(a.confidence_tag));
+    });
+    inc.achievements.forEach(a => {
+      assert(a.source.url, 'Achievement must have source');
+      assert(['Official record', 'Court record', 'Credible media'].includes(a.confidence_tag));
+    });
+  });
+
+  // =========================================================================
+  // UAT-03: PIN Code Lookup & Disambiguation (F1 Mode B)
+  // =========================================================================
+  test('UAT-03: PIN Code Lookup (Disambiguation for overlapping vs Single for non-overlapping)', async () => {
+    // 1. PIN 380061 spans Ghatlodia and Naranpura -> MUST require disambiguation
+    const overlappingRes = await apiCall({ url: '/api/v1/locate?pincode=380061' });
+    assert.strictEqual(overlappingRes.status, 200);
+    assert.strictEqual(overlappingRes.body.status, 'disambiguation_required');
+    assert(overlappingRes.body.options.length >= 2, 'Must return multiple constituency choices');
+    assert(overlappingRes.body.prompt_en.includes('spans two assembly constituencies'));
+    assert(overlappingRes.body.prompt_gu.includes('બે વિધાનસભા મતવિસ્તારો'));
+
+    // 2. PIN 385535 is Tharad only -> resolves without ambiguity
+    const singleRes = await apiCall({ url: '/api/v1/locate?pincode=385535' });
+    assert.strictEqual(singleRes.status, 200);
+    assert.strictEqual(singleRes.body.status, 'success');
+    const mla = singleRes.body.ladder.find(l => l.level === 'vidhan_sabha');
+    assert.strictEqual(mla.constituency.name_en, 'Tharad');
+
+    // 3. Unknown PIN 999999 -> returns honest error
+    const unknownRes = await apiCall({ url: '/api/v1/locate?pincode=999999' });
+    assert.strictEqual(unknownRes.status, 200);
+    assert.strictEqual(unknownRes.body.status, 'pincode_not_found');
+    assert(unknownRes.body.message_en.includes('PIN code not found'));
+  });
+
+  // =========================================================================
+  // UAT-04: Stateless Client-Side Geolocation Resolution (F1 Mode C)
+  // =========================================================================
+  test('UAT-04: Stateless point-in-polygon geolocation resolution', async () => {
+    // Coordinates near Ghatlodia center (72.53, 23.07)
+    const geoRes = await apiCall({ url: '/api/v1/locate?lat=23.07&lon=72.53' });
+    assert.strictEqual(geoRes.status, 200);
+    assert.strictEqual(geoRes.body.status, 'success');
+    const mla = geoRes.body.ladder.find(l => l.level === 'vidhan_sabha');
+    assert.strictEqual(mla.constituency.name_en, 'Ghatlodia');
+    assert.strictEqual(mla.representative.canonical_name_en, 'Bhupendra Patel');
+  });
+
+  // =========================================================================
+  // UAT-05: Vav-Tharad 34th District & Administrative Versioning
+  // =========================================================================
+  test('UAT-05: Vav-Tharad 34th District resolution with honest transitional state', async () => {
+    const res = await apiCall({ url: '/api/v1/locate?districtId=dist-vav-tharad' });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.status, 'success');
+
+    const dp = res.body.ladder.find(l => l.level === 'dist_panchayat');
+    assert(dp, 'District Panchayat must exist');
+    assert(dp.level_name_en.includes('Vav-Tharad'));
+    assert.strictEqual(dp.status, 'data_not_yet_available');
+    assert(dp.coverage_badge.includes('Transitional Boundary') || dp.coverage_badge.includes('Delimitation Pending'));
+    assert(dp.message_en.includes('October 2025') || dp.message_en.includes('Oct 2025'));
+
+    // Check directory reflects all 34 districts
+    const distRes = await apiCall({ url: '/api/v1/districts' });
+    assert.strictEqual(distRes.status, 200);
+    assert.strictEqual(distRes.body.total, 34, 'Must list exactly 34 districts');
+    const vavTharad = distRes.body.items.find(d => d.unit_id === 'dist-vav-tharad');
+    assert(vavTharad, 'Vav-Tharad district must exist in official districts directory');
+    assert.strictEqual(vavTharad.valid_from, '2025-10-02');
+  });
+
+  // =========================================================================
+  // UAT-06: 17 Municipal Corporations & 9 Upgraded Honest Gaps (Tier 2)
+  // =========================================================================
+  test('UAT-06: 17 Municipal Corporations (8 established with results, 9 upgraded with honest gap badges)', async () => {
+    const res = await apiCall({ url: '/api/v1/local-bodies?bodyType=municipal_corp' });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.total, 17);
+    assert.strictEqual(res.body.established_count, 8);
+    assert.strictEqual(res.body.upgraded_pending_count, 9);
+
+    // Test upgraded corporation ladder lookup (e.g. Navsari)
+    const navsariLadderRes = await apiCall({ url: '/api/v1/locate?localBodyId=mc-navsari' });
+    assert.strictEqual(navsariLadderRes.status, 200);
+    const mcTier = navsariLadderRes.body.ladder.find(l => l.tier === 2);
+    assert.strictEqual(mcTier.status, 'data_not_yet_available');
+    assert(mcTier.coverage_badge.includes('Pending') || mcTier.coverage_badge.includes('Delimitation'));
+    assert(mcTier.message_en.includes('January 2025') || mcTier.message_en.includes('Jan 2025'));
+  });
+
+  // =========================================================================
+  // UAT-07: Tier 3 (34 District Panchayats & Nagarpalikas) and Tier 4 (Gram Panchayats)
+  // =========================================================================
+  test('UAT-07: District Panchayats, Nagarpalikas, and Pilot Model Smart Village (Punsari)', async () => {
+    // 1. Check all 34 District Panchayats accessible via API
+    const dpRes = await apiCall({ url: '/api/v1/local-bodies?bodyType=dist_panchayat' });
+    assert.strictEqual(dpRes.status, 200);
+    assert.strictEqual(dpRes.body.total, 34);
+
+    // 2. Query Sabarkantha District with Punsari Gram Panchayat
+    const punsariRes = await apiCall({ url: '/api/v1/locate?districtId=dist-sabarkantha&gramPanchayatId=gp-punsari' });
+    assert.strictEqual(punsariRes.status, 200);
+
+    const gpLevel = punsariRes.body.ladder.find(l => l.level === 'gram_panchayat');
+    assert(gpLevel, 'Gram Panchayat level must be present');
+    assert.strictEqual(gpLevel.status, 'available');
+    assert.strictEqual(gpLevel.sarpanch.canonical_name_en, 'Himanshu Patel');
+    assert(gpLevel.coverage_badge.includes('Certified') || gpLevel.coverage_badge.includes('Smart'));
+
+    // 3. Query non-digitized rural district -> declares honest gap without hallucination
+    const amreliRes = await apiCall({ url: '/api/v1/locate?districtId=dist-amreli' });
+    assert.strictEqual(amreliRes.status, 200);
+    const amreliGp = amreliRes.body.ladder.find(l => l.level === 'gram_panchayat');
+    assert.strictEqual(amreliGp.status, 'data_not_yet_available');
+    assert(amreliGp.coverage_badge.includes('Official Records Pending') || amreliGp.coverage_badge.includes('Very Limited'));
+    assert(amreliGp.pilot_examples.length > 0, 'Must list clickable pilot digitized examples');
+  });
+
+  // =========================================================================
+  // UAT-08: Multi-Script Trilingual Search & Neutral Alphabetical Sort (F2)
+  // =========================================================================
+  test('UAT-08: Cross-script search matches across Gujarati, Hindi, and English with neutral sorting', async () => {
+    // 1. Search in Gujarati script
+    const guRes = await apiCall({ url: '/api/v1/politicians?q=' + encodeURIComponent('ભૂપેન્દ્ર') });
+    assert.strictEqual(guRes.status, 200);
+    assert(guRes.body.items.some(p => p.canonical_name_en === 'Bhupendra Patel'));
+
+    // 2. Search in Hindi / Devanagari script
+    const hiRes = await apiCall({ url: '/api/v1/politicians?q=' + encodeURIComponent('जिग्नेश') });
+    assert.strictEqual(hiRes.status, 200);
+    assert(hiRes.body.items.some(p => p.canonical_name_en === 'Jignesh Mevani'));
+
+    // 3. Search in English transliteration
+    const enRes = await apiCall({ url: '/api/v1/politicians?q=' + encodeURIComponent('Himanshu Patel') });
+    assert.strictEqual(enRes.status, 200);
+    assert(enRes.body.items.some(p => p.canonical_name_gu === 'હિમાંશુ પટેલ'));
+
+    // 4. Default directory sort is alphabetical (Principle 2)
+    const listRes = await apiCall({ url: '/api/v1/politicians?limit=20' });
+    assert.strictEqual(listRes.status, 200);
+    const names = listRes.body.items.map(p => p.canonical_name_en);
+    const sortedNames = [...names].sort((a, b) => a.localeCompare(b));
+    assert.deepStrictEqual(names, sortedNames, 'Default sort must be strictly alphabetical');
+  });
+
+  // =========================================================================
+  // UAT-09: Legal Matters Taxonomy & Prominence of Acquittals (Principle 3)
+  // =========================================================================
+  test('UAT-09: Legal status taxonomy enforcement and prominent labeling of acquittals', async () => {
+    const mevaniRes = await apiCall({ url: '/api/v1/politicians/p-jignesh-mevani' });
+    assert.strictEqual(mevaniRes.status, 200);
+
+    const cases = mevaniRes.body.cases;
+    assert(cases.length > 0, 'Must have legal cases');
+
+    for (const c of cases) {
+      assert(c.current_status, 'Case must have current_status');
+      assert(['allegation', 'fir', 'chargesheet', 'trial', 'convicted', 'acquitted', 'discharged', 'quashed', 'closed'].includes(c.current_status));
+      assert(c.source && c.source.url, 'Case must have official source link');
+      assert(c.approved_by_a && c.approved_by_b, 'Case must have two-person editorial approval');
+      assert.notStrictEqual(c.approved_by_a, c.approved_by_b, 'Approvers must be distinct individuals');
+
+      if (['acquitted', 'discharged', 'quashed', 'closed'].includes(c.current_status)) {
+        assert.strictEqual(c.is_resolved, true, 'Acquittals must be marked as resolved');
+      }
+    }
+  });
+
+  // =========================================================================
+  // UAT-10: Electoral History & Detailed Candidate Results (F4 & F5)
+  // =========================================================================
+  test('UAT-10: Electoral history displays complete candidate tables, margins, and NOTA', async () => {
+    const electRes = await apiCall({ url: '/api/v1/elections?constituencyId=ac-41' });
+    assert.strictEqual(electRes.status, 200);
+    assert(electRes.body.items.length > 0, 'Must return elections for Ghatlodia');
+
+    const general2022 = electRes.body.items.find(e => e.election_year === 2022);
+    assert(general2022, 'Must have 2022 Vidhan Sabha election');
+    assert(general2022.candidates.length >= 3, 'Must list all contesting candidates');
+    assert(general2022.turnout_pct > 0, 'Must declare turnout percentage');
+    assert(general2022.nota_votes > 0, 'Must declare NOTA votes');
+
+    // Check winning candidate details
+    const winner = general2022.candidates.find(c => c.result?.rank === 1);
+    assert(winner, 'Must have rank 1 winner');
+    assert.strictEqual(winner.person.canonical_name_en, 'Bhupendra Patel');
+    assert(winner.result.margin > 100000, 'Margin must match certified ECI statistics');
+  });
+
+  // =========================================================================
+  // UAT-11: Right of Reply & Correction Lifecycle (F6)
+  // =========================================================================
+  test('UAT-11: Right of reply submission with DPDP email hashing and 72-hour SLA', async () => {
+    // 1. Submit valid correction
+    const payload = {
+      target_table: 'person',
+      target_id: 'p-bhupendra-patel',
+      submission_type: 'right_of_reply',
+      message: 'Official clarification regarding developmental timeline in Ghatlodia ward.',
+      submitted_by: 'Office of the Representative',
+      contact_email: 'office@gujaratcmo.gov.in',
+      reply_evidence_url: 'https://cmo.gujarat.gov.in/press-release-102.pdf'
+    };
+
+    const corrRes = await apiCall({
+      url: '/api/v1/corrections',
+      method: 'POST',
+      body: payload
+    });
+
+    assert.strictEqual(corrRes.status, 201);
+    assert.strictEqual(corrRes.body.status, 'received');
+    assert.strictEqual(corrRes.body.acknowledgement_target_sla, '72 hours');
+    assert(corrRes.body.correction_id, 'Must return unique correction ID');
+
+    // 2. Verify submission rejecting personal data breach (e.g. Aadhaar pattern)
+    const breachPayload = {
+      target_table: 'person',
+      target_id: 'p-bhupendra-patel',
+      submission_type: 'error_report',
+      message: 'Citizen claiming Aadhaar 2345 6789 0123 as reference'
+    };
+
+    const breachRes = await apiCall({
+      url: '/api/v1/corrections',
+      method: 'POST',
+      body: breachPayload
+    });
+
+    assert.strictEqual(breachRes.status, 400);
+    assert(breachRes.body.error.includes('Aadhaar number pattern detected'));
+  });
+
+  // =========================================================================
+  // UAT-12: Zero-Tracker Security, Strict CSP, and HSTS (OWASP ASVS & DPDP)
+  // =========================================================================
+  test('UAT-12: Strict OWASP headers, zero cookies, zero third-party trackers, no location stored', async () => {
+    const pageRes = await apiCall({ url: '/' });
+    assert.strictEqual(pageRes.status, 200);
+
+    const headers = pageRes.headers;
+    const body = pageRes.rawBody;
+
+    // 1. Security Headers
+    assert(headers['strict-transport-security']?.includes('max-age=31536000'), 'Must have 1-year HSTS');
+    assert.strictEqual(headers['x-frame-options'], 'DENY');
+    assert.strictEqual(headers['x-content-type-options'], 'nosniff');
+    assert(headers['content-security-policy']?.includes("default-src 'self'"), 'CSP must restrict to self');
+    assert(!headers['set-cookie'], 'Zero cookies must be set (Zero-tracker policy)');
+
+    // 2. Third-Party Tracker Scan
+    const forbiddenTrackers = [
+      'google-analytics.com',
+      'googletagmanager.com',
+      'facebook.net',
+      'connect.facebook.net',
+      'clarity.ms',
+      'hotjar.com',
+      'mixpanel.com',
+      'fonts.googleapis.com'
+    ];
+
+    forbiddenTrackers.forEach(tracker => {
+      assert(!body.includes(tracker), `HTML must not contain third-party tracker: ${tracker}`);
+    });
+  });
+
+  // =========================================================================
+  // UAT-13: Principle 5 DPDP Act Audit across All API Responses
+  // =========================================================================
+  test('UAT-13: DPDP Act 2023 compliance on all representative records (Zero Aadhaar, PAN, phone, address)', async () => {
+    const politiciansRes = await apiCall({ url: '/api/v1/politicians?limit=300' });
+    assert.strictEqual(politiciansRes.status, 200);
+
+    const items = politiciansRes.body.items;
+    assert(items.length >= 288, 'Must verify all cataloged politicians');
+
+    items.forEach(p => {
+      assert.doesNotThrow(() => auditDataMinimization(p), `Politician ${p.canonical_name_en} must comply with DPDP`);
+      assert(!p.home_address, 'No home address');
+      assert(!p.residential_address, 'No residential address');
+      assert(!p.aadhaar_number, 'No Aadhaar');
+      assert(!p.pan_number, 'No PAN');
+      assert(!p.personal_phone, 'No personal phone');
+      assert(!p.family_members, 'No family members');
+    });
+  });
+});

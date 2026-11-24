@@ -586,5 +586,19 @@
     "is_incumbent": false,
     "is_turncoat": false,
     "source_id": "src-sec-gmc-2021"
+  },
+  {
+    "result_id": "res-cand-ac41-aap-2022",
+    "candidacy_id": "cand-ac41-aap-2022",
+    "votes_received": 16194,
+    "vote_share_pct": 6.29,
+    "rank": 3,
+    "is_winner": false,
+    "margin": null,
+    "deposit_forfeited": true,
+    "swing_pct": 6.29,
+    "is_incumbent": false,
+    "is_turncoat": false,
+    "source_id": "src-eci-results-2022"
   }
 ]

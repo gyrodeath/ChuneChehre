@@ -490,5 +490,15 @@
     "is_independent": false,
     "symbol_name": "Lotus",
     "source_id": "src-sec-gmc-2021"
+  },
+  {
+    "candidacy_id": "cand-ac41-aap-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-cand-ac41-aap",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
   }
 ]

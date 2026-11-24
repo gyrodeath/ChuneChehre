@@ -3633,5 +3633,16 @@
     "profession": "Agriculture / Rural Development",
     "source_id": "src-devcomm-gujarat",
     "is_active": true
+  },
+  {
+    "person_id": "p-cand-ac41-aap",
+    "canonical_name_en": "Vijay Patel",
+    "canonical_name_gu": "વિજય પટેલ",
+    "canonical_name_hi": "विजय पटेल",
+    "gender": "M",
+    "dob_year": 1980,
+    "photo_url": "/photos/cand_ac41_aap.jpg",
+    "photo_source_id": "src-eci-results-2022",
+    "is_active": true
   }
 ]

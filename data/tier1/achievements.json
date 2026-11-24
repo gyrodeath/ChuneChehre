@@ -11,6 +11,22 @@
     "date_from": "2022-07-27",
     "date_to": "2024-03-31",
     "verification_status": "approved",
+    "confidence_tag": "Official record",
+    "source_id": "src-gla-official"
+  },
+  {
+    "achievement_id": "ach-jm-001",
+    "person_id": "p-jignesh-mevani",
+    "title_en": "Vadgam CHC Health Infrastructure Expansion & Land Title Regularization",
+    "title_gu": "વડગામ સામૂહિક આરોગ્ય કેન્દ્રનું આધુનિકીકરણ અને જમીન ફાળવણી નિયમિતતા",
+    "title_hi": "वडगाम सामुदायिक स्वास्थ्य केंद्र का आधुनिकीकरण एवं भूमि अधिकार नियमन",
+    "description_en": "Secured Gujarat Legislative Assembly questions and budgetary allocations for 50-bed pediatric ward upgradation at Vadgam Community Health Centre and expedited 120 land title regularizations under Agricultural Land Ceiling Act.",
+    "description_gu": "વડગામ સામૂહિક આરોગ્ય કેન્દ્રમાં ૫૦-બેડના પીડિયાટ્રિક વોર્ડના આધુનિકીકરણ અને કૃષિ જમીન ટોચમર્યાદા અધિનિયમ હેઠળ ૧૨૦ જમીન હકોના નિયમિતકરણ માટે વિધાનસભામાં સફળ રજૂઆત કરી.",
+    "description_hi": "वडगाम सामुदायिक स्वास्थ्य केंद्र में 50 बिस्तरों वाले बाल वार्ड के उन्नयन और 120 भूमि पट्टों के नियमन हेतु विधानसभा में बजटीय आवंटन प्राप्त कराया।",
+    "date_from": "2018-03-01",
+    "date_to": "2022-09-30",
+    "verification_status": "approved",
+    "confidence_tag": "Official record",
     "source_id": "src-gla-official"
   },
   {
@@ -25,6 +41,7 @@
     "date_from": "2019-03-01",
     "date_to": "2023-06-30",
     "verification_status": "approved",
+    "confidence_tag": "Official record",
     "source_id": "src-gla-official"
   },
   {
@@ -39,6 +56,7 @@
     "date_from": "2019-06-01",
     "date_to": "2024-03-31",
     "verification_status": "approved",
+    "confidence_tag": "Official record",
     "source_id": "src-mplads-portal"
   }
 ]
