@@ -14,6 +14,7 @@ import { renderStyles } from './ui/styles.js';
 import { getClientIconScript } from './ui/icons.js';
 import { renderHeader, renderFooter } from './ui/chrome.js';
 import { renderHeroSection } from './ui/hero.js';
+import { renderDirectorySection } from './ui/directory.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -392,33 +393,7 @@ ${renderHeroSection()}
       </div>
     </section>
 
-    <!-- Directory & Search Section (F2) -->
-    <section style="margin-top: 3.5rem;">
-      <h3 class="section-title" id="dir-title" data-i18n="dir_title">જનપ્રતિનિધિ ડિરેક્ટરી અને સર્ચ (Directory & Search)</h3>
-      <div class="input-grid">
-        <div class="field" style="grid-column: span 2;">
-          <label id="lbl-search" data-i18n="search_label">નામ અથવા બેઠક સર્ચ કરો (ગુજરાતી, हिन्दी, English)</label>
-          <input type="text" id="search-input" placeholder="e.g. Bhupendra, પટેલ, Jignesh, હર્ષ, Banaskantha..." oninput="onSearch()">
-        </div>
-        <div class="field">
-          <label id="lbl-filter" data-i18n="filter_level_label">સ્તર (Governance Level)</label>
-          <select id="filter-level" onchange="onSearch()">
-            <option value="" data-i18n="opt_all_levels">બધા સ્તર...</option>
-            <option value="chief_minister" data-i18n="opt_cm">મુખ્યમંત્રી (Chief Minister)</option>
-            <option value="cabinet_minister" data-i18n="opt_cabinet">મંત્રીમંડળ (Ministers)</option>
-            <option value="vidhan_sabha" data-i18n="opt_mla">ધારાસભ્ય (MLA - Vidhan Sabha)</option>
-            <option value="lok_sabha" data-i18n="opt_mp_ls">સાંસદ (MP - Lok Sabha)</option>
-            <option value="rajya_sabha" data-i18n="opt_mp_rs">રાજ્યસભા સાંસદ (Rajya Sabha)</option>
-            <option value="municipal_corp" data-i18n="opt_corp">કોર્પોરેટર / મેયર (Corporators & Mayors)</option>
-            <option value="dist_panchayat" data-i18n="opt_dp">જિલ્લા પંચાયત પ્રમુખ (District Panchayat Presidents)</option>
-            <option value="municipality" data-i18n="opt_muni">નગરપાલિકા પ્રમુખ (Municipality Presidents)</option>
-            <option value="taluka_panchayat" data-i18n="opt_tp">તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)</option>
-            <option value="gram_panchayat" data-i18n="opt_gp">સરપંચ (Gram Panchayat Sarpanch)</option>
-          </select>
-        </div>
-      </div>
-      <div id="directory-grid" class="grid-2" style="margin-top: 1.5rem;"></div>
-    </section>
+${renderDirectorySection()}
 
     <!-- Methodology & Neutrality Brief (Acceptance Checklist) -->
     <section id="section-methodology" style="margin-top: 4rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
@@ -631,7 +606,10 @@ ${renderFooter()}
         source_label: 'સ્રોત: ',
         official_record: 'સત્તાવાર રેકોર્ડ',
         close_btn: 'બંધ કરો',
-        nil_text: 'શૂન્ય (Nil)'
+        nil_text: 'શૂન્ય (Nil)',
+        load_more_btn: 'વધુ પ્રતિનિધિઓ જુઓ (Load More)',
+        no_results_found: 'કોઈ પ્રતિનિધિ મળ્યા નથી. કૃપા કરીને અન્ય નામ અથવા સ્તર પસંદ કરો.',
+        showing_results: 'કુલ પરિણામો: '
       },
       hi: {
         site_subtitle: 'गुजरात के निर्वाचित प्रतिनिधियों के बारे में आधिकारिक सार्वजनिक जानकारी',
@@ -766,7 +744,10 @@ ${renderFooter()}
         source_label: 'स्रोत: ',
         official_record: 'आधिकारिक रिकॉर्ड',
         close_btn: 'बंद करें',
-        nil_text: 'शून्य (Nil)'
+        nil_text: 'शून्य (Nil)',
+        load_more_btn: 'और प्रतिनिधि देखें (Load More)',
+        no_results_found: 'कोई प्रतिनिधि नहीं मिला। कृपया कोई अन्य नाम या स्तर चुनें।',
+        showing_results: 'कुल परिणाम: '
       },
       en: {
         site_subtitle: "Official public information on Gujarat's elected representatives",
@@ -901,7 +882,10 @@ ${renderFooter()}
         source_label: 'Source: ',
         official_record: 'Official Record',
         close_btn: 'Close',
-        nil_text: 'Nil'
+        nil_text: 'Nil',
+        load_more_btn: 'Load More Representatives',
+        no_results_found: 'No representatives matched your search. Try another name or governance level.',
+        showing_results: 'Showing: '
       }
     };
 
@@ -1442,21 +1426,53 @@ ${renderFooter()}
       });
     }
 
-    async function loadDirectory() {
+    let dirOffset = 0;
+    const DIR_LIMIT = 20;
+
+    function loadMoreDirectory() {
+      dirOffset += DIR_LIMIT;
+      loadDirectory(false);
+    }
+
+    async function loadDirectory(reset) {
+      if (reset !== false) dirOffset = 0;
       const dict = I18N[currentLang];
       const q = document.getElementById('search-input').value;
       const level = document.getElementById('filter-level').value;
-      let url = '/api/v1/politicians?limit=20';
+      const grid = document.getElementById('directory-grid');
+      const summary = document.getElementById('dir-summary');
+      const pagBox = document.getElementById('dir-pagination');
+
+      if (dirOffset === 0) {
+        grid.setAttribute('aria-busy', 'true');
+        grid.innerHTML = '<div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>';
+      }
+
+      let url = '/api/v1/politicians?limit=' + DIR_LIMIT + '&offset=' + dirOffset;
       if (q) url += '&q=' + encodeURIComponent(q);
       if (level) url += '&level=' + level;
 
       const res = await fetch(url);
       const data = await res.json();
-      const grid = document.getElementById('directory-grid');
-      grid.innerHTML = '';
+      grid.removeAttribute('aria-busy');
+      if (dirOffset === 0) grid.innerHTML = '';
 
-      (data.items || []).forEach(p => {
-        const card = document.createElement('div');
+      const items = data.items || [];
+      const total = typeof data.total === 'number' ? data.total : items.length;
+      if (summary) {
+        const shownCount = Math.min(dirOffset + items.length, total);
+        summary.textContent = dict.showing_results + shownCount + ' / ' + total;
+      }
+
+      if (dirOffset === 0 && items.length === 0) {
+        grid.innerHTML = '<div class="empty-state" data-state="empty">' + dict.no_results_found + '</div>';
+        if (pagBox) pagBox.style.display = 'none';
+        return;
+      }
+
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      items.forEach((p, idx) => {
+        const card = document.createElement('article');
         card.className = 'ladder-card';
         const pName = formatPersonName(p);
         const pParty = formatPartyName(p.party);
@@ -1468,28 +1484,41 @@ ${renderFooter()}
 
         card.innerHTML = \`
           <div class="rep-row">
-            \${renderMonogramAvatar(p)}
+            \${renderMonogramAvatar(p, 56)}
             <div class="rep-details">
-              <h3>\${pName}</h3>
+              <h3 class="rep-name">\${pName}</h3>
               <div class="rep-meta">\${office} · \${pParty}</div>
-              <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">
-                \${dict.seat_prefix}\${constName}
-              </div>
+              <div class="rep-meta">\${dict.seat_prefix}\${constName}</div>
             </div>
           </div>
-          <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem;">
-            <span style="font-size: 0.75rem; color: var(--muted);">\${dict.equal_rank_label}</span>
-            <a href="javascript:void(0)" onclick="viewProfile('\${p.person_id}')" style="font-size: 0.85rem; font-weight: 600; color: #2563eb;">\${dict.all_details}</a>
+          <div class="card-footer-bar">
+            <span class="rep-meta" style="font-size: 0.78rem;">\${dict.equal_rank_label}</span>
+            <button type="button" class="btn-link-action" onclick="viewProfile('\${p.person_id}')">
+              <span>\${dict.all_details}</span>
+              \${svgIcon('arrowRight', 15)}
+            </button>
           </div>
         \`;
         grid.appendChild(card);
+
+        if (!reduceMotion && card.animate && dirOffset === 0) {
+          card.animate(
+            [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 220, delay: Math.min(idx * 40, 240), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+          );
+        }
       });
+
+      if (pagBox) {
+        const hasMore = !q && (dirOffset + items.length) < total;
+        pagBox.style.display = hasMore ? 'flex' : 'none';
+      }
     }
 
     let searchTimer = null;
     function onSearch() {
       clearTimeout(searchTimer);
-      searchTimer = setTimeout(loadDirectory, 250);
+      searchTimer = setTimeout(() => loadDirectory(true), 250);
     }
 
     async function viewProfile(id) {

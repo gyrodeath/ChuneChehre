@@ -829,10 +829,22 @@ export function renderStyles() {
       text-underline-offset: 3px;
     }
 
-    .section-title { font-size: clamp(1.375rem, 2.2vw, var(--text-xl)); margin: var(--sp-8) 0 var(--sp-4); font-weight: 700; color: var(--text-primary); }
-    .grid-2 { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); }
+    .section-title, .section-heading { font-size: clamp(1.25rem, 2.2vw, var(--text-xl)); margin: var(--sp-6) 0 var(--sp-4); font-weight: 700; color: var(--text-primary); }
+    .section-block { margin-top: var(--sp-8); }
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: var(--sp-4); margin-top: var(--sp-4); }
     @media (min-width: 768px) {
       .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .dir-summary { font-size: var(--text-sm); color: var(--text-muted); margin-top: var(--sp-2); min-height: 22px; }
+    .dir-pagination { margin-top: var(--sp-5); display: flex; justify-content: center; }
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--sp-6);
+      background: var(--bg-surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      color: var(--text-muted);
     }
     .meta-box {
       background: var(--bg-subtle);
