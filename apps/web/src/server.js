@@ -10,8 +10,11 @@ import { fileURLToPath } from 'node:url';
 import { db } from '@chunechehre/database';
 import { MultiScriptSearchEngine } from '@chunechehre/search';
 import { GUJARAT_METRICS, auditDataMinimization } from '@chunechehre/core';
+import { renderStyles } from './ui/styles.js';
+import { getClientIconScript } from './ui/icons.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
 const PORT = process.env.PORT || 3000;
 
 const searchEngine = new MultiScriptSearchEngine(db);
@@ -301,6 +304,24 @@ export function requestHandler(req, res) {
       });
     }
 
+    // 10c. SELF-HOSTED STATIC FONTS (Zero third-party network requests)
+    if (pathname.startsWith('/assets/fonts/') && method === 'GET') {
+      const fileName = path.basename(pathname);
+      if (!fileName.endsWith('.woff2')) {
+        return sendJSON(404, { error: 'Font not found' });
+      }
+      const fontPath = path.resolve(FONTS_DIR, fileName);
+      if (!fontPath.startsWith(FONTS_DIR + path.sep) || !fs.existsSync(fontPath)) {
+        return sendJSON(404, { error: 'Font not found' });
+      }
+      res.writeHead(200, {
+        'Content-Type': 'font/woff2',
+        'Cache-Control': 'public, max-age=31536000, immutable'
+      });
+      res.end(fs.readFileSync(fontPath));
+      return;
+    }
+
     // 11. STATIC HTML CLIENT (PWA & Full Interactive Web UI)
     if (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/gu/') || pathname.startsWith('/hi/') || pathname.startsWith('/en/')) {
       res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -330,94 +351,7 @@ function renderClientHTML() {
   <title>ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे) - ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ</title>
   <meta name="description" content="ગુજરાતના તમામ જનપ્રતિનિધિઓ વિશે સત્તાવાર, તટસ્થ અને પુરાવા-આધારિત જાહેર માહિતી પ્લેટફોર્મ.">
   <meta name="theme-color" content="#1e293b">
-  <style>
-    :root {
-      --bg: #f8fafc;
-      --card-bg: #ffffff;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #334155;
-      --verified-bg: #f0fdf4;
-      --verified-text: #166534;
-      --pending-bg: #fefce8;
-      --pending-text: #854d0e;
-      --legal-bg: #fff1f2;
-      --legal-text: #9f1239;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Serif Gujarati", "Noto Serif Devanagari", sans-serif; }
-    body { background-color: var(--bg); color: var(--text); line-height: 1.5; }
-    header { background: #0f172a; color: white; padding: 1rem 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
-    .brand { display: flex; flex-direction: column; }
-    .brand h1 { font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; }
-    .brand p { font-size: 0.85rem; color: #94a3b8; }
-    .lang-picker { display: flex; gap: 0.5rem; }
-    .lang-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 0.35rem 0.75rem; border-radius: 4px; font-size: 0.85rem; cursor: pointer; }
-    .lang-btn.active { background: #3b82f6; color: white; border-color: #3b82f6; }
-    main { max-width: 1100px; margin: 0 auto; padding: 1.5rem 1rem; }
-    .hero { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
-    .hero h2 { font-size: 1.25rem; margin-bottom: 0.5rem; color: #1e293b; }
-    .tabs { display: flex; gap: 0.5rem; margin: 1rem 0; border-bottom: 1px solid var(--border); padding-bottom: 0.5rem; }
-    .tab-btn { background: none; border: none; padding: 0.5rem 1rem; font-size: 0.95rem; font-weight: 500; color: var(--muted); cursor: pointer; border-radius: 4px; }
-    .tab-btn.active { background: #e2e8f0; color: var(--text); }
-    .input-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin: 1rem 0; }
-    .field label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; color: var(--muted); margin-bottom: 0.25rem; }
-    select, input, button { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
-    .btn-primary { background: #0f172a; color: white; font-weight: 600; cursor: pointer; border: none; }
-    .btn-primary:hover { background: #1e293b; }
-    .btn-locate {
-      background: #2563eb !important;
-      color: #ffffff !important;
-      font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.65rem 1.25rem;
-      border: none;
-      border-radius: 6px;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.4rem;
-      transition: background-color 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
-      width: 100%;
-    }
-    .btn-locate:hover {
-      background: #1d4ed8 !important;
-      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
-    }
-    .ladder { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
-    .ladder-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
-    .tier-badge { font-size: 0.75rem; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600; }
-    .badge-verified { background: var(--verified-bg); color: var(--verified-text); border: 1px solid #bbf7d0; }
-    .badge-pending { background: var(--pending-bg); color: var(--pending-text); border: 1px solid #fef08a; }
-    .rep-row { display: flex; gap: 1rem; align-items: center; }
-    .rep-photo { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: #e2e8f0; border: 2px solid #cbd5e1; }
-    .rep-details h3 { font-size: 1.1rem; font-weight: 700; }
-    .rep-meta { font-size: 0.85rem; color: var(--muted); }
-    .source-tag { font-size: 0.75rem; color: #475569; display: inline-flex; align-items: center; gap: 0.25rem; text-decoration: underline; }
-    .section-title { font-size: 1.3rem; margin: 2.5rem 0 1rem; font-weight: 700; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
-    .meta-box { background: #f1f5f9; padding: 1rem; border-radius: 6px; font-size: 0.85rem; }
-    .timeline { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0; font-size: 0.8rem; }
-    .timeline-step { background: #f8fafc; border: 1px solid var(--border); border-radius: 4px; padding: 0.35rem 0.6rem; flex: 1; min-width: 110px; }
-    .timeline-step .label { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; font-weight: 600; }
-    .timeline-step .val { font-weight: 700; color: #1e293b; margin-top: 0.15rem; font-size: 0.82rem; }
-    .results-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 0.75rem; }
-    .results-table th, .results-table td { padding: 0.5rem 0.65rem; border-bottom: 1px solid var(--border); text-align: left; }
-    .results-table th { background: #f8fafc; font-weight: 600; color: #475569; font-size: 0.75rem; text-transform: uppercase; }
-    .results-table tr.winner-row { background: #f0fdf4; font-weight: 600; }
-    .header-nav { display: flex; gap: 1rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap; }
-    .header-nav a { color: #94a3b8; font-size: 0.85rem; text-decoration: none; font-weight: 500; }
-    .header-nav a:hover { color: #60a5fa; }
-    .stat-pill { background: #f1f5f9; border-radius: 4px; padding: 0.2rem 0.5rem; font-size: 0.8rem; font-weight: 600; color: #334155; }
-    footer { margin-top: 4rem; background: #0f172a; color: #94a3b8; padding: 2.5rem 1rem; font-size: 0.85rem; }
-    .footer-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
-    footer h4 { color: white; margin-bottom: 0.75rem; }
-    footer a { color: #cbd5e1; text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
-  </style>
+  <style>${renderStyles()}</style>
 </head>
 <body>
 
@@ -674,6 +608,7 @@ function renderClientHTML() {
   </footer>
 
   <script>
+    ${getClientIconScript()}
     let currentLang = 'gu';
     let lastLadderData = null;
     let allDistricts = [];
@@ -1478,7 +1413,7 @@ function renderClientHTML() {
 
           bodyHtml = \`
             <div class="rep-row">
-              <img src="\${photo}" class="rep-photo" alt="\${pName}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'64\\' height=\\'64\\' fill=\\'%2394a3b8\\' viewBox=\\'0 0 24 24\\'><path d=\\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\'/></svg>'">
+              \${renderMonogramAvatar(rep)}
               <div class="rep-details">
                 <h3>\${pName}</h3>
                 <div class="rep-meta">\${term} · \${pParty}</div>
@@ -1557,7 +1492,7 @@ function renderClientHTML() {
 
         card.innerHTML = \`
           <div class="rep-row">
-            <img src="\${p.photo_url || ''}" class="rep-photo" alt="\${pName}" onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'64\\' height=\\'64\\' fill=\\'%2394a3b8\\' viewBox=\\'0 0 24 24\\'><path d=\\'M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z\\'/></svg>'">
+            \${renderMonogramAvatar(p)}
             <div class="rep-details">
               <h3>\${pName}</h3>
               <div class="rep-meta">\${office} · \${pParty}</div>
