@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-24T10:46:58.819Z",
+  "timestamp": "2026-11-24T11:27:53.007Z",
   "metrics": {
     "total_sources": 22,
-    "total_politicians_indexed": 289,
+    "total_politicians_indexed": 290,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
     "total_districts": 34,
@@ -19,9 +19,9 @@
     "total_municipality_presidents": 16,
     "total_taluka_pramukhs": 8,
     "total_sarpanchs": 5,
-    "total_legal_cases_tracked": 3,
-    "total_achievements_verified": 4,
-    "affidavits_parsed": 40
+    "total_legal_cases_tracked": 26,
+    "total_achievements_verified": 10,
+    "affidavits_parsed": 290
   },
   "checks": [
     {
@@ -42,7 +42,7 @@
     },
     {
       "name": "Principle 3: Legal Status Taxonomy & Dual-Reviewer Gate",
-      "total_cases": 3,
+      "total_cases": 26,
       "invalid_cases": 0,
       "valid": true
     },

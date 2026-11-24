@@ -500,5 +500,2475 @@
     "is_independent": false,
     "symbol_name": "Broom",
     "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-harsh-sanghavi-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-harsh-sanghavi",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-kanubhai-desai-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-kanubhai-desai",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-rushikesh-patel-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-rushikesh-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-amit-chavda-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-amit-chavda",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-chaitar-vasava-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-chaitar-vasava",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-umesh-makwana-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-umesh-makwana",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-kandhal-jadeja-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-kandhal-jadeja",
+    "party_id": "party-sp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Bicycle",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mavji-desai-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mavji-desai",
+    "party_id": "party-ind",
+    "constituency_id": "ac-41",
+    "is_independent": true,
+    "symbol_name": "Kite",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-cr-patil-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-cr-patil",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mansukh-mandaviya-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mansukh-mandaviya",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-s-jaishankar-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-s-jaishankar",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-shaktisinh-gohil-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-shaktisinh-gohil",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-jp-nadda-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-jp-nadda",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-16-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-16",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-17-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-17",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-18-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-18",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-19-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-19",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-20-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-20",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-21-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-21",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-22-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-22",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-23-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-23",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-24-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-24",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-25-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-25",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-26-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-26",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-27-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-27",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-28-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-28",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-29-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-29",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-30-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-30",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-31-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-31",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-32-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-32",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-33-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-33",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-34-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-34",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-35-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-35",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-36-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-36",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-37-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-37",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-38-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-38",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-hardik-patel-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-hardik-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-40-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-40",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-41-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-41",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-42-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-42",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-43-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-43",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-44-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-44",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-45-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-45",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-46-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-46",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-47-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-47",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-48-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-48",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-49-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-49",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-50-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-50",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-51-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-51",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-imran-khedawala-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-imran-khedawala",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-53-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-53",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-shailesh-parmar-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-shailesh-parmar",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-55-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-55",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-56-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-56",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-57-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-57",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-58-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-58",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-59-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-59",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-60-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-60",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-61-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-61",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-62-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-62",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-63-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-63",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-64-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-64",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-kanti-amrutiya-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-kanti-amrutiya",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-66-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-66",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-67-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-67",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-68-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-68",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-69-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-69",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-70-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-70",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-71-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-71",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-72-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-72",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-73-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-73",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-74-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-74",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-75-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-75",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-76-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-76",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-77-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-77",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-78-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-78",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-hemant-khava-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-hemant-khava",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-80-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-80",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-81-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-81",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-82-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-82",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-arjun-modhwadia-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-arjun-modhwadia",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-84-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-84",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-85-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-85",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-86-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-86",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-87-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-87",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-88-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-88",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-89-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-89",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-90-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-90",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-91-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-91",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-92-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-92",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-93-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-93",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-94-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-94",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-95-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-95",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-96-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-96",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-97-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-97",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-98-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-98",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-99-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-99",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-100-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-100",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-sudhir-vaghani-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-sudhir-vaghani",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-102-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-102",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-purshottam-solanki-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-purshottam-solanki",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-104-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-104",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-105-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-105",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-106-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-106",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-107-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-107",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-108-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-108",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-109-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-109",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-110-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-110",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-111-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-111",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-112-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-112",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-113-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-113",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-114-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-114",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-115-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-115",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-116-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-116",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-117-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-117",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-118-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-118",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-119-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-119",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-120-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-120",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-121-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-121",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-122-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-122",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-123-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-123",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-124-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-124",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-125-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-125",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-126-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-126",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-127-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-127",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-128-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-128",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-129-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-129",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-130-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-130",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-131-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-131",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-132-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-132",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-133-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-133",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-134-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-134",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-135-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-135",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-136-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-136",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-137-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-137",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-138-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-138",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-139-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-139",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-140-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-140",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-141-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-141",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-142-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-142",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-143-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-143",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-144-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-144",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-145-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-145",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-146-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-146",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-147-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-147",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-148-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-148",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-149-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-149",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-150-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-150",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-151-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-151",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-152-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-152",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-153-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-153",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-154-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-154",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-155-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-155",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-156-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-156",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-157-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-157",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-158-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-158",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-159-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-159",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-161-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-161",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-162-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-162",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-163-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-163",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-164-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-164",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-165-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-165",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-166-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-166",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-167-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-167",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-168-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-168",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-169-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-169",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-170-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-170",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-171-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-171",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-172-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-172",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-173-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-173",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-174-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-174",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-175-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-175",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-176-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-176",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-anant-patel-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-anant-patel",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-178-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-178",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-179-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-179",
+    "party_id": "party-ind",
+    "constituency_id": "ac-41",
+    "is_independent": true,
+    "symbol_name": "Bicycle",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-180-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-180",
+    "party_id": "party-ind",
+    "constituency_id": "ac-41",
+    "is_independent": true,
+    "symbol_name": "Bicycle",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-181-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-181",
+    "party_id": "party-ind",
+    "constituency_id": "ac-41",
+    "is_independent": true,
+    "symbol_name": "Bicycle",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-182-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mla-182",
+    "party_id": "party-ind",
+    "constituency_id": "ac-41",
+    "is_independent": true,
+    "symbol_name": "Bicycle",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mayor-pratibha-jain-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mayor-pratibha-jain",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mayor-daxesh-mavani-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mayor-daxesh-mavani",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mayor-pinky-soni-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mayor-pinky-soni",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mayor-nayna-pedhadiya-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mayor-nayna-pedhadiya",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mayor-hitesh-makwana-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-mayor-hitesh-makwana",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dahmedabad-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-ahmedabad-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-damreli-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-amreli-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-danand-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-anand-pramukh",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-daravalli-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-aravalli-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dbanaskantha-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-banaskantha-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dbharuch-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-bharuch-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dbhavnagar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-bhavnagar-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dbotad-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-botad-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dchhota-udepur-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-chhota-udepur-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-ddahod-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-dahod-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-ddang-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-dang-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-ddevbhumi-dwarka-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-devbhumi-dwarka-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dgandhinagar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-gandhinagar-pramukh",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dgir-somnath-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-gir-somnath-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-djamnagar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-jamnagar-pramukh",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-djunagadh-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-junagadh-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dkheda-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-kheda-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dkutch-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-kutch-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dmahisagar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-mahisagar-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dmehsana-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-mehsana-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dmorbi-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-morbi-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dnarmada-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-narmada-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dnavsari-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-navsari-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dpanchmahal-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-panchmahal-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dpatan-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-patan-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dporbandar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-porbandar-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-drajkot-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-rajkot-pramukh",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dsabarkantha-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-sabarkantha-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dsurat-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-surat-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dsurendranagar-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-surendranagar-pramukh",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dtapi-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-tapi-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dvadodara-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-vadodara-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-dvalsad-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-dp-valsad-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-dholka-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-dholka-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-sanand-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-sanand-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-viramgam-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-viramgam-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-bhuj-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-bhuj-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-anjar-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-anjar-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-palanpur-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-palanpur-president",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-deesa-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-deesa-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-godhra-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-godhra-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-bharuch-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-bharuch-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-ankleshwar-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-ankleshwar-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-valsad-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-valsad-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-bilimora-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-bilimora-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-himatnagar-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-himatnagar-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-modasa-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-modasa-president",
+    "party_id": "party-aap",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Broom",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-vyara-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-vyara-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-muni-botad-president-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-muni-botad-president",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tdholka-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-dholka-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tsanand-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-sanand-pramukh",
+    "party_id": "party-inc",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tvav-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-vav-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-ttharad-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-tharad-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tsuigam-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-suigam-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tvadodara-rural-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-vadodara-rural-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-tchoryasi-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-choryasi-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-trajkot-rural-pramukh-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-tp-rajkot-rural-pramukh",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-gpunsari-sarpanch-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-gp-punsari-sarpanch",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-gdharmaj-sarpanch-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-gp-dharmaj-sarpanch",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-gmadhapar-sarpanch-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-gp-madhapar-sarpanch",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-gvav-gam-sarpanch-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-gp-vav-gam-sarpanch",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-person-gsanand-gam-sarpanch-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "person-gp-sanand-gam-sarpanch",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-parshottam-rupala-2022",
+    "election_id": "elec-vs-2022-ac41",
+    "person_id": "p-parshottam-rupala",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-41",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
   }
 ]

@@ -451,13 +451,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-39",
-    "canonical_name_en": "Representative AC-39 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-39 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-39 (BJP)",
+    "person_id": "p-hardik-patel",
+    "canonical_name_en": "Hardik Patel",
+    "canonical_name_gu": "હાર્દિક પટેલ",
+    "canonical_name_hi": "हार्दिक पटेल",
     "gender": "M",
-    "dob_year": 1979,
-    "photo_url": "/photos/mla_39.jpg",
+    "dob_year": 1993,
+    "photo_url": "/photos/hardik_patel.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -594,13 +594,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-52",
-    "canonical_name_en": "Representative AC-52 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-52 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-52 (BJP)",
+    "person_id": "p-imran-khedawala",
+    "canonical_name_en": "Imran Khedawala",
+    "canonical_name_gu": "ઇમરાન ખેડાવાલા",
+    "canonical_name_hi": "इमरान खेड़ावाला",
     "gender": "M",
-    "dob_year": 1967,
-    "photo_url": "/photos/mla_52.jpg",
+    "dob_year": 1968,
+    "photo_url": "/photos/imran_khedawala.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -616,13 +616,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-54",
-    "canonical_name_en": "Representative AC-54 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-54 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-54 (BJP)",
+    "person_id": "p-shailesh-parmar",
+    "canonical_name_en": "Shailesh Parmar",
+    "canonical_name_gu": "શૈલેષ પરમાર",
+    "canonical_name_hi": "शैलेष परमार",
     "gender": "M",
     "dob_year": 1969,
-    "photo_url": "/photos/mla_54.jpg",
+    "photo_url": "/photos/shailesh_parmar.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -737,13 +737,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-65",
-    "canonical_name_en": "Representative AC-65 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-65 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-65 (BJP)",
+    "person_id": "p-kanti-amrutiya",
+    "canonical_name_en": "Kantilal Amrutiya",
+    "canonical_name_gu": "કાંતિલાલ અમૃતિયા",
+    "canonical_name_hi": "कांतिलाल अमृतिया",
     "gender": "M",
-    "dob_year": 1980,
-    "photo_url": "/photos/mla_65.jpg",
+    "dob_year": 1962,
+    "photo_url": "/photos/kanti_amrutiya.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -891,13 +891,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-79",
-    "canonical_name_en": "Representative AC-79 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-79 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-79 (BJP)",
+    "person_id": "p-hemant-khava",
+    "canonical_name_en": "Hemant Khava",
+    "canonical_name_gu": "હેમંત ખવા",
+    "canonical_name_hi": "हेमंत खवा",
     "gender": "M",
-    "dob_year": 1969,
-    "photo_url": "/photos/mla_79.jpg",
+    "dob_year": 1978,
+    "photo_url": "/photos/hemant_khava.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -935,13 +935,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-83",
-    "canonical_name_en": "Representative AC-83 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-83 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-83 (BJP)",
+    "person_id": "p-arjun-modhwadia",
+    "canonical_name_en": "Arjun Modhwadia",
+    "canonical_name_gu": "અર્જુન મોઢવાડિયા",
+    "canonical_name_hi": "अर्जुन मोढ़वाडिया",
     "gender": "M",
-    "dob_year": 1973,
-    "photo_url": "/photos/mla_83.jpg",
+    "dob_year": 1957,
+    "photo_url": "/photos/arjun_modhwadia.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1133,13 +1133,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-101",
-    "canonical_name_en": "Representative AC-101 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-101 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-101 (BJP)",
+    "person_id": "p-sudhir-vaghani",
+    "canonical_name_en": "Sudhir Vaghani",
+    "canonical_name_gu": "સુધીર વાઘાણી",
+    "canonical_name_hi": "सुधीर वाघाणी",
     "gender": "M",
-    "dob_year": 1966,
-    "photo_url": "/photos/mla_101.jpg",
+    "dob_year": 1979,
+    "photo_url": "/photos/sudhir_vaghani.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1155,13 +1155,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-103",
-    "canonical_name_en": "Representative AC-103 (BJP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-103 (BJP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-103 (BJP)",
+    "person_id": "p-purshottam-solanki",
+    "canonical_name_en": "Purshottam Solanki",
+    "canonical_name_gu": "પુરુષોત્તમ સોલંકી",
+    "canonical_name_hi": "पुरुषोत्तम सोलंकी",
     "gender": "M",
-    "dob_year": 1968,
-    "photo_url": "/photos/mla_103.jpg",
+    "dob_year": 1961,
+    "photo_url": "/photos/purshottam_solanki.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1969,13 +1969,13 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-177",
-    "canonical_name_en": "Representative AC-177 (AAP)",
-    "canonical_name_gu": "પ્રતિનિધિ બેઠક-177 (AAP)",
-    "canonical_name_hi": "प्रतिनिधि सीट-177 (AAP)",
+    "person_id": "p-anant-patel",
+    "canonical_name_en": "Anant Patel",
+    "canonical_name_gu": "અનંત પટેલ",
+    "canonical_name_hi": "अनंत पटेल",
     "gender": "M",
-    "dob_year": 1967,
-    "photo_url": "/photos/mla_177.jpg",
+    "dob_year": 1980,
+    "photo_url": "/photos/anant_patel.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -3643,6 +3643,17 @@
     "dob_year": 1980,
     "photo_url": "/photos/cand_ac41_aap.jpg",
     "photo_source_id": "src-eci-results-2022",
+    "is_active": true
+  },
+  {
+    "person_id": "p-parshottam-rupala",
+    "canonical_name_en": "Parshottam Rupala",
+    "canonical_name_gu": "પુરુષોત્તમ રૂપાલા",
+    "canonical_name_hi": "पुरुषोत्तम रूपाला",
+    "gender": "M",
+    "dob_year": 1954,
+    "photo_url": "/photos/parshottam_rupala.jpg",
+    "photo_source_id": "src-sansad-in",
     "is_active": true
   }
 ]
