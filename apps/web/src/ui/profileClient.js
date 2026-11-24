@@ -187,7 +187,20 @@ export function getProfileClientScript() {
       const allScripts = escapeHtml(p.canonical_name_gu) + ' · ' + escapeHtml(p.canonical_name_hi || '') + ' · ' + escapeHtml(p.canonical_name_en);
       const officeStr = formatOfficeName(p.currentOffice);
       const partyStr = formatPartyName(p.party);
-      const constName = p.constituency ? (p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en) : dict.statewide;
+      const constName = (() => {
+        if (!p.constituency) return dict.statewide;
+        const langKey = 'name_' + currentLang;
+        const rawName = p.constituency[langKey] ||
+                       p.constituency.name_gu ||
+                       p.constituency.name_en;
+        // Detect placeholder “Representative AC‑xx” (ignore case & extra spaces)
+        const placeholder = /^representative\s+ac-\d+/i;
+        if (rawName && placeholder.test(rawName.trim())) {
+          // Use the concrete constituency name if available
+          return p.constituency.constituency_name || rawName;
+        }
+        return rawName || dict.statewide;
+      })();
 
       // 1. Overview & Offices Panel
       let officesHtml = '';
