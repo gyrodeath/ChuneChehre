@@ -857,14 +857,46 @@ export function renderStyles() {
     }
 
     /* Elections Timeline & Scrollable Tables */
-    .timeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: var(--sp-2); margin: var(--sp-3) 0; }
+    .elections-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      margin-bottom: var(--sp-4);
+    }
+    .elections-filter-wrap { width: 100%; max-width: 320px; }
+    .rpa-banner {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: var(--sp-3) var(--sp-4);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+      margin-bottom: var(--sp-5);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--sp-2);
+    }
+    .rpa-banner-text { display: flex; align-items: flex-start; gap: var(--sp-2); flex: 1; min-width: 240px; }
+    .rpa-banner-text .ui-icon { color: var(--accent-text); margin-top: 2px; }
+    .timeline { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-2); margin: var(--sp-3) 0; }
+    @media (min-width: 640px) { .timeline { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .timeline { grid-template-columns: repeat(6, minmax(0, 1fr)); } }
     .timeline-step {
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-md);
       padding: var(--sp-3);
     }
-    .timeline-step .label { font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .timeline-step.is-poll { border-color: var(--accent-border); background: var(--accent-soft); }
+    .timeline-step.is-count { border-color: var(--verified-border); background: var(--verified-bg); }
+    .timeline-step .label { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+    .timeline-step.is-poll .label, .timeline-step.is-poll .val { color: var(--accent-text); }
+    .timeline-step.is-count .label, .timeline-step.is-count .val { color: var(--verified-text); }
     .timeline-step .val { font-weight: 700; color: var(--text-primary); margin-top: 4px; font-size: var(--text-sm); }
 
     .table-scroll-wrap {
@@ -875,10 +907,38 @@ export function renderStyles() {
       border-radius: var(--radius-md);
       margin-top: var(--sp-3);
     }
-    .results-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 560px; }
-    .results-table th, .results-table td { padding: var(--sp-3); border-bottom: 1px solid var(--border-subtle); text-align: left; }
+    .results-table { width: 100%; border-collapse: collapse; font-size: var(--text-sm); min-width: 580px; }
+    .results-table th, .results-table td { padding: var(--sp-2) var(--sp-3); border-bottom: 1px solid var(--border-subtle); text-align: left; vertical-align: middle; }
     .results-table th { background: var(--bg-subtle); font-weight: 700; color: var(--text-secondary); font-size: 0.75rem; text-transform: uppercase; }
     .results-table tr.winner-row { background: var(--verified-bg); }
+    .table-person-btn {
+      width: auto;
+      min-height: var(--touch-min);
+      padding: 6px 4px;
+      background: transparent;
+      border: none;
+      color: var(--accent-text);
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    .table-expand-bar { margin-top: var(--sp-3); display: flex; justify-content: center; }
+    .upcoming-note {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-2);
+      background: var(--pending-bg);
+      border: 1px solid var(--pending-border);
+      color: var(--pending-text);
+      border-radius: var(--radius-md);
+      padding: var(--sp-3) var(--sp-4);
+      font-size: var(--text-sm);
+      margin-top: var(--sp-2);
+    }
 
     .stat-pill {
       display: inline-flex;
@@ -892,6 +952,7 @@ export function renderStyles() {
       font-weight: 600;
       color: var(--text-secondary);
     }
+    .stat-pill.is-accent { background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent-border); }
 
     /* Skeleton Shimmer & Animations */
     .skeleton {

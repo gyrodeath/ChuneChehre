@@ -16,6 +16,7 @@ import { renderHeader, renderFooter } from './ui/chrome.js';
 import { renderHeroSection } from './ui/hero.js';
 import { renderDirectorySection } from './ui/directory.js';
 import { getProfileClientScript } from './ui/profileClient.js';
+import { renderElectionsSection, getElectionsClientScript } from './ui/elections.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -369,30 +370,7 @@ ${renderHeroSection()}
       <div class="ladder-card" data-state="empty" style="text-align: center; color: var(--muted);" data-i18n="ladder_placeholder">મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...</div>
     </div>
 
-    <!-- Elections in My Region (F5) -->
-    <section id="section-elections" style="margin-top: 3.5rem;">
-      <div style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-        <div>
-          <h3 class="section-title" id="elections-title" data-i18n="elections_title" style="margin: 0 0 0.25rem 0;">મારા વિસ્તારની ચૂંટણીઓ (Elections in My Region)</h3>
-          <p id="elections-desc" data-i18n="elections_desc" style="color: var(--muted); font-size: 0.9rem; margin: 0;">તમારા વિસ્તારની ભૂતકાળની અને આગામી ચૂંટણીઓ, સત્તાવાર તારીખો, ઉમેદવારો અને પરિણામો.</p>
-        </div>
-        <div style="min-width: 260px;">
-          <select id="sel-elections-ac" onchange="onElectionRegionChange()">
-            <option value="" data-i18n="all_elections_opt">બધી ચૂંટણીઓ (All Gujarat Elections)...</option>
-          </select>
-        </div>
-      </div>
-
-      <!-- Statutory Silence Notice (RPA 1951 s.126/126A) -->
-      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-left: 4px solid #2563eb; border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.82rem; color: #334155; margin-bottom: 1.5rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-        <span id="rpa-silence-notice" data-i18n="rpa_silence_badge">🔒 <strong>ચૂંટણી કાયદો કલમ ૧૨૬/૧૨૬A સુરક્ષા:</strong> ૪૮ કલાક સાયલન્સ પિરિયડમાં માત્ર સત્તાવાર બૂથ માહિતી જ દર્શાવાય છે. કોઈ પણ ઓપિનિયન પોલ કે એક્ઝિટ પોલ પ્રસિદ્ધ થતા નથી.</span>
-        <span style="font-size: 0.75rem; background: #e2e8f0; color: #475569; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 600;">ECI & SEC Certified</span>
-      </div>
-
-      <div id="elections-container" style="display: flex; flex-direction: column; gap: 1.25rem;">
-        <div style="text-align: center; color: var(--muted); padding: 2rem;" data-i18n="elections_loading">ચૂંટણી માહિતી લોડ થઈ રહી છે...</div>
-      </div>
-    </section>
+${renderElectionsSection()}
 
 ${renderDirectorySection()}
 
@@ -574,7 +552,10 @@ ${renderFooter()}
         elections_title: 'મારા વિસ્તારની ચૂંટણીઓ (Elections in My Region)',
         elections_desc: 'તમારા વિસ્તારની ભૂતકાળની અને આગામી ચૂંટણીઓ, સત્તાવાર તારીખો, ઉમેદવારો અને પરિણામો.',
         all_elections_opt: 'બધી ચૂંટણીઓ (All Gujarat Elections)...',
-        rpa_silence_badge: '🔒 <strong>ચૂંટણી કાયદો કલમ ૧૨૬/૧૨૬A સુરક્ષા:</strong> ૪૮ કલાક સાયલન્સ પિરિયડમાં માત્ર સત્તાવાર બૂથ માહિતી જ દર્શાવાય છે. કોઈ પણ ઓપિનિયન પોલ કે એક્ઝિટ પોલ પ્રસિદ્ધ થતા નથી.',
+        rpa_silence_badge: '<strong>ચૂંટણી કાયદો કલમ ૧૨૬/૧૨૬A સુરક્ષા:</strong> ૪૮ કલાક સાયલન્સ પિરિયડમાં માત્ર સત્તાવાર બૂથ માહિતી જ દર્શાવાય છે. કોઈ પણ ઓપિનિયન પોલ કે એક્ઝિટ પોલ પ્રસિદ્ધ થતા નથી.',
+        sch_notif: 'જાહેરનામું', sch_nom: 'ઉમેદવારી', sch_scrut: 'ચકાસણી', sch_with: 'પાછા ખેંચવા', sch_poll: 'મતદાન', sch_count: 'મતગણતરી',
+        th_rank: 'ક્રમ', th_cand: 'ઉમેદવાર', th_party: 'પક્ષ', th_votes: 'મત', th_pct: 'ટકા %', th_margin: 'અંતર', th_aff: 'એફિડેવિટ',
+        polled_label: 'કુલ મતદાન', show_all_cands: 'બધા ઉમેદવારો જુઓ', show_fewer_cands: 'ઓછા બતાવો', awaiting_notif: 'સત્તાવાર જાહેરાત પેન્ડિંગ:',
         elections_loading: 'ચૂંટણી માહિતી લોડ થઈ રહી છે...',
         export_data_btn: '📥 ઓપન ડેટા (JSON Export)',
         changelog_title: 'સાર્વજનિક ફેરફાર લોગ અને ઓડિટ ટ્રેલ (Public Change Log)',
@@ -730,7 +711,10 @@ ${renderFooter()}
         elections_title: 'मेरे क्षेत्र के चुनाव (Elections in My Region)',
         elections_desc: 'अपने क्षेत्र के पिछले और आगामी चुनाव, आधिकारिक तिथियां, उम्मीदवार और परिणाम देखें।',
         all_elections_opt: 'सभी चुनाव (All Gujarat Elections)...',
-        rpa_silence_badge: '🔒 <strong>जन प्रतिनिधित्व कानून धारा 126/126A सुरक्षा:</strong> 48 घंटे की मौन अवधि में केवल आधिकारिक बूथ जानकारी दिखाई जाती है।',
+        rpa_silence_badge: '<strong>जन प्रतिनिधित्व कानून धारा 126/126A सुरक्षा:</strong> 48 घंटे की मौन अवधि में केवल आधिकारिक बूथ जानकारी दिखाई जाती है।',
+        sch_notif: 'अधिसूचना', sch_nom: 'नामांकन', sch_scrut: 'जांच', sch_with: 'नाम वापसी', sch_poll: 'मतदान', sch_count: 'मतगणना',
+        th_rank: 'रैंक', th_cand: 'उम्मीदवार', th_party: 'दल', th_votes: 'वोट', th_pct: 'मत %', th_margin: 'अंतर', th_aff: 'शपथपत्र',
+        polled_label: 'कुल मतदान', show_all_cands: 'सभी उम्मीदवार देखें', show_fewer_cands: 'कम दिखाएं', awaiting_notif: 'आधिकारिक अधिसूचना लंबित:',
         elections_loading: 'चुनाव जानकारी लोड हो रही है...',
         export_data_btn: '📥 ओपन डेटा (JSON Export)',
         changelog_title: 'सार्वजनिक बदलाव लॉग एवं ऑडिट ट्रेल (Public Change Log)',
@@ -886,7 +870,10 @@ ${renderFooter()}
         elections_title: 'Elections in My Region',
         elections_desc: 'View past and upcoming elections for your region, official schedules, candidate affidavits, and certified results.',
         all_elections_opt: 'All Gujarat Elections...',
-        rpa_silence_badge: '🔒 <strong>RPA 1951 s.126/126A Compliant:</strong> 48-hour statutory silence window strictly enforced. Zero opinion polls or exit polls.',
+        rpa_silence_badge: '<strong>RPA 1951 s.126/126A Compliant:</strong> 48-hour statutory silence window strictly enforced. Zero opinion polls or exit polls.',
+        sch_notif: 'Notification', sch_nom: 'Nominations', sch_scrut: 'Scrutiny', sch_with: 'Withdrawal', sch_poll: 'Polling Day', sch_count: 'Counting',
+        th_rank: 'Rank', th_cand: 'Candidate', th_party: 'Party', th_votes: 'Votes', th_pct: 'Vote %', th_margin: 'Margin', th_aff: 'Affidavit',
+        polled_label: 'Polled', show_all_cands: 'Show all', show_fewer_cands: 'Show top 8', awaiting_notif: 'Awaiting Official Notification:',
         elections_loading: 'Loading election records...',
         export_data_btn: '📥 Open Data (JSON Export)',
         changelog_title: 'Public Change Log & Audit Trail',
@@ -1636,138 +1623,7 @@ ${renderFooter()}
       loadElections(val);
     }
 
-    async function loadElections(constituencyId) {
-      const dict = I18N[currentLang];
-      const cont = document.getElementById('elections-container');
-      if (!cont) return;
-      cont.innerHTML = '<div style="text-align: center; color: var(--muted); padding: 1.5rem;">' + (dict.elections_loading || 'Loading elections...') + '</div>';
-
-      let url = '/api/v1/elections';
-      if (constituencyId) url += '?constituencyId=' + encodeURIComponent(constituencyId);
-
-      const res = await fetch(url);
-      const data = await res.json();
-      const items = data.items || [];
-
-      cont.innerHTML = '';
-      if (items.length === 0) {
-        cont.innerHTML = '<div style="padding: 1.5rem; text-align: center; color: var(--muted);">કોઈ ચૂંટણી રેકોર્ડ ઉપલબ્ધ નથી.</div>';
-        return;
-      }
-
-      items.forEach(e => {
-        const card = document.createElement('div');
-        card.className = 'ladder-card';
-
-        const isUpcoming = e.status && e.status.startsWith('upcoming');
-        const badgeClass = isUpcoming ? 'badge-pending' : 'badge-verified';
-        const badgeText = isUpcoming
-          ? (e.coverage_badge || (currentLang === 'en' ? 'Official Schedule Pending' : currentLang === 'hi' ? 'आधिकारिक अधिसूचना लंबित' : 'સત્તાવાર જાહેરાત પેન્ડિંગ'))
-          : (currentLang === 'en' ? 'Certified Result' : currentLang === 'hi' ? 'प्रमाणित परिणाम' : 'પ્રમાણિત પરિણામ');
-
-        const eTitle = e['title_' + currentLang] || e.title_gu || e.title_en || (e.election_type + ' ' + (e.election_year || ''));
-        const regionName = e.constituency ? (currentLang === 'en' ? e.constituency.name_en : currentLang === 'hi' ? (e.constituency.name_hi || e.constituency.name_en) : e.constituency.name_gu) : (currentLang === 'en' ? 'Statewide Gujarat' : currentLang === 'hi' ? 'राज्यव्यापी गुजरात' : 'સમગ્ર ગુજરાત');
-
-        let scheduleHtml = '';
-        if (e.schedule) {
-          const sch = e.schedule;
-          scheduleHtml = '<div style="margin-top: 0.5rem;">' +
-            '<div style="font-size: 0.75rem; font-weight: 700; color: var(--muted); text-transform: uppercase;">' + (dict.schedule_title || 'Official Schedule:') + '</div>' +
-            '<div class="timeline">' +
-              '<div class="timeline-step"><div class="label">Notification</div><div class="val">' + (sch.notification_date || 'N/A') + '</div></div>' +
-              '<div class="timeline-step"><div class="label">Nominations Close</div><div class="val">' + (sch.nomination_deadline || 'N/A') + '</div></div>' +
-              '<div class="timeline-step"><div class="label">Scrutiny</div><div class="val">' + (sch.scrutiny_date || 'N/A') + '</div></div>' +
-              '<div class="timeline-step"><div class="label">Withdrawal</div><div class="val">' + (sch.withdrawal_deadline || 'N/A') + '</div></div>' +
-              '<div class="timeline-step" style="border-color: #93c5fd; background: #eff6ff;"><div class="label" style="color: #1e40af;">Polling Day</div><div class="val" style="color: #1e40af;">' + (sch.polling_date || e.polling_date || 'N/A') + '</div></div>' +
-              '<div class="timeline-step" style="border-color: #86efac; background: #f0fdf4;"><div class="label" style="color: #166534;">Counting & Results</div><div class="val" style="color: #166534;">' + (sch.counting_date || e.counting_date || 'N/A') + '</div></div>' +
-            '</div>' +
-          '</div>';
-        }
-
-        let tableHtml = '';
-        if (e.candidates && e.candidates.length > 0) {
-          let rowsHtml = '';
-          e.candidates.forEach((cand, idx) => {
-            const p = cand.person;
-            const r = cand.result;
-            const party = cand.party;
-            const isWinner = r?.is_winner || cand.candidacy?.rank === 1;
-            const pName = p ? formatPersonName(p) : (cand.candidacy?.person_id || 'Candidate');
-            const partyStr = party ? formatPartyName(party) : (cand.candidacy?.symbol_name || dict.independent);
-            const votes = r?.votes_received ? r.votes_received.toLocaleString('en-IN') : 'N/A';
-            const pct = r?.vote_share_pct ? r.vote_share_pct + '%' : 'N/A';
-            const margin = r?.margin ? '+' + r.margin.toLocaleString('en-IN') : '-';
-            const affLink = cand.affidavit_url
-              ? '<a href="' + cand.affidavit_url + '" target="_blank" style="font-size: 0.75rem; color: #2563eb; font-weight: 600;">📄 Form 26</a>'
-              : '<span style="color: var(--muted); font-size: 0.75rem;">-</span>';
-
-            const nameHtml = p
-              ? '<a href="javascript:void(0)" onclick="viewProfile(this.dataset.pid)" data-pid="' + p.person_id + '" style="color: inherit; font-weight: 600;">' + pName + '</a>'
-              : pName;
-            const winnerBadge = isWinner
-              ? ' <span style="font-size: 0.7rem; background: #dcfce7; color: #166534; padding: 0.1rem 0.35rem; border-radius: 3px;">' + (dict.winner_label || 'Winner') + '</span>'
-              : '';
-
-            rowsHtml += '<tr class="' + (isWinner ? 'winner-row' : '') + '">' +
-              '<td style="font-weight: 700;">' + (isWinner ? '🏆 ' : '') + (r?.rank || (idx + 1)) + '</td>' +
-              '<td>' + nameHtml + winnerBadge + '</td>' +
-              '<td style="color: #475569;">' + partyStr + '</td>' +
-              '<td style="font-weight: 600;">' + votes + '</td>' +
-              '<td>' + pct + '</td>' +
-              '<td style="color: var(--muted);">' + margin + '</td>' +
-              '<td>' + affLink + '</td>' +
-            '</tr>';
-          });
-
-          let statsSummary = '';
-          if (e.total_voters || e.turnout_pct) {
-            statsSummary = '<div style="display: flex; gap: 0.75rem; flex-wrap: wrap; margin-top: 0.5rem; font-size: 0.8rem;">' +
-              (e.total_voters ? '<span class="stat-pill">' + (dict.voters_label || 'Total Voters') + ': ' + e.total_voters.toLocaleString('en-IN') + '</span>' : '') +
-              (e.total_votes_polled ? '<span class="stat-pill">Polled: ' + e.total_votes_polled.toLocaleString('en-IN') + '</span>' : '') +
-              (e.turnout_pct ? '<span class="stat-pill" style="background: #e0f2fe; color: #0369a1;">' + (dict.turnout_label || 'Turnout') + ': ' + e.turnout_pct + '%</span>' : '') +
-              (e.nota_votes ? '<span class="stat-pill">' + (dict.nota_label || 'NOTA') + ': ' + e.nota_votes.toLocaleString('en-IN') + '</span>' : '') +
-            '</div>';
-          }
-
-          tableHtml = statsSummary +
-            '<div style="overflow-x: auto; margin-top: 0.5rem;">' +
-              '<table class="results-table">' +
-                '<thead>' +
-                  '<tr>' +
-                    '<th>Rank</th><th>Candidate</th><th>Party</th><th>Votes</th><th>Vote %</th><th>Margin</th><th>Affidavit</th>' +
-                  '</tr>' +
-                '</thead>' +
-                '<tbody>' + rowsHtml + '</tbody>' +
-              '</table>' +
-            '</div>';
-        } else if (isUpcoming) {
-          const notes = e['notes_' + currentLang] || e.notes_gu || e.notes_en || 'Official notification from Election Commission of India / State Election Commission Gujarat pending.';
-          tableHtml = '<div style="background: #fffbeb; border: 1px solid #fef3c7; border-radius: 6px; padding: 0.85rem; font-size: 0.85rem; color: #92400e; margin-top: 0.5rem;">' +
-            'ℹ️ <strong>સત્તાવાર જાહેરાત પેન્ડિંગ (Awaiting Notification):</strong> ' + notes +
-          '</div>';
-        }
-
-        const srcTitle = e.source?.title || 'Election Commission of India (ECI) / SEC Gujarat';
-        const srcUrl = e.source?.url || 'https://results.eci.gov.in';
-
-        card.innerHTML = '<div class="card-header">' +
-          '<div>' +
-            '<div style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700;">' +
-              e.election_type.toUpperCase() + ' · ' + regionName + ' · ' + (e.phase || 'Single Phase') +
-            '</div>' +
-            '<h4 style="font-size: 1.1rem; margin: 0.2rem 0;">' + eTitle + '</h4>' +
-          '</div>' +
-          '<span class="tier-badge ' + badgeClass + '">' + badgeText + '</span>' +
-        '</div>' +
-        scheduleHtml +
-        tableHtml +
-        '<div style="font-size: 0.8rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.75rem; flex-wrap: wrap; gap: 0.5rem;">' +
-          '<a href="' + srcUrl + '" target="_blank" class="source-tag">🔍 ' + srcTitle + '</a>' +
-          '<span style="font-size: 0.75rem; color: var(--muted);">' + (e.silence_period_rules || 'RPA 1951 s.126/126A Compliant') + '</span>' +
-        '</div>';
-        cont.appendChild(card);
-      });
-    }
+    ${getElectionsClientScript()}
 
     async function openChangeLogModal() {
       const modal = document.getElementById('modal-changelog');
