@@ -453,17 +453,70 @@ export function renderStyles() {
       color: var(--text-primary);
       margin-bottom: var(--sp-2);
     }
+    .hero-desc {
+      color: var(--text-muted);
+      font-size: var(--text-base);
+      max-width: 68ch;
+    }
 
     /* Segmented Tabs - Mobile Scroll/Wrap Safe */
+    .tabs-shell { position: relative; margin: var(--sp-4) 0; }
     .tabs {
       position: relative;
       display: flex;
       flex-wrap: wrap;
       gap: var(--sp-2);
-      margin: var(--sp-4) 0;
       border-bottom: 1px solid var(--border-subtle);
       padding-bottom: var(--sp-3);
     }
+    .tab-indicator {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: transform var(--dur-base) var(--ease-out), width var(--dur-base) var(--ease-out), opacity var(--dur-fast);
+      pointer-events: none;
+    }
+    .geo-panel { padding: var(--sp-3) 0; display: flex; flex-direction: column; gap: var(--sp-3); align-items: flex-start; }
+    .geo-privacy-note {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4);
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+    }
+    .geo-privacy-note .ui-icon { color: var(--accent-text); margin-top: 2px; }
+    .btn-geo-action { width: auto; min-width: 240px; }
+    @media (max-width: 640px) { .btn-geo-action { width: 100%; } }
+
+    .inline-alert {
+      margin-top: var(--sp-3);
+      padding: var(--sp-3) var(--sp-4);
+      background: var(--pending-bg);
+      border: 1px solid var(--pending-border);
+      color: var(--pending-text);
+      border-radius: var(--radius-md);
+      font-size: var(--text-sm);
+      font-weight: 500;
+    }
+    .disambig-card {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      border-radius: var(--radius-lg);
+      padding: var(--sp-5);
+      margin-bottom: var(--sp-5);
+    }
+    .disambig-head { display: flex; align-items: center; gap: var(--sp-2); color: var(--accent-text); }
+    .disambig-head h3 { font-size: var(--text-base); font-weight: 700; }
+    .disambig-prompt { font-size: var(--text-sm); color: var(--text-secondary); margin: var(--sp-2) 0 var(--sp-3); }
+    .disambig-options { display: flex; gap: var(--sp-2); flex-wrap: wrap; }
+    .low-power .hero-map-bg { display: none; }
     .tab-btn {
       width: auto;
       min-height: var(--touch-min);

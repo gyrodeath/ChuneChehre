@@ -13,6 +13,7 @@ import { GUJARAT_METRICS, auditDataMinimization } from '@chunechehre/core';
 import { renderStyles } from './ui/styles.js';
 import { getClientIconScript } from './ui/icons.js';
 import { renderHeader, renderFooter } from './ui/chrome.js';
+import { renderHeroSection } from './ui/hero.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -358,85 +359,7 @@ function renderClientHTML() {
 ${renderHeader()}
 
   <main id="main-content" tabindex="-1">
-    <section class="hero">
-      <h2 id="hero-title" data-i18n="hero_title">તમારા સેવકને શોધો (Locate Your Sevak)</h2>
-      <p id="hero-desc" data-i18n="hero_desc" style="color: var(--muted); font-size: 0.9rem;">તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.</p>
-
-      <div class="tabs">
-        <button class="tab-btn active" id="tab-drop" data-i18n="tab_dropdown" onclick="switchMode('dropdown')">મતવિસ્તાર પસંદ કરો (Dropdown)</button>
-        <button class="tab-btn" id="tab-mc" data-i18n="tab_mc" onclick="switchMode('mc')">મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)</button>
-        <button class="tab-btn" id="tab-pin" data-i18n="tab_pincode" onclick="switchMode('pincode')">પિન કોડ (PIN Code)</button>
-        <button class="tab-btn" id="tab-geo" data-i18n="tab_geo" onclick="switchMode('geo')">સ્થાન આધારે (Geolocation)</button>
-      </div>
-
-      <!-- Mode 1: Dropdown -->
-      <div id="mode-dropdown" class="input-grid">
-        <div class="field">
-          <label id="lbl-district" data-i18n="label_district">જિલ્લો (District - 34 Districts)</label>
-          <select id="sel-district" onchange="onDistrictChange()">
-            <option value="" data-i18n="opt_select_district">બધા જિલ્લાઓ...</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="lbl-ac" data-i18n="label_ac">વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)</label>
-          <select id="sel-ac" onchange="loadLadder()">
-            <option value="" data-i18n="opt_select_ac">બેઠક પસંદ કરો...</option>
-          </select>
-        </div>
-        <div class="field" style="align-self: flex-end;">
-          <button type="button" class="btn-locate" id="btn-locate-ac" data-i18n="btn_locate" onclick="onLocateClick()">શોધો (Locate)</button>
-        </div>
-      </div>
-
-      <!-- Mode 1b: Municipal Corporation & Ward (Tier 2) -->
-      <div id="mode-mc" style="display:none;" class="input-grid">
-        <div class="field">
-          <label id="lbl-mc" data-i18n="label_mc">મહાનગરપાલિકા (Municipal Corporation - 17 Corps)</label>
-          <select id="sel-mc" onchange="onMCChange()">
-            <option value="" data-i18n="opt_select_mc">મહાનગરપાલિકા પસંદ કરો...</option>
-          </select>
-        </div>
-        <div class="field">
-          <label id="lbl-ward" data-i18n="label_ward">વોર્ડ (Ward)</label>
-          <select id="sel-ward" onchange="loadLadderMC()">
-            <option value="" data-i18n="opt_select_ward">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
-          </select>
-        </div>
-        <div class="field" style="align-self: flex-end;">
-          <button type="button" class="btn-locate" id="btn-locate-mc" data-i18n="btn_locate" onclick="onLocateMCClick()">શોધો (Locate)</button>
-        </div>
-      </div>
-
-      <!-- Mode 2: PIN Code -->
-      <div id="mode-pincode" style="display:none;" class="input-grid">
-        <div class="field">
-          <label id="lbl-pincode" data-i18n="label_pincode">૬-અંકનો પિન કોડ (PIN Code)</label>
-          <input type="text" id="input-pin" placeholder="e.g. 380061, 385535, 382010" maxlength="6">
-        </div>
-        <div class="field" style="align-self: flex-end;">
-          <button class="btn-locate" id="btn-pin" data-i18n="btn_search_pin" onclick="lookupPin()">શોધો (Search PIN)</button>
-        </div>
-      </div>
-
-      <!-- Mode 3: Geolocation -->
-      <div id="mode-geo" style="display:none; padding: 1rem 0;">
-        <p id="geo-note" data-i18n="geo_note" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem;">
-          🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.
-        </p>
-        <button class="btn-locate" id="btn-geo" data-i18n="btn_locate_me" style="max-width: 280px;" onclick="locateByGPS()">મારા સ્થાન આધારે શોધો (Locate Me)</button>
-      </div>
-
-      <div class="meta-box" id="meta-box" data-i18n="meta_box" style="margin-top: 1rem;">
-        <strong>સીમા આંકડા અને વર્ઝન:</strong> ડિલિમિટેશન ઓર્ડર ૨૦૦૮ (વિધાનસભા/લોકસભા) · મહેસૂલ ગેઝેટ ૨ ઓક્ટોબર ૨૦૨૫ (વાવ-થરાદ ૩૪મો જિલ્લો સામેલ) · ૩૪ જિલ્લાઓ · ૧૮૨ ધારાસભ્યો · ૨૬ લોકસભા સાંસદો · ૧૧ રાજ્યસભા સાંસદો.
-      </div>
-    </section>
-
-    <!-- Disambiguation Modal / Box -->
-    <div id="disambig-box" style="display:none; background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 6px; padding: 1rem; margin-bottom: 1.5rem;">
-      <h3 style="color: #1e40af; font-size: 1rem;" id="disambig-title">મતવિસ્તાર સ્પષ્ટતા જરૂરી છે (Disambiguation)</h3>
-      <p style="font-size: 0.85rem; color: #1e3a8a; margin: 0.5rem 0;" id="disambig-prompt"></p>
-      <div id="disambig-options" style="display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
-    </div>
+${renderHeroSection()}
 
     <!-- Representation Ladder Stack (F1) -->
     <h3 id="ladder-title" data-i18n="ladder_title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)</h3>
@@ -569,6 +492,7 @@ ${renderFooter()}
     ${getClientIconScript()}
     let currentLang = 'gu';
     let lastLadderData = null;
+    let lastDisambigData = null;
     let allDistricts = [];
     let allConstituencies = [];
     let allLocalBodies = [];
@@ -593,7 +517,7 @@ ${renderFooter()}
         label_pincode: '૬-અંકનો પિન કોડ (PIN Code)',
         btn_locate: 'શોધો (Locate)',
         btn_search_pin: 'શોધો (Search PIN)',
-        geo_note: '🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.',
+        geo_note: '<strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.',
         btn_locate_me: 'મારા સ્થાન આધારે શોધો (Locate Me)',
         meta_box: '<strong>સીમા આંકડા અને વર્ઝન:</strong> ડિલિમિટેશન ઓર્ડર ૨૦૦૮ (વિધાનસભા/લોકસભા) · મહેસૂલ ગેઝેટ ૨ ઓક્ટોબર ૨૦૨૫ (વાવ-થરાદ ૩૪મો જિલ્લો સામેલ) · ૩૪ જિલ્લાઓ · ૧૮૨ ધારાસભ્યો · ૨૬ લોકસભા સાંસદો · ૧૧ રાજ્યસભા સાંસદો.',
         disambig_title: 'મતવિસ્તાર સ્પષ્ટતા જરૂરી છે (Disambiguation)',
@@ -728,7 +652,7 @@ ${renderFooter()}
         label_pincode: '६-अंकों का पिन कोड (PIN Code)',
         btn_locate: 'खोजें (Locate)',
         btn_search_pin: 'खोजें (Search PIN)',
-        geo_note: '🔒 <strong>गोपनीयता सुरक्षा (DPDP Act):</strong> आपका स्थान सर्वर पर संग्रहीत नहीं होता है। ब्राउज़र में ही सीमाओं का मिलान करके निर्वाचन क्षेत्र तय होता है।',
+        geo_note: '<strong>गोपनीयता सुरक्षा (DPDP Act):</strong> आपका स्थान सर्वर पर संग्रहीत नहीं होता है। ब्राउज़र में ही सीमाओं का मिलान करके निर्वाचन क्षेत्र तय होता है।',
         btn_locate_me: 'मेरे स्थान के आधार पर खोजें (Locate Me)',
         meta_box: '<strong>सीमा आंकड़े एवं संस्करण:</strong> परिसीमन आदेश 2008 (विधानसभा/लोकसभा) · राजस्व राजपत्र 2 अक्टूबर 2025 (वाव-थराद 34वां ज़िला शामिल) · 34 ज़िले · 182 विधायक · 26 लोकसभा सांसद · 11 राज्यसभा सांसद।',
         disambig_title: 'निर्वाचन क्षेत्र स्पष्टता आवश्यक है (Disambiguation)',
@@ -863,7 +787,7 @@ ${renderFooter()}
         label_pincode: '6-digit PIN Code',
         btn_locate: 'Locate',
         btn_search_pin: 'Search PIN',
-        geo_note: '🔒 <strong>Privacy Protected (DPDP Act):</strong> Your location is never logged or stored on our servers. Boundaries are resolved statelessly in your browser.',
+        geo_note: '<strong>Privacy Protected (DPDP Act):</strong> Your location is never logged or stored on our servers. Boundaries are resolved statelessly in your browser.',
         btn_locate_me: 'Use My Location (Locate Me)',
         meta_box: '<strong>Boundary Data & Delimitation:</strong> Delimitation Order 2008 (Vidhan Sabha/Lok Sabha) · Revenue Gazette 2 Oct 2025 (Vav-Tharad 34th District included) · 34 Districts · 182 MLAs · 26 Lok Sabha MPs · 11 Rajya Sabha MPs.',
         disambig_title: 'Constituency Disambiguation Required',
@@ -1206,75 +1130,121 @@ ${renderFooter()}
       renderLadder(data.ladder);
     }
 
+    function showLocateFeedback(msg) {
+      const box = document.getElementById('locate-feedback');
+      if (!box) return;
+      if (!msg) {
+        box.style.display = 'none';
+        box.textContent = '';
+        return;
+      }
+      box.textContent = msg;
+      box.style.display = 'block';
+    }
+
+    function updateTabIndicator() {
+      const active = document.querySelector('.tabs .tab-btn.active');
+      const ind = document.getElementById('tab-indicator');
+      const tabs = document.querySelector('.tabs');
+      if (!active || !ind || !tabs) return;
+      if (active.offsetTop + active.offsetHeight < tabs.offsetHeight - 4) {
+        ind.style.opacity = '0';
+        return;
+      }
+      ind.style.opacity = '1';
+      ind.style.width = active.offsetWidth + 'px';
+      ind.style.transform = 'translateX(' + active.offsetLeft + 'px)';
+    }
+
     function switchMode(mode) {
+      showLocateFeedback('');
       document.getElementById('mode-dropdown').style.display = mode === 'dropdown' ? 'grid' : 'none';
       document.getElementById('mode-mc').style.display = mode === 'mc' ? 'grid' : 'none';
       document.getElementById('mode-pincode').style.display = mode === 'pincode' ? 'grid' : 'none';
-      document.getElementById('mode-geo').style.display = mode === 'geo' ? 'block' : 'none';
+      document.getElementById('mode-geo').style.display = mode === 'geo' ? 'flex' : 'none';
 
-      document.getElementById('tab-drop').classList.toggle('active', mode === 'dropdown');
-      document.getElementById('tab-mc').classList.toggle('active', mode === 'mc');
-      document.getElementById('tab-pin').classList.toggle('active', mode === 'pincode');
-      document.getElementById('tab-geo').classList.toggle('active', mode === 'geo');
+      const map = { 'tab-drop': 'dropdown', 'tab-mc': 'mc', 'tab-pin': 'pincode', 'tab-geo': 'geo' };
+      Object.entries(map).forEach(([id, m]) => {
+        const el = document.getElementById(id);
+        const isOn = mode === m;
+        el.classList.toggle('active', isOn);
+        el.setAttribute('aria-selected', isOn ? 'true' : 'false');
+      });
+      requestAnimationFrame(updateTabIndicator);
+    }
+
+    function renderDisambigBox(data) {
+      const dBox = document.getElementById('disambig-box');
+      if (!data) {
+        lastDisambigData = null;
+        if (dBox) dBox.style.display = 'none';
+        return;
+      }
+      lastDisambigData = data;
+      const dict = I18N[currentLang];
+      dBox.style.display = 'block';
+      document.getElementById('disambig-title').textContent = dict.disambig_title + ' (PIN: ' + data.pincode + ' - ' + data.locality + ')';
+      document.getElementById('disambig-prompt').textContent = currentLang === 'en'
+        ? (data.prompt_en || data.prompt_gu)
+        : currentLang === 'hi'
+          ? (data.prompt_hi || data.prompt_en || data.prompt_gu)
+          : data.prompt_gu;
+      const optCont = document.getElementById('disambig-options');
+      optCont.innerHTML = '';
+      data.options.forEach(opt => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-secondary';
+        let optName = opt.name_gu + ' (' + opt.name_en + ')';
+        if (currentLang === 'en') optName = opt.name_en;
+        else if (currentLang === 'hi') optName = (opt.name_hi || opt.name_gu) + ' (' + opt.name_en + ')';
+        btn.textContent = optName;
+        btn.onclick = () => {
+          renderDisambigBox(null);
+          document.getElementById('sel-ac').value = opt.id;
+          loadLadder(opt.id);
+        };
+        optCont.appendChild(btn);
+      });
     }
 
     async function lookupPin() {
       const dict = I18N[currentLang];
+      showLocateFeedback('');
       const pin = document.getElementById('input-pin').value.trim();
       if (!pin || pin.length !== 6) {
-        alert(dict.pin_invalid);
+        showLocateFeedback(dict.pin_invalid);
         return;
       }
-      const res = await fetch('/api/v1/locate?pincode=' + pin);
+      const res = await fetch('/api/v1/locate?pincode=' + encodeURIComponent(pin));
       const data = await res.json();
 
-      const dBox = document.getElementById('disambig-box');
       if (data.status === 'disambiguation_required') {
-        dBox.style.display = 'block';
-        document.getElementById('disambig-title').textContent = \`\${dict.disambig_title} (PIN: \${data.pincode} - \${data.locality})\`;
-        document.getElementById('disambig-prompt').textContent = currentLang === 'en' ? (data.prompt_en || data.prompt_gu) : currentLang === 'hi' ? (data.prompt_hi || data.prompt_gu) : data.prompt_gu;
-        const optCont = document.getElementById('disambig-options');
-        optCont.innerHTML = '';
-        data.options.forEach(opt => {
-          const btn = document.createElement('button');
-          btn.className = 'btn-primary';
-          btn.style.width = 'auto';
-          btn.style.padding = '0.4rem 0.8rem';
-          btn.style.fontSize = '0.85rem';
-          let optName = opt.name_gu + ' (' + opt.name_en + ')';
-          if (currentLang === 'en') optName = opt.name_en;
-          else if (currentLang === 'hi') optName = (opt.name_hi || opt.name_gu) + ' (' + opt.name_en + ')';
-          btn.textContent = optName;
-          btn.onclick = () => {
-            dBox.style.display = 'none';
-            document.getElementById('sel-ac').value = opt.id;
-            loadLadder(opt.id);
-          };
-          optCont.appendChild(btn);
-        });
+        renderDisambigBox(data);
       } else if (data.status === 'success') {
-        dBox.style.display = 'none';
+        renderDisambigBox(null);
         renderLadder(data.ladder);
       } else {
-        alert(data.message_en || 'PIN code not found.');
+        renderDisambigBox(null);
+        showLocateFeedback(data['message_' + currentLang] || data.message_en || 'PIN code not found.');
       }
     }
 
     function locateByGPS() {
       const dict = I18N[currentLang];
+      showLocateFeedback('');
       if (!navigator.geolocation) {
-        alert(dict.geo_unsupported);
+        showLocateFeedback(dict.geo_unsupported);
         return;
       }
       navigator.geolocation.getCurrentPosition(async (pos) => {
-        // Round coordinates client-side for privacy (2 decimal places ~ 1.1 km)
         const lat = pos.coords.latitude.toFixed(2);
         const lon = pos.coords.longitude.toFixed(2);
         const res = await fetch('/api/v1/locate?lat=' + lat + '&lon=' + lon);
         const data = await res.json();
         renderLadder(data.ladder);
       }, (err) => {
-        alert(dict.geo_error + err.message);
+        showLocateFeedback(dict.geo_error + err.message);
       });
     }
 
@@ -1855,15 +1825,24 @@ ${renderFooter()}
       if (lastLadderData) {
         renderLadder(lastLadderData);
       }
+      if (lastDisambigData) {
+        renderDisambigBox(lastDisambigData);
+      }
+      requestAnimationFrame(updateTabIndicator);
       loadDirectory();
       const elecAc = document.getElementById('sel-elections-ac')?.value || 'ac-41';
       loadElections(elecAc);
     }
 
+    window.addEventListener('resize', updateTabIndicator);
     window.addEventListener('DOMContentLoaded', () => {
+      if (navigator.connection && navigator.connection.saveData) {
+        document.documentElement.classList.add('low-power');
+      }
       if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         applyTheme('dark');
       }
+      updateTabIndicator();
       init();
     });
   </script>
