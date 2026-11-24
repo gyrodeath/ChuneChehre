@@ -10,6 +10,7 @@
     "services/*"
   ],
   "scripts": {
+    "start": "node apps/web/src/server.js",
     "test": "node --test tests/*.test.js",
     "test:quality": "node services/ingestion/src/data_quality_report.js",
     "ingest:tier1": "node services/ingestion/src/ingest_tier1.js",

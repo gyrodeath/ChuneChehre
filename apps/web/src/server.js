@@ -366,39 +366,39 @@ function renderClientHTML() {
   <header>
     <div class="brand">
       <h1>ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)</h1>
-      <p>ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી</p>
+      <p data-i18n="site_subtitle">ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી</p>
     </div>
     <div class="lang-picker">
-      <button class="lang-btn active" onclick="setLang('gu')">ગુજરાતી</button>
-      <button class="lang-btn" onclick="setLang('hi')">हिन्दी</button>
-      <button class="lang-btn" onclick="setLang('en')">English</button>
+      <button class="lang-btn active" data-lang="gu" onclick="setLang('gu')">ગુજરાતી</button>
+      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
+      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
     </div>
   </header>
 
   <main>
     <section class="hero">
-      <h2 id="hero-title">તમારા સેવકને શોધો (Locate Your Sevak)</h2>
-      <p style="color: var(--muted); font-size: 0.9rem;">તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.</p>
+      <h2 id="hero-title" data-i18n="hero_title">તમારા સેવકને શોધો (Locate Your Sevak)</h2>
+      <p id="hero-desc" data-i18n="hero_desc" style="color: var(--muted); font-size: 0.9rem;">તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.</p>
 
       <div class="tabs">
-        <button class="tab-btn active" id="tab-drop" onclick="switchMode('dropdown')">મતવિસ્તાર પસંદ કરો (Dropdown)</button>
-        <button class="tab-btn" id="tab-mc" onclick="switchMode('mc')">મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)</button>
-        <button class="tab-btn" id="tab-pin" onclick="switchMode('pincode')">પિન કોડ (PIN Code)</button>
-        <button class="tab-btn" id="tab-geo" onclick="switchMode('geo')">સ્થાન આધારે (Geolocation)</button>
+        <button class="tab-btn active" id="tab-drop" data-i18n="tab_dropdown" onclick="switchMode('dropdown')">મતવિસ્તાર પસંદ કરો (Dropdown)</button>
+        <button class="tab-btn" id="tab-mc" data-i18n="tab_mc" onclick="switchMode('mc')">મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)</button>
+        <button class="tab-btn" id="tab-pin" data-i18n="tab_pincode" onclick="switchMode('pincode')">પિન કોડ (PIN Code)</button>
+        <button class="tab-btn" id="tab-geo" data-i18n="tab_geo" onclick="switchMode('geo')">સ્થાન આધારે (Geolocation)</button>
       </div>
 
       <!-- Mode 1: Dropdown -->
       <div id="mode-dropdown" class="input-grid">
         <div class="field">
-          <label>જિલ્લો (District - 34 Districts)</label>
+          <label id="lbl-district" data-i18n="label_district">જિલ્લો (District - 34 Districts)</label>
           <select id="sel-district" onchange="onDistrictChange()">
-            <option value="">બધા જિલ્લાઓ...</option>
+            <option value="" data-i18n="opt_select_district">બધા જિલ્લાઓ...</option>
           </select>
         </div>
         <div class="field">
-          <label>વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)</label>
+          <label id="lbl-ac" data-i18n="label_ac">વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)</label>
           <select id="sel-ac" onchange="loadLadder()">
-            <option value="">બેઠક પસંદ કરો...</option>
+            <option value="" data-i18n="opt_select_ac">બેઠક પસંદ કરો...</option>
           </select>
         </div>
       </div>
@@ -406,15 +406,15 @@ function renderClientHTML() {
       <!-- Mode 1b: Municipal Corporation & Ward (Tier 2) -->
       <div id="mode-mc" style="display:none;" class="input-grid">
         <div class="field">
-          <label>મહાનગરપાલિકા (Municipal Corporation - 17 Corps)</label>
+          <label id="lbl-mc" data-i18n="label_mc">મહાનગરપાલિકા (Municipal Corporation - 17 Corps)</label>
           <select id="sel-mc" onchange="onMCChange()">
-            <option value="">મહાનગરપાલિકા પસંદ કરો...</option>
+            <option value="" data-i18n="opt_select_mc">મહાનગરપાલિકા પસંદ કરો...</option>
           </select>
         </div>
         <div class="field">
-          <label>વોર્ડ (Ward)</label>
+          <label id="lbl-ward" data-i18n="label_ward">વોર્ડ (Ward)</label>
           <select id="sel-ward" onchange="loadLadderMC()">
-            <option value="">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
+            <option value="" data-i18n="opt_select_ward">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
           </select>
         </div>
       </div>
@@ -422,23 +422,23 @@ function renderClientHTML() {
       <!-- Mode 2: PIN Code -->
       <div id="mode-pincode" style="display:none;" class="input-grid">
         <div class="field">
-          <label>૬-અંકનો પિન કોડ (PIN Code)</label>
+          <label id="lbl-pincode" data-i18n="label_pincode">૬-અંકનો પિન કોડ (PIN Code)</label>
           <input type="text" id="input-pin" placeholder="e.g. 380061, 385535, 382010" maxlength="6">
         </div>
         <div class="field" style="align-self: flex-end;">
-          <button class="btn-primary" onclick="lookupPin()">શોધો (Search PIN)</button>
+          <button class="btn-primary" id="btn-pin" data-i18n="btn_search_pin" onclick="lookupPin()">શોધો (Search PIN)</button>
         </div>
       </div>
 
       <!-- Mode 3: Geolocation -->
       <div id="mode-geo" style="display:none; padding: 1rem 0;">
-        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem;">
+        <p id="geo-note" data-i18n="geo_note" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem;">
           🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.
         </p>
-        <button class="btn-primary" style="max-width: 250px;" onclick="locateByGPS()">મારા સ્થાન આધારે શોધો (Locate Me)</button>
+        <button class="btn-primary" id="btn-geo" data-i18n="btn_locate_me" style="max-width: 250px;" onclick="locateByGPS()">મારા સ્થાન આધારે શોધો (Locate Me)</button>
       </div>
 
-      <div class="meta-box" style="margin-top: 1rem;">
+      <div class="meta-box" id="meta-box" data-i18n="meta_box" style="margin-top: 1rem;">
         <strong>સીમા આંકડા અને વર્ઝન:</strong> ડિલિમિટેશન ઓર્ડર ૨૦૦૮ (વિધાનસભા/લોકસભા) · મહેસૂલ ગેઝેટ ૨ ઓક્ટોબર ૨૦૨૫ (વાવ-થરાદ ૩૪મો જિલ્લો સામેલ) · ૩૪ જિલ્લાઓ · ૧૮૨ ધારાસભ્યો · ૨૬ લોકસભા સાંસદો · ૧૧ રાજ્યસભા સાંસદો.
       </div>
     </section>
@@ -451,33 +451,33 @@ function renderClientHTML() {
     </div>
 
     <!-- Representation Ladder Stack (F1) -->
-    <h3 style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)</h3>
+    <h3 id="ladder-title" data-i18n="ladder_title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)</h3>
     <div id="ladder-container" class="ladder">
-      <div style="text-align: center; color: var(--muted); padding: 2rem;">મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...</div>
+      <div style="text-align: center; color: var(--muted); padding: 2rem;" data-i18n="ladder_placeholder">મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...</div>
     </div>
 
     <!-- Directory & Search Section (F2) -->
     <section style="margin-top: 3.5rem;">
-      <h3 class="section-title">જનપ્રતિનિધિ ડિરેક્ટરી અને સર્ચ (Directory & Search)</h3>
+      <h3 class="section-title" id="dir-title" data-i18n="dir_title">જનપ્રતિનિધિ ડિરેક્ટરી અને સર્ચ (Directory & Search)</h3>
       <div class="input-grid">
         <div class="field" style="grid-column: span 2;">
-          <label>નામ અથવા બેઠક સર્ચ કરો (ગુજરાતી, हिन्दी, English)</label>
+          <label id="lbl-search" data-i18n="search_label">નામ અથવા બેઠક સર્ચ કરો (ગુજરાતી, हिन्दी, English)</label>
           <input type="text" id="search-input" placeholder="e.g. Bhupendra, પટેલ, Jignesh, હર્ષ, Banaskantha..." oninput="onSearch()">
         </div>
         <div class="field">
-          <label>સ્તર (Governance Level)</label>
+          <label id="lbl-filter" data-i18n="filter_level_label">સ્તર (Governance Level)</label>
           <select id="filter-level" onchange="onSearch()">
-            <option value="">બધા સ્તર...</option>
-            <option value="chief_minister">મુખ્યમંત્રી (Chief Minister)</option>
-            <option value="cabinet_minister">મંત્રીમંડળ (Ministers)</option>
-            <option value="vidhan_sabha">ધારાસભ્ય (MLA - Vidhan Sabha)</option>
-            <option value="lok_sabha">સાંસદ (MP - Lok Sabha)</option>
-            <option value="rajya_sabha">રાજ્યસભા સાંસદ (Rajya Sabha)</option>
-            <option value="municipal_corp">કોર્પોરેટર / મેયર (Corporators & Mayors)</option>
-            <option value="dist_panchayat">જિલ્લા પંચાયત પ્રમુખ (District Panchayat Presidents)</option>
-            <option value="municipality">નગરપાલિકા પ્રમુખ (Municipality Presidents)</option>
-            <option value="taluka_panchayat">તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)</option>
-            <option value="gram_panchayat">સરપંચ (Gram Panchayat Sarpanch)</option>
+            <option value="" data-i18n="opt_all_levels">બધા સ્તર...</option>
+            <option value="chief_minister" data-i18n="opt_cm">મુખ્યમંત્રી (Chief Minister)</option>
+            <option value="cabinet_minister" data-i18n="opt_cabinet">મંત્રીમંડળ (Ministers)</option>
+            <option value="vidhan_sabha" data-i18n="opt_mla">ધારાસભ્ય (MLA - Vidhan Sabha)</option>
+            <option value="lok_sabha" data-i18n="opt_mp_ls">સાંસદ (MP - Lok Sabha)</option>
+            <option value="rajya_sabha" data-i18n="opt_mp_rs">રાજ્યસભા સાંસદ (Rajya Sabha)</option>
+            <option value="municipal_corp" data-i18n="opt_corp">કોર્પોરેટર / મેયર (Corporators & Mayors)</option>
+            <option value="dist_panchayat" data-i18n="opt_dp">જિલ્લા પંચાયત પ્રમુખ (District Panchayat Presidents)</option>
+            <option value="municipality" data-i18n="opt_muni">નગરપાલિકા પ્રમુખ (Municipality Presidents)</option>
+            <option value="taluka_panchayat" data-i18n="opt_tp">તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)</option>
+            <option value="gram_panchayat" data-i18n="opt_gp">સરપંચ (Gram Panchayat Sarpanch)</option>
           </select>
         </div>
       </div>
@@ -486,15 +486,15 @@ function renderClientHTML() {
 
     <!-- Methodology & Neutrality Brief (Acceptance Checklist) -->
     <section style="margin-top: 4rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
-      <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)</h3>
+      <h3 id="principles-title" data-i18n="principles_title" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)</h3>
       <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: #334155; display: flex; flex-direction: column; gap: 0.5rem;">
-        <li><strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.</li>
-        <li><strong>સમાન વ્યવહાર (Equal Treatment):</strong> શાસક પક્ષ, વિરોધ પક્ષ અથવા અપક્ષ - તમામ પ્રતિનિધિઓ માટે સમાન ટેમ્પલેટ અને સમાન ક્રમ રાખવામાં આવે છે. સોર્ટિંગ હંમેશા અકારાદિ ક્રમે (Alphabetical) હોય છે.</li>
-        <li><strong>નિર્દોષતાનું અનુમાન (Status Taxonomy):</strong> અદાલતી કેસોમાં ક્યારેય પક્ષપાતી લેબલ વાપરવામાં આવતા નથી. કેસની વર્તમાન સ્થિતિ (FIR &rarr; ચાર્જશીટ &rarr; ટ્રાયલ &rarr; નિર્દોષ છૂટકારો) સ્પષ્ટ દર્શાવાય છે.</li>
-        <li><strong>જાહેર ભૂમિકા સુધી મર્યાદિત:</strong> વ્યક્તિગત ફોન નંબર, રહેઠાણનું સરનામું, આધાર કે પાન નંબર જેવી અંગત માહિતી ક્યારેય પ્રસિદ્ધ કરવામાં આવતી નથી (DPDP Act 2023 compliant).</li>
+        <li data-i18n="p_source"><strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.</li>
+        <li data-i18n="p_equal"><strong>સમાન વ્યવહાર (Equal Treatment):</strong> શાસક પક્ષ, વિરોધ પક્ષ અથવા અપક્ષ - તમામ પ્રતિનિધિઓ માટે સમાન ટેમ્પલેટ અને સમાન ક્રમ રાખવામાં આવે છે. સોર્ટિંગ હંમેશા અકારાદિ ક્રમે (Alphabetical) હોય છે.</li>
+        <li data-i18n="p_innocence"><strong>નિર્દોષતાનું અનુમાન (Status Taxonomy):</strong> અદાલતી કેસોમાં ક્યારેય પક્ષપાતી લેબલ વાપરવામાં આવતા નથી. કેસની વર્તમાન સ્થિતિ (FIR &rarr; ચાર્જશીટ &rarr; ટ્રાયલ &rarr; નિર્દોષ છૂટકારો) સ્પષ્ટ દર્શાવાય છે.</li>
+        <li data-i18n="p_privacy"><strong>જાહેર ભૂમિકા સુધી મર્યાદિત:</strong> વ્યક્તિગત ફોન નંબર, રહેઠાણનું સરનામું, આધાર કે પાન નંબર જેવી અંગત માહિતી ક્યારેય પ્રસિદ્ધ કરવામાં આવતી નથી (DPDP Act 2023 compliant).</li>
       </ul>
       <div style="margin-top: 1rem;">
-        <button class="btn-primary" style="max-width: 220px; font-size: 0.85rem;" onclick="openCorrectionModal()">ભૂલની જાણ કરો / સુધારો સૂચવો</button>
+        <button class="btn-primary" id="btn-report-error" data-i18n="btn_report_error" style="max-width: 260px; font-size: 0.85rem;" onclick="openCorrectionModal()">ભૂલની જાણ કરો / સુધારો સૂચવો</button>
       </div>
     </section>
   </main>
@@ -502,31 +502,31 @@ function renderClientHTML() {
   <!-- Correction / Right of Reply Modal -->
   <div id="modal-correction" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000; padding: 1rem;">
     <div style="background: white; border-radius: 8px; max-width: 500px; width: 100%; padding: 1.5rem; max-height: 90vh; overflow-y: auto;">
-      <h3 style="margin-bottom: 0.5rem;">ભૂલ સુધારો / સત્તાવાર પ્રત્યુત્તર (Right of Reply)</h3>
-      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem;">ચૂંટાયેલા પ્રતિનિધિ અથવા નાગરિક સત્તાવાર પુરાવા સાથે સુધારો સબમિટ કરી શકે છે. ૭૨ કલાકમાં સમીક્ષા કરવામાં આવશે.</p>
+      <h3 style="margin-bottom: 0.5rem;" data-i18n="corr_modal_title">ભૂલ સુધારો / સત્તાવાર પ્રત્યુત્તર (Right of Reply)</h3>
+      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem;" data-i18n="corr_modal_desc">ચૂંટાયેલા પ્રતિનિધિ અથવા નાગરિક સત્તાવાર પુરાવા સાથે સુધારો સબમિટ કરી શકે છે. ૭૨ કલાકમાં સમીક્ષા કરવામાં આવશે.</p>
       <div class="field" style="margin-bottom: 0.75rem;">
-        <label>સુધારા પ્રકાર (Type)</label>
+        <label data-i18n="corr_lbl_type">સુધારા પ્રકાર (Type)</label>
         <select id="corr-type">
-          <option value="error_report">તથ્યલક્ષી ભૂલ રિપોર્ટ (Factual Error Report)</option>
-          <option value="source_submission">નવો સત્તાવાર સ્રોત (Submit Verified Source)</option>
-          <option value="right_of_reply">પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)</option>
+          <option value="error_report" data-i18n="corr_opt_error">તથ્યલક્ષી ભૂલ રિપોર્ટ (Factual Error Report)</option>
+          <option value="source_submission" data-i18n="corr_opt_source">નવો સત્તાવાર સ્રોત (Submit Verified Source)</option>
+          <option value="right_of_reply" data-i18n="corr_opt_reply">પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)</option>
         </select>
       </div>
       <div class="field" style="margin-bottom: 0.75rem;">
-        <label>તમારું નામ (Name - Optional)</label>
+        <label data-i18n="corr_lbl_name">તમારું નામ (Name - Optional)</label>
         <input type="text" id="corr-name" placeholder="તમારું નામ...">
       </div>
       <div class="field" style="margin-bottom: 0.75rem;">
-        <label>સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)</label>
+        <label data-i18n="corr_lbl_email">સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)</label>
         <input type="email" id="corr-email" placeholder="email@domain.com">
       </div>
       <div class="field" style="margin-bottom: 0.75rem;">
-        <label>વિગત / પુરાવા લિંક (Details & Evidence URL)</label>
+        <label data-i18n="corr_lbl_msg">વિગત / પુરાવા લિંક (Details & Evidence URL)</label>
         <textarea id="corr-msg" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;"></textarea>
       </div>
       <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-        <button class="btn-primary" onclick="submitCorrection()">સબમિટ કરો (Submit)</button>
-        <button style="background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px;" onclick="closeCorrectionModal()">રદ કરો</button>
+        <button class="btn-primary" onclick="submitCorrection()" data-i18n="corr_btn_submit">સબમિટ કરો (Submit)</button>
+        <button style="background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px;" onclick="closeCorrectionModal()" data-i18n="corr_btn_cancel">રદ કરો</button>
       </div>
     </div>
   </div>
@@ -534,46 +534,425 @@ function renderClientHTML() {
   <footer>
     <div class="footer-inner">
       <div>
-        <h4>ChuneChehre (ચૂંટેલા ચહેરા)</h4>
-        <p>ગુજરાત રાજ્ય - પ્રથમ તબક્કો (Phase 1 launch). ખુલ્લી, વિશ્વસનીય અને તટસ્થ લોકશાહી જાગૃતિ માટે સમર્પિત.</p>
+        <h4 data-i18n="footer_about_title">ChuneChehre (ચૂંટેલા ચહેરા)</h4>
+        <p data-i18n="footer_about_p1">ગુજરાત રાજ્ય - પ્રથમ તબક્કો (Phase 1 launch). ખુલ્લી, વિશ્વસનીય અને તટસ્થ લોકશાહી જાગૃતિ માટે સમર્પિત.</p>
         <p style="margin-top: 0.5rem; font-size: 0.75rem;">Open Source under AGPL-3.0 · Hosted on AWS ap-south-1 (Mumbai).</p>
       </div>
       <div>
-        <h4>ઝડપી લિંક્સ (Navigation)</h4>
-        <p><a href="#hero-title">સેવક શોધો</a></p>
-        <p><a href="#search-input">પ્રતિનિધિ ડિરેક્ટરી</a></p>
-        <p><a href="/api/openapi.json" target="_blank">OpenAPI દસ્તાવેજીકરણ (API)</a></p>
-        <p><a href="javascript:void(0)" onclick="openCorrectionModal()">ભૂલ સુધારો / Right of Reply</a></p>
+        <h4 data-i18n="footer_nav_title">ઝડપી લિંક્સ (Navigation)</h4>
+        <p><a href="#hero-title" data-i18n="footer_nav_locate">સેવક શોધો</a></p>
+        <p><a href="#search-input" data-i18n="footer_nav_dir">પ્રતિનિધિ ડિરેક્ટરી</a></p>
+        <p><a href="/api/openapi.json" target="_blank" data-i18n="footer_nav_api">OpenAPI દસ્તાવેજીકરણ (API)</a></p>
+        <p><a href="javascript:void(0)" onclick="openCorrectionModal()" data-i18n="footer_nav_reply">ભૂલ સુધારો / Right of Reply</a></p>
       </div>
       <div>
-        <h4>સત્તાવાર સ્રોતો (Primary Sources)</h4>
-        <p><a href="https://results.eci.gov.in" target="_blank">ભારતનું ચૂંટણી પંચ (ECI)</a></p>
-        <p><a href="https://gla.gujarat.gov.in" target="_blank">ગુજરાત વિધાનસભા (GLA)</a></p>
-        <p><a href="https://sansad.in" target="_blank">ભારતીય સંસદ (Digital Sansad)</a></p>
-        <p><a href="https://affidavitarchive.nic.in" target="_blank">એફિડેવિટ પોર્ટલ (Form 26)</a></p>
+        <h4 data-i18n="footer_sources_title">સત્તાવાર સ્રોતો (Primary Sources)</h4>
+        <p><a href="https://results.eci.gov.in" target="_blank" data-i18n="footer_src_eci">ભારતનું ચૂંટણી પંચ (ECI)</a></p>
+        <p><a href="https://gla.gujarat.gov.in" target="_blank" data-i18n="footer_src_gla">ગુજરાત વિધાનસભા (GLA)</a></p>
+        <p><a href="https://sansad.in" target="_blank" data-i18n="footer_src_sansad">ભારતીય સંસદ (Digital Sansad)</a></p>
+        <p><a href="https://affidavitarchive.nic.in" target="_blank" data-i18n="footer_src_affidavit">એફિડેવિટ પોર્ટલ (Form 26)</a></p>
       </div>
     </div>
   </footer>
 
   <script>
     let currentLang = 'gu';
+    let lastLadderData = null;
     let allDistricts = [];
     let allConstituencies = [];
     let allLocalBodies = [];
+
+    const I18N = {
+      gu: {
+        site_subtitle: 'ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી',
+        hero_title: 'તમારા સેવકને શોધો (Locate Your Sevak)',
+        hero_desc: 'તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.',
+        tab_dropdown: 'મતવિસ્તાર પસંદ કરો (Dropdown)',
+        tab_mc: 'મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)',
+        tab_pincode: 'પિન કોડ (PIN Code)',
+        tab_geo: 'સ્થાન આધારે (Geolocation)',
+        label_district: 'જિલ્લો (District - 34 Districts)',
+        opt_select_district: 'બધા જિલ્લાઓ...',
+        label_ac: 'વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)',
+        opt_select_ac: 'બેઠક પસંદ કરો...',
+        label_mc: 'મહાનગરપાલિકા (Municipal Corporation - 17 Corps)',
+        opt_select_mc: 'મહાનગરપાલિકા પસંદ કરો...',
+        label_ward: 'વોર્ડ (Ward)',
+        opt_select_ward: 'પહેલા મહાનગરપાલિકા પસંદ કરો...',
+        label_pincode: '૬-અંકનો પિન કોડ (PIN Code)',
+        btn_search_pin: 'શોધો (Search PIN)',
+        geo_note: '🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.',
+        btn_locate_me: 'મારા સ્થાન આધારે શોધો (Locate Me)',
+        meta_box: '<strong>સીમા આંકડા અને વર્ઝન:</strong> ડિલિમિટેશન ઓર્ડર ૨૦૦૮ (વિધાનસભા/લોકસભા) · મહેસૂલ ગેઝેટ ૨ ઓક્ટોબર ૨૦૨૫ (વાવ-થરાદ ૩૪મો જિલ્લો સામેલ) · ૩૪ જિલ્લાઓ · ૧૮૨ ધારાસભ્યો · ૨૬ લોકસભા સાંસદો · ૧૧ રાજ્યસભા સાંસદો.',
+        disambig_title: 'મતવિસ્તાર સ્પષ્ટતા જરૂરી છે (Disambiguation)',
+        ladder_title: 'તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)',
+        ladder_placeholder: 'મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...',
+        dir_title: 'જનપ્રતિનિધિ ડિરેક્ટરી અને સર્ચ (Directory & Search)',
+        search_label: 'નામ અથવા બેઠક સર્ચ કરો (ગુજરાતી, हिन्दी, English)',
+        search_placeholder: 'e.g. ભૂપેન્દ્ર, પટેલ, Jignesh, હર્ષ, Banaskantha...',
+        filter_level_label: 'સ્તર (Governance Level)',
+        opt_all_levels: 'બધા સ્તર...',
+        opt_cm: 'મુખ્યમંત્રી (Chief Minister)',
+        opt_cabinet: 'મંત્રીમંડળ (Ministers)',
+        opt_mla: 'ધારાસભ્ય (MLA - Vidhan Sabha)',
+        opt_mp_ls: 'સાંસદ (MP - Lok Sabha)',
+        opt_mp_rs: 'રાજ્યસભા સાંસદ (Rajya Sabha)',
+        opt_corp: 'કોર્પોરેટર / મેયર (Corporators & Mayors)',
+        opt_dp: 'જિલ્લા પંચાયત પ્રમુખ (District Panchayat Presidents)',
+        opt_muni: 'નગરપાલિકા પ્રમુખ (Municipality Presidents)',
+        opt_tp: 'તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)',
+        opt_gp: 'સરપંચ (Gram Panchayat Sarpanch)',
+        principles_title: 'સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)',
+        p_source: '<strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.',
+        p_equal: '<strong>સમાન વ્યવહાર (Equal Treatment):</strong> શાસક પક્ષ, વિરોધ પક્ષ અથવા અપક્ષ - તમામ પ્રતિનિધિઓ માટે સમાન ટેમ્પલેટ અને સમાન ક્રમ રાખવામાં આવે છે. સોર્ટિંગ હંમેશા અકારાદિ ક્રમે (Alphabetical) હોય છે.',
+        p_innocence: '<strong>નિર્દોષતાનું અનુમાન (Status Taxonomy):</strong> અદાલતી કેસોમાં ક્યારેય પક્ષપાતી લેબલ વાપરવામાં આવતા નથી. કેસની વર્તમાન સ્થિતિ (FIR &rarr; ચાર્જશીટ &rarr; ટ્રાયલ &rarr; નિર્દોષ છૂટકારો) સ્પષ્ટ દર્શાવાય છે.',
+        p_privacy: '<strong>જાહેર ભૂમિકા સુધી મર્યાદિત:</strong> વ્યક્તિગત ફોન નંબર, રહેઠાણનું સરનામું, આધાર કે પાન નંબર જેવી અંગત માહિતી ક્યારેય પ્રસિદ્ધ કરવામાં આવતી નથી (DPDP Act 2023 compliant).',
+        btn_report_error: 'ભૂલની જાણ કરો / સુધારો સૂચવો',
+        corr_modal_title: 'ભૂલ સુધારો / સત્તાવાર પ્રત્યુત્તર (Right of Reply)',
+        corr_modal_desc: 'ચૂંટાયેલા પ્રતિનિધિ અથવા નાગરિક સત્તાવાર પુરાવા સાથે સુધારો સબમિટ કરી શકે છે. ૭૨ કલાકમાં સમીક્ષા કરવામાં આવશે.',
+        corr_lbl_type: 'સુધારા પ્રકાર (Type)',
+        corr_opt_error: 'તથ્યલક્ષી ભૂલ રિપોર્ટ (Factual Error Report)',
+        corr_opt_source: 'નવો સત્તાવાર સ્રોત (Submit Verified Source)',
+        corr_opt_reply: 'પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)',
+        corr_lbl_name: 'તમારું નામ (Name - Optional)',
+        corr_lbl_email: 'સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)',
+        corr_lbl_msg: 'વિગત / પુરાવા લિંક (Details & Evidence URL)',
+        corr_btn_submit: 'સબમિટ કરો (Submit)',
+        corr_btn_cancel: 'રદ કરો',
+        footer_about_title: 'ChuneChehre (ચૂંટેલા ચહેરા)',
+        footer_about_p1: 'ગુજરાત રાજ્ય - પ્રથમ તબક્કો (Phase 1 launch). ખુલ્લી, વિશ્વસનીય અને તટસ્થ લોકશાહી જાગૃતિ માટે સમર્પિત.',
+        footer_nav_title: 'ઝડપી લિંક્સ (Navigation)',
+        footer_nav_locate: 'સેવક શોધો',
+        footer_nav_dir: 'પ્રતિનિધિ ડિરેક્ટરી',
+        footer_nav_api: 'OpenAPI દસ્તાવેજીકરણ (API)',
+        footer_nav_reply: 'ભૂલ સુધારો / Right of Reply',
+        footer_sources_title: 'સત્તાવાર સ્રોતો (Primary Sources)',
+        footer_src_eci: 'ભારતનું ચૂંટણી પંચ (ECI)',
+        footer_src_gla: 'ગુજરાત વિધાનસભા (GLA)',
+        footer_src_sansad: 'ભારતીય સંસદ (Digital Sansad)',
+        footer_src_affidavit: 'એફિડેવિટ પોર્ટલ (Form 26)',
+        tier_prefix: 'સ્તર ',
+        badge_verified: 'સત્તાવાર ચકાસાયેલ',
+        badge_pending: 'માહિતી ઉપલબ્ધ નથી',
+        src_eci_gla: '🔍 સત્તાવાર ચૂંટણી રેકોર્ડ ECI / GLA',
+        src_sec_gujarat: '🔍 સત્તાવાર સ્થાનિક ચૂંટણી રેકોર્ડ SEC Gujarat',
+        view_full_profile: 'સંપૂર્ણ પ્રોફાઇલ જુઓ &rarr;',
+        all_details: 'તમામ વિગતો &rarr;',
+        details: 'વિગતો &rarr;',
+        mayor_label: 'મહાનગરપાલિકા મેયર (Mayor)',
+        mayor_profile: 'મેયર પ્રોફાઇલ &rarr;',
+        ward_corps_label: 'વોર્ડના ૪ ચૂંટાયેલા કોર્પોરેટરો (૫૦% મહિલા અનામત):',
+        ward_seats_certified: 'વોર્ડ બેઠકો: ૪/૪ પ્રમાણિત',
+        pilot_gps_label: 'મોડેલ ડિજિટાઈઝ્ડ ગ્રામ પંચાયતો (Pilot Digitized Gram Panchayats):',
+        seat_prefix: 'બેઠક: ',
+        statewide: 'રાજ્યવ્યાપી',
+        equal_rank_label: 'સમાન ક્રમાંક · અકારાદિ સોર્ટ',
+        independent: 'અપક્ષ',
+        rep_default: 'જનપ્રતિનિધિ',
+        general_seat: 'સામાન્ય બેઠક (General)',
+        no_data_level: 'આ સ્તર માટે સત્તાવાર રેકોર્ડ્સ ટૂંક સમયમાં ઉપલબ્ધ થશે.',
+        select_ward_prompt: 'વોર્ડ પસંદ કરો...',
+        wards_pending: 'વોર્ડ ઉપલબ્ધ નથી (ડિલિમિટેશન પેન્ડિંગ)',
+        ward_prefix: 'વોર્ડ ',
+        pin_invalid: 'કૃપા કરીને ૬-અંકનો માન્ય પિન કોડ દાખલ કરો.',
+        geo_unsupported: 'આ બ્રાઉઝરમાં જીઓલોકેશન ઉપલબ્ધ નથી.',
+        geo_error: 'સ્થાન નક્કી કરવામાં ભૂલ: ',
+        affidavits_title: 'ચૂંટણી એફિડેવિટ ડેટા (Form 26 Affidavits)',
+        assets_label: 'કુલ સંપત્તિ (Assets)',
+        liabilities_label: 'દેવાં (Liabilities)',
+        education_label: 'શિક્ષણ (Education)',
+        affidavit_pdf_btn: '📄 સત્તાવાર ફોર્મ ૨૬ એફિડેવિટ (PDF) ડાઉનલોડ &rarr;',
+        cases_title: 'કેસ અને વિવાદો (Cases & Controversies - Presumption of Innocence)',
+        no_cases_declared: 'ચૂંટણી એફિડેવિટ મુજબ કોઈ કેસ જાહેર કરાયેલ નથી.',
+        court_ref: 'કોર્ટ સંદર્ભ: ',
+        court_label: 'અદાલત: ',
+        court_review: 'ચકાસણી: ૨-સમીક્ષક માન્યતા',
+        acquitted_closed: 'નિર્દોષ / બંધ',
+        pending_trial: 'ન્યાયાધીન',
+        achievements_title: 'કાર્ય અને સિદ્ધિઓ (Work & Achievements - Source-Backed)',
+        no_achievements: 'સત્તાવાર ઓડિટ રેકોર્ડ ઉપલબ્ધતા મુજબ અહેવાલિત થશે.',
+        source_label: 'સ્રોત: ',
+        official_record: 'સત્તાવાર રેકોર્ડ',
+        close_btn: 'બંધ કરો',
+        nil_text: 'શૂન્ય (Nil)'
+      },
+      hi: {
+        site_subtitle: 'गुजरात के निर्वाचित प्रतिनिधियों के बारे में आधिकारिक सार्वजनिक जानकारी',
+        hero_title: 'अपने सेवक को खोजें (Locate Your Sevak)',
+        hero_desc: 'अपने क्षेत्र के सभी स्तरों के निर्वाचित प्रतिनिधि, उनका कार्य, चुनाव परिणाम और आधिकारिक शपथपत्र देखें।',
+        tab_dropdown: 'निर्वाचन क्षेत्र चुनें (Dropdown)',
+        tab_mc: 'नगर निगम और वार्ड (Corporation & Ward)',
+        tab_pincode: 'पिन कोड (PIN Code)',
+        tab_geo: 'स्थान के आधार पर (Geolocation)',
+        label_district: 'ज़िला (District - 34 Districts)',
+        opt_select_district: 'सभी ज़िले...',
+        label_ac: 'विधानसभा सीट (Assembly Constituency - 182 Seats)',
+        opt_select_ac: 'सीट चुनें...',
+        label_mc: 'नगर निगम (Municipal Corporation - 17 Corps)',
+        opt_select_mc: 'नगर निगम चुनें...',
+        label_ward: 'वार्ड (Ward)',
+        opt_select_ward: 'पहले नगर निगम चुनें...',
+        label_pincode: '६-अंकों का पिन कोड (PIN Code)',
+        btn_search_pin: 'खोजें (Search PIN)',
+        geo_note: '🔒 <strong>गोपनीयता सुरक्षा (DPDP Act):</strong> आपका स्थान सर्वर पर संग्रहीत नहीं होता है। ब्राउज़र में ही सीमाओं का मिलान करके निर्वाचन क्षेत्र तय होता है।',
+        btn_locate_me: 'मेरे स्थान के आधार पर खोजें (Locate Me)',
+        meta_box: '<strong>सीमा आंकड़े एवं संस्करण:</strong> परिसीमन आदेश 2008 (विधानसभा/लोकसभा) · राजस्व राजपत्र 2 अक्टूबर 2025 (वाव-थराद 34वां ज़िला शामिल) · 34 ज़िले · 182 विधायक · 26 लोकसभा सांसद · 11 राज्यसभा सांसद।',
+        disambig_title: 'निर्वाचन क्षेत्र स्पष्टता आवश्यक है (Disambiguation)',
+        ladder_title: 'आपका प्रतिनिधित्व ढांचा (Representation Ladder)',
+        ladder_placeholder: 'निर्वाचन क्षेत्र चुनें या पिन कोड दर्ज करें...',
+        dir_title: 'जनप्रतिनिधि निर्देशिका और खोज (Directory & Search)',
+        search_label: 'नाम या सीट खोजें (ગુજરાતી, हिन्दी, English)',
+        search_placeholder: 'उदा. भूपेंद्र, पटेल, Jignesh, हर्ष, बनासकांठा...',
+        filter_level_label: 'शासन स्तर (Governance Level)',
+        opt_all_levels: 'सभी स्तर...',
+        opt_cm: 'मुख्यमंत्री (Chief Minister)',
+        opt_cabinet: 'मंत्रिमंडल (Ministers)',
+        opt_mla: 'विधायक (MLA - Vidhan Sabha)',
+        opt_mp_ls: 'सांसद (MP - Lok Sabha)',
+        opt_mp_rs: 'राज्यसभा सांसद (Rajya Sabha)',
+        opt_corp: 'पार्षद / महापौर (Corporators & Mayors)',
+        opt_dp: 'ज़िला पंचायत अध्यक्ष (District Panchayat Presidents)',
+        opt_muni: 'नगरपालिका अध्यक्ष (Municipality Presidents)',
+        opt_tp: 'तालुका पंचायत अध्यक्ष (Taluka Panchayat Presidents)',
+        opt_gp: 'सरपंच (Gram Panchayat Sarpanch)',
+        principles_title: 'सिद्धांत और तटस्थता (Non-Partisan Methodology)',
+        p_source: '<strong>प्रमाण आधारित (Source-Backed):</strong> प्रत्येक तथ्य के साथ आधिकारिक सरकारी दस्तावेज, अदालत के आदेश या चुनाव आयोग का लिंक होता है। बिना स्रोत के कोई जानकारी प्रकाशित नहीं होती।',
+        p_equal: '<strong>समान व्यवहार (Equal Treatment):</strong> सत्ता पक्ष, विपक्ष या निर्दलीय - सभी प्रतिनिधियों के लिए समान टेम्पलेट और समान क्रम रहता है। डिफ़ॉल्ट क्रम वर्णमाला (Alphabetical) अनुसार होता है।',
+        p_innocence: '<strong>निर्दोषता का अनुमान (Status Taxonomy):</strong> कानूनी मामलों में कभी पक्षपाती लेबल का उपयोग नहीं होता। मामले की वर्तमान स्थिति (FIR &rarr; चार्जशीट &rarr; ट्रायल &rarr; दोषमुक्त/निर्दोष) स्पष्ट दिखाई जाती है।',
+        p_privacy: '<strong>सार्वजनिक भूमिका तक सीमित:</strong> व्यक्तिगत फ़ोन नंबर, आवासीय पता, आधार या पैन जैसी निजी जानकारी कभी प्रकाशित नहीं की जाती (DPDP Act 2023 compliant)।',
+        btn_report_error: 'त्रुटि रिपोर्ट करें / सुधार का सुझाव दें',
+        corr_modal_title: 'त्रुटि सुधार / आधिकारिक प्रतिउत्तर (Right of Reply)',
+        corr_modal_desc: 'निर्वाचित प्रतिनिधि या नागरिक आधिकारिक साक्ष्य के साथ सुधार प्रस्तुत कर सकते हैं। 72 घंटों में समीक्षा की जाएगी।',
+        corr_lbl_type: 'सुधार प्रकार (Type)',
+        corr_opt_error: 'तथ्यात्मक त्रुटि रिपोर्ट (Factual Error Report)',
+        corr_opt_source: 'नया आधिकारिक स्रोत (Submit Verified Source)',
+        corr_opt_reply: 'प्रतिनिधि की ओर से आधिकारिक उत्तर (Official Right of Reply)',
+        corr_lbl_name: 'आपका नाम (Name - Optional)',
+        corr_lbl_email: 'संपर्क ईमेल (Email - DPDP सुरक्षित / Encrypted Hash)',
+        corr_lbl_msg: 'विवरण / साक्ष्य लिंक (Details & Evidence URL)',
+        corr_btn_submit: 'सबमिट करें (Submit)',
+        corr_btn_cancel: 'रद्द करें',
+        footer_about_title: 'ChuneChehre (चुने चेहरे)',
+        footer_about_p1: 'गुजरात राज्य - प्रथम चरण (Phase 1 launch). खुली, विश्वसनीय और निष्पक्ष लोकतांत्रिक जागरूकता के लिए समर्पित।',
+        footer_nav_title: 'त्वरित लिंक (Navigation)',
+        footer_nav_locate: 'सेवक खोजें',
+        footer_nav_dir: 'प्रतिनिधि निर्देशिका',
+        footer_nav_api: 'OpenAPI प्रलेखन (API)',
+        footer_nav_reply: 'त्रुटि सुधार / Right of Reply',
+        footer_sources_title: 'आधिकारिक स्रोत (Primary Sources)',
+        footer_src_eci: 'भारत निर्वाचन आयोग (ECI)',
+        footer_src_gla: 'गुजरात विधानसभा (GLA)',
+        footer_src_sansad: 'भारतीय संसद (Digital Sansad)',
+        footer_src_affidavit: 'शपथपत्र पोर्टल (Form 26)',
+        tier_prefix: 'स्तर ',
+        badge_verified: 'आधिकारिक सत्यापित',
+        badge_pending: 'जानकारी उपलब्ध नहीं',
+        src_eci_gla: '🔍 आधिकारिक चुनाव रिकॉर्ड ECI / GLA',
+        src_sec_gujarat: '🔍 आधिकारिक स्थानीय चुनाव रिकॉर्ड SEC Gujarat',
+        view_full_profile: 'पूरी प्रोफ़ाइल देखें &rarr;',
+        all_details: 'सभी विवरण &rarr;',
+        details: 'विवरण &rarr;',
+        mayor_label: 'महानगरपालिका महापौर (Mayor)',
+        mayor_profile: 'महापौर प्रोफ़ाइल &rarr;',
+        ward_corps_label: 'वार्ड के ४ निर्वाचित पार्षद (५०% महिला आरक्षण):',
+        ward_seats_certified: 'वार्ड सीटें: ४/४ प्रमाणित',
+        pilot_gps_label: 'मॉडल डिजिटाइज़्ड ग्राम पंचायतें (Pilot Digitized Gram Panchayats):',
+        seat_prefix: 'सीट: ',
+        statewide: 'राज्यव्यापी',
+        equal_rank_label: 'समान दर्जा · वर्णमाला क्रम',
+        independent: 'निर्दलीय',
+        rep_default: 'जनप्रतिनिधि',
+        general_seat: 'सामान्य सीट (General)',
+        no_data_level: 'इस स्तर के आधिकारिक रिकॉर्ड जल्द उपलब्ध होंगे।',
+        select_ward_prompt: 'वार्ड चुनें...',
+        wards_pending: 'वार्ड उपलब्ध नहीं (परिसीमन लंबित)',
+        ward_prefix: 'वार्ड ',
+        pin_invalid: 'कृपया ६-अंकों का मान्य पिन कोड दर्ज करें।',
+        geo_unsupported: 'इस ब्राउज़र में जियोलोकेशन उपलब्ध नहीं है।',
+        geo_error: 'स्थान निर्धारित करने में त्रुटि: ',
+        affidavits_title: 'चुनाव शपथपत्र डेटा (Form 26 Affidavits)',
+        assets_label: 'कुल संपत्ति (Assets)',
+        liabilities_label: 'देनदारियां (Liabilities)',
+        education_label: 'शिक्षा (Education)',
+        affidavit_pdf_btn: '📄 आधिकारिक फॉर्म २६ शपथपत्र (PDF) डाउनलोड &rarr;',
+        cases_title: 'मामले और विवाद (Cases & Controversies - Presumption of Innocence)',
+        no_cases_declared: 'चुनाव शपथपत्र के अनुसार कोई आपराधिक मामला घोषित नहीं है।',
+        court_ref: 'कोर्ट संदर्भ: ',
+        court_label: 'अदालत: ',
+        court_review: 'सत्यापन: २-समीक्षक अनुमोदन',
+        acquitted_closed: 'दोषमुक्त / बंद',
+        pending_trial: 'विचाराधीन',
+        achievements_title: 'कार्य एवं उपलब्धियां (Work & Achievements - Source-Backed)',
+        no_achievements: 'आधिकारिक ऑडिट रिकॉर्ड उपलब्धता के अनुसार रिपोर्ट किया जाएगा।',
+        source_label: 'स्रोत: ',
+        official_record: 'आधिकारिक रिकॉर्ड',
+        close_btn: 'बंद करें',
+        nil_text: 'शून्य (Nil)'
+      },
+      en: {
+        site_subtitle: "Official public information on Gujarat's elected representatives",
+        hero_title: 'Locate Your Sevak (તમારા સેવકને શોધો)',
+        hero_desc: 'View elected representatives at all levels of government for your area, their performance, election results, and official affidavits.',
+        tab_dropdown: 'Select Constituency (Dropdown)',
+        tab_mc: 'Municipal Corporation & Ward',
+        tab_pincode: 'PIN Code Lookup',
+        tab_geo: 'Current Location (Geolocation)',
+        label_district: 'District (34 Districts)',
+        opt_select_district: 'All Districts...',
+        label_ac: 'Assembly Constituency (182 Seats)',
+        opt_select_ac: 'Select Constituency...',
+        label_mc: 'Municipal Corporation (17 Corps)',
+        opt_select_mc: 'Select Municipal Corporation...',
+        label_ward: 'Ward',
+        opt_select_ward: 'Select Corporation first...',
+        label_pincode: '6-digit PIN Code',
+        btn_search_pin: 'Search PIN',
+        geo_note: '🔒 <strong>Privacy Protected (DPDP Act):</strong> Your location is never logged or stored on our servers. Boundaries are resolved statelessly in your browser.',
+        btn_locate_me: 'Use My Location (Locate Me)',
+        meta_box: '<strong>Boundary Data & Delimitation:</strong> Delimitation Order 2008 (Vidhan Sabha/Lok Sabha) · Revenue Gazette 2 Oct 2025 (Vav-Tharad 34th District included) · 34 Districts · 182 MLAs · 26 Lok Sabha MPs · 11 Rajya Sabha MPs.',
+        disambig_title: 'Constituency Disambiguation Required',
+        ladder_title: 'Your Representation Ladder',
+        ladder_placeholder: 'Select a constituency or enter PIN code...',
+        dir_title: 'Representative Directory & Search',
+        search_label: 'Search by Name or Constituency (Gujarati, Hindi, English)',
+        search_placeholder: 'e.g. Bhupendra, Patel, Jignesh, Harsh, Banaskantha...',
+        filter_level_label: 'Governance Level',
+        opt_all_levels: 'All Levels...',
+        opt_cm: 'Chief Minister',
+        opt_cabinet: 'Council of Ministers',
+        opt_mla: 'MLA (Vidhan Sabha)',
+        opt_mp_ls: 'MP (Lok Sabha)',
+        opt_mp_rs: 'MP (Rajya Sabha)',
+        opt_corp: 'Corporators & Mayors',
+        opt_dp: 'District Panchayat Presidents',
+        opt_muni: 'Municipality Presidents',
+        opt_tp: 'Taluka Panchayat Presidents',
+        opt_gp: 'Gram Panchayat Sarpanch',
+        principles_title: 'Principles & Non-Partisan Methodology',
+        p_source: '<strong>Source-Backed:</strong> Every fact displays an official government document, court order, or ECI verification link. No source, no publication.',
+        p_equal: '<strong>Equal Treatment:</strong> Ruling party, opposition, or independents use the identical template, fields, and ordering. Default sort is strictly alphabetical, never by party.',
+        p_innocence: '<strong>Presumption of Innocence (Status Taxonomy):</strong> Legal matters strictly use official stage taxonomy: Allegation &rarr; FIR &rarr; Chargesheet &rarr; Trial &rarr; Convicted / Acquitted / Closed. Acquittals are highlighted.',
+        p_privacy: '<strong>Public Role Data Only:</strong> We never collect or publish personal phone numbers, home addresses, Aadhaar, PAN, or minor family details (DPDP Act 2023 compliant).',
+        btn_report_error: 'Report an Error / Right of Reply',
+        corr_modal_title: 'Correction / Official Right of Reply',
+        corr_modal_desc: 'Elected representatives or citizens may submit factual corrections with primary evidence. Acknowledged and reviewed within 72 hours.',
+        corr_lbl_type: 'Submission Type',
+        corr_opt_error: 'Factual Error Report',
+        corr_opt_source: 'Submit Verified Source',
+        corr_opt_reply: 'Official Right of Reply (from Representative\\'s Office)',
+        corr_lbl_name: 'Your Name (Optional)',
+        corr_lbl_email: 'Contact Email (DPDP Protected / Encrypted Hash)',
+        corr_lbl_msg: 'Details & Primary Evidence URL',
+        corr_btn_submit: 'Submit Request',
+        corr_btn_cancel: 'Cancel',
+        footer_about_title: 'ChuneChehre (Elected Faces)',
+        footer_about_p1: 'Gujarat State - Launch Edition. Dedicated to open, verified, and non-partisan democratic information.',
+        footer_nav_title: 'Navigation Links',
+        footer_nav_locate: 'Locate Representative',
+        footer_nav_dir: 'Politicians Directory',
+        footer_nav_api: 'OpenAPI Documentation (API)',
+        footer_nav_reply: 'Report Error / Right of Reply',
+        footer_sources_title: 'Official Primary Sources',
+        footer_src_eci: 'Election Commission of India (ECI)',
+        footer_src_gla: 'Gujarat Legislative Assembly (GLA)',
+        footer_src_sansad: 'Parliament of India (Digital Sansad)',
+        footer_src_affidavit: 'ECI Affidavit Archive (Form 26)',
+        tier_prefix: 'Tier ',
+        badge_verified: 'Officially Verified',
+        badge_pending: 'Data Not Yet Available',
+        src_eci_gla: '🔍 Official Election Record ECI / GLA',
+        src_sec_gujarat: '🔍 Official Local Body Record SEC Gujarat',
+        view_full_profile: 'View Full Profile &rarr;',
+        all_details: 'Full Details &rarr;',
+        details: 'Details &rarr;',
+        mayor_label: 'Municipal Corporation Mayor',
+        mayor_profile: 'Mayor Profile &rarr;',
+        ward_corps_label: '4 Elected Ward Corporators (50% Women Reserved):',
+        ward_seats_certified: 'Ward Seats: 4/4 Certified',
+        pilot_gps_label: 'Model Digitized Gram Panchayats:',
+        seat_prefix: 'Seat: ',
+        statewide: 'Statewide',
+        equal_rank_label: 'Equal Rank · Alphabetical Sort',
+        independent: 'Independent',
+        rep_default: 'Public Representative',
+        general_seat: 'General Seat',
+        no_data_level: 'Official records for this level will be available soon.',
+        select_ward_prompt: 'Select Ward...',
+        wards_pending: 'No wards available (Delimitation pending)',
+        ward_prefix: 'Ward ',
+        pin_invalid: 'Please enter a valid 6-digit PIN code.',
+        geo_unsupported: 'Geolocation is not supported by your browser.',
+        geo_error: 'Error obtaining location: ',
+        affidavits_title: 'Election Affidavit Data (Form 26 Affidavits)',
+        assets_label: 'Declared Assets',
+        liabilities_label: 'Declared Liabilities',
+        education_label: 'Education Level',
+        affidavit_pdf_btn: '📄 Download Official Form 26 Affidavit (PDF) &rarr;',
+        cases_title: 'Cases & Controversies (Presumption of Innocence)',
+        no_cases_declared: 'No criminal cases declared in election affidavits.',
+        court_ref: 'Court Ref: ',
+        court_label: 'Court: ',
+        court_review: 'Verification: 2-Reviewer Verified',
+        acquitted_closed: 'Acquitted / Closed',
+        pending_trial: 'Pending / In Trial',
+        achievements_title: 'Work & Achievements (Source-Backed)',
+        no_achievements: 'Official audited records will be reported as verified.',
+        source_label: 'Source: ',
+        official_record: 'Official Record',
+        close_btn: 'Close',
+        nil_text: 'Nil'
+      }
+    };
+
+    function formatPersonName(p) {
+      if (!p) return '';
+      if (currentLang === 'en') {
+        return p.canonical_name_en || p.canonical_name_gu;
+      }
+      if (currentLang === 'hi') {
+        return (p.canonical_name_hi || p.canonical_name_en) + ' (' + p.canonical_name_en + ')';
+      }
+      return (p.canonical_name_gu || p.canonical_name_en) + ' (' + p.canonical_name_en + ')';
+    }
+
+    function formatPartyName(party) {
+      if (!party) return I18N[currentLang].independent;
+      if (currentLang === 'en') {
+        return party.name_en ? \`\${party.name_en} (\${party.abbreviation})\` : party.abbreviation;
+      }
+      if (currentLang === 'hi') {
+        return \`\${party.name_hi || party.name_en} (\${party.abbreviation})\`;
+      }
+      return \`\${party.name_gu || party.name_en} (\${party.abbreviation})\`;
+    }
+
+    function formatOfficeName(office) {
+      if (!office) return I18N[currentLang].rep_default;
+      if (currentLang === 'en') return office.office_name_en || office.office_name_gu;
+      if (currentLang === 'hi') return office.office_name_hi || office.office_name_gu;
+      return office.office_name_gu || office.office_name_en;
+    }
+
+    function applyTranslations() {
+      const dict = I18N[currentLang] || I18N.gu;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          el.innerHTML = dict[key];
+        }
+      });
+      const searchInput = document.getElementById('search-input');
+      if (searchInput && dict.search_placeholder) {
+        searchInput.placeholder = dict.search_placeholder;
+      }
+    }
 
     async function init() {
       // 1. Fetch districts
       const distRes = await fetch('/api/v1/districts');
       const distData = await distRes.json();
       allDistricts = distData.items || [];
-
-      const distSelect = document.getElementById('sel-district');
-      allDistricts.forEach(d => {
-        const opt = document.createElement('option');
-        opt.value = d.unit_id;
-        opt.textContent = d.name_gu + ' (' + d.name_en + ')';
-        distSelect.appendChild(opt);
-      });
+      populateDistrictDropdown();
 
       // 2. Fetch constituencies
       const acRes = await fetch('/api/v1/constituencies?level=vidhan_sabha');
@@ -585,14 +964,7 @@ function renderClientHTML() {
       const mcRes = await fetch('/api/v1/local-bodies');
       const mcData = await mcRes.json();
       allLocalBodies = mcData.items || [];
-      const mcSelect = document.getElementById('sel-mc');
-      allLocalBodies.forEach(b => {
-        const opt = document.createElement('option');
-        opt.value = b.local_body_id;
-        const tag = b.status === 'established' ? ' (સ્થાપિત / Established)' : ' (નવી ૨૦૨૫ / Upgraded)';
-        opt.textContent = b.name_gu + ' (' + b.name_en + ')' + tag;
-        mcSelect.appendChild(opt);
-      });
+      populateMCDropdown();
 
       // Default load Ghatlodia (AC 41 - CM seat)
       document.getElementById('sel-ac').value = 'ac-41';
@@ -600,15 +972,65 @@ function renderClientHTML() {
       loadDirectory();
     }
 
+    function populateDistrictDropdown() {
+      const distSelect = document.getElementById('sel-district');
+      const prevVal = distSelect.value;
+      const dict = I18N[currentLang];
+      distSelect.innerHTML = \`<option value="">\${dict.opt_select_district}</option>\`;
+      allDistricts.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.unit_id;
+        if (currentLang === 'en') {
+          opt.textContent = d.name_en + (d.name_gu ? ' (' + d.name_gu + ')' : '');
+        } else if (currentLang === 'hi') {
+          opt.textContent = (d.name_hi || d.name_gu) + ' (' + d.name_en + ')';
+        } else {
+          opt.textContent = d.name_gu + ' (' + d.name_en + ')';
+        }
+        distSelect.appendChild(opt);
+      });
+      distSelect.value = prevVal;
+    }
+
     function populateACDropdown(items) {
       const acSelect = document.getElementById('sel-ac');
-      acSelect.innerHTML = '<option value="">બેઠક પસંદ કરો (Select AC)...</option>';
+      const prevVal = acSelect.value;
+      const dict = I18N[currentLang];
+      acSelect.innerHTML = \`<option value="">\${dict.opt_select_ac}</option>\`;
       items.forEach(c => {
         const opt = document.createElement('option');
         opt.value = c.constituency_id;
-        opt.textContent = c.number + '. ' + c.name_gu + ' (' + c.name_en + ') - ' + c.reservation_type;
+        let cName = c.name_gu + ' (' + c.name_en + ')';
+        if (currentLang === 'en') cName = c.name_en;
+        else if (currentLang === 'hi') cName = (c.name_hi || c.name_gu) + ' (' + c.name_en + ')';
+        opt.textContent = c.number + '. ' + cName + ' - ' + c.reservation_type;
         acSelect.appendChild(opt);
       });
+      acSelect.value = prevVal;
+    }
+
+    function populateMCDropdown() {
+      const mcSelect = document.getElementById('sel-mc');
+      const prevVal = mcSelect.value;
+      const dict = I18N[currentLang];
+      mcSelect.innerHTML = \`<option value="">\${dict.opt_select_mc}</option>\`;
+      allLocalBodies.forEach(b => {
+        const opt = document.createElement('option');
+        opt.value = b.local_body_id;
+        let bName = b.name_gu + ' (' + b.name_en + ')';
+        if (currentLang === 'en') bName = b.name_en;
+        else if (currentLang === 'hi') bName = (b.name_hi || b.name_gu) + ' (' + b.name_en + ')';
+
+        let tag = '';
+        if (b.status === 'established') {
+          tag = currentLang === 'en' ? ' (Established)' : currentLang === 'hi' ? ' (स्थापित / Established)' : ' (સ્થાપિત / Established)';
+        } else {
+          tag = currentLang === 'en' ? ' (Upgraded 2025)' : currentLang === 'hi' ? ' (नई २०२५ / Upgraded)' : ' (નવી ૨૦૨૫ / Upgraded)';
+        }
+        opt.textContent = bName + tag;
+        mcSelect.appendChild(opt);
+      });
+      mcSelect.value = prevVal;
     }
 
     function onDistrictChange() {
@@ -622,21 +1044,25 @@ function renderClientHTML() {
     }
 
     async function onMCChange() {
+      const dict = I18N[currentLang];
       const mcId = document.getElementById('sel-mc').value;
       const wardSelect = document.getElementById('sel-ward');
-      wardSelect.innerHTML = '<option value="">વોર્ડ પસંદ કરો (Select Ward)...</option>';
+      wardSelect.innerHTML = \`<option value="">\${dict.select_ward_prompt}</option>\`;
       if (!mcId) return;
 
       const res = await fetch('/api/v1/local-bodies/' + mcId + '/wards');
       const data = await res.json();
       const wards = data.items || [];
       if (wards.length === 0) {
-        wardSelect.innerHTML = '<option value="">વોર્ડ ઉપલબ્ધ નથી (ડિલિમિટેશન પેન્ડિંગ)</option>';
+        wardSelect.innerHTML = \`<option value="">\${dict.wards_pending}</option>\`;
       } else {
         wards.forEach(w => {
           const opt = document.createElement('option');
           opt.value = w.ward_id;
-          opt.textContent = 'વોર્ડ ' + w.ward_number + ': ' + w.name_gu + ' (' + w.name_en + ')';
+          let wName = w.name_gu + ' (' + w.name_en + ')';
+          if (currentLang === 'en') wName = w.name_en;
+          else if (currentLang === 'hi') wName = (w.name_hi || w.name_gu) + ' (' + w.name_en + ')';
+          opt.textContent = dict.ward_prefix + w.ward_number + ': ' + wName;
           wardSelect.appendChild(opt);
         });
       }
@@ -674,9 +1100,10 @@ function renderClientHTML() {
     }
 
     async function lookupPin() {
+      const dict = I18N[currentLang];
       const pin = document.getElementById('input-pin').value.trim();
       if (!pin || pin.length !== 6) {
-        alert('કૃપા કરીને ૬-અંકનો માન્ય પિન કોડ દાખલ કરો.');
+        alert(dict.pin_invalid);
         return;
       }
       const res = await fetch('/api/v1/locate?pincode=' + pin);
@@ -685,8 +1112,8 @@ function renderClientHTML() {
       const dBox = document.getElementById('disambig-box');
       if (data.status === 'disambiguation_required') {
         dBox.style.display = 'block';
-        document.getElementById('disambig-title').textContent = 'સ્પષ્ટતા જરૂરી (PIN: ' + data.pincode + ' - ' + data.locality + ')';
-        document.getElementById('disambig-prompt').textContent = data.prompt_gu;
+        document.getElementById('disambig-title').textContent = \`\${dict.disambig_title} (PIN: \${data.pincode} - \${data.locality})\`;
+        document.getElementById('disambig-prompt').textContent = currentLang === 'en' ? (data.prompt_en || data.prompt_gu) : currentLang === 'hi' ? (data.prompt_hi || data.prompt_gu) : data.prompt_gu;
         const optCont = document.getElementById('disambig-options');
         optCont.innerHTML = '';
         data.options.forEach(opt => {
@@ -695,7 +1122,10 @@ function renderClientHTML() {
           btn.style.width = 'auto';
           btn.style.padding = '0.4rem 0.8rem';
           btn.style.fontSize = '0.85rem';
-          btn.textContent = opt.name_gu + ' (' + opt.name_en + ')';
+          let optName = opt.name_gu + ' (' + opt.name_en + ')';
+          if (currentLang === 'en') optName = opt.name_en;
+          else if (currentLang === 'hi') optName = (opt.name_hi || opt.name_gu) + ' (' + opt.name_en + ')';
+          btn.textContent = optName;
           btn.onclick = () => {
             dBox.style.display = 'none';
             document.getElementById('sel-ac').value = opt.id;
@@ -712,8 +1142,9 @@ function renderClientHTML() {
     }
 
     function locateByGPS() {
+      const dict = I18N[currentLang];
       if (!navigator.geolocation) {
-        alert('આ બ્રાઉઝરમાં જીઓલોકેશન ઉપલબ્ધ નથી.');
+        alert(dict.geo_unsupported);
         return;
       }
       navigator.geolocation.getCurrentPosition(async (pos) => {
@@ -724,7 +1155,7 @@ function renderClientHTML() {
         const data = await res.json();
         renderLadder(data.ladder);
       }, (err) => {
-        alert('સ્થાન નક્કી કરવામાં ભૂલ: ' + err.message);
+        alert(dict.geo_error + err.message);
       });
     }
 
@@ -741,11 +1172,13 @@ function renderClientHTML() {
     }
 
     function renderLadder(ladder) {
+      lastLadderData = ladder;
+      const dict = I18N[currentLang];
       const cont = document.getElementById('ladder-container');
       cont.innerHTML = '';
 
       if (!ladder || !ladder.length) {
-        cont.innerHTML = '<div style="padding: 1rem;">કોઈ માહિતી મળી નથી.</div>';
+        cont.innerHTML = \`<div style="padding: 1rem;">\${dict.ladder_placeholder}</div>\`;
         return;
       }
 
@@ -755,41 +1188,42 @@ function renderClientHTML() {
 
         const isVerified = step.status === 'available';
         const badgeClass = isVerified ? 'badge-verified' : 'badge-pending';
-        const badgeText = step.coverage_badge || (isVerified ? 'સત્તાવાર ચકાસાયેલ' : 'માહિતી ઉપલબ્ધ નથી');
+        const badgeText = isVerified ? dict.badge_verified : (step.coverage_badge || dict.badge_pending);
+        const levelName = step['level_name_' + currentLang] || step.level_name_gu || step.level_name_en;
 
         let bodyHtml = '';
         if (step.level === 'municipal_corp' && step.corporators && step.corporators.length) {
           let mayorHtml = '';
           if (step.mayor) {
             const m = step.mayor;
-            const mName = m.canonical_name_gu + ' (' + m.canonical_name_en + ')';
-            const mParty = m.party ? m.party.name_gu + ' (' + m.party.abbreviation + ')' : 'BJP';
+            const mName = formatPersonName(m);
+            const mParty = formatPartyName(m.party);
             mayorHtml = \`
               <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
                 <div style="display: flex; align-items: center; gap: 0.5rem;">
                   <span style="font-size: 1.25rem;">🏛️</span>
                   <div>
-                    <div style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">મહાનગરપાલિકા મેયર (Mayor)</div>
+                    <div style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">\${dict.mayor_label}</div>
                     <div style="font-weight: 700; font-size: 0.95rem;">\${mName} · <span style="font-size: 0.85rem; color: var(--muted); font-weight: normal;">\${mParty}</span></div>
                   </div>
                 </div>
-                <a href="javascript:void(0)" onclick="viewProfile('\${m.person_id}')" style="font-size: 0.85rem; color: #2563eb; font-weight: 600;">મેયર પ્રોફાઇલ &rarr;</a>
+                <a href="javascript:void(0)" onclick="viewProfile('\${m.person_id}')" style="font-size: 0.85rem; color: #2563eb; font-weight: 600;">\${dict.mayor_profile}</a>
               </div>
             \`;
           }
 
           let corpsHtml = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">';
           step.corporators.forEach(c => {
-            const cName = c.canonical_name_gu + ' (' + c.canonical_name_en + ')';
-            const cParty = c.party ? c.party.name_gu + ' (' + c.party.abbreviation + ')' : 'અપક્ષ';
-            const seatType = c.currentOffice?.portfolio || 'સામાન્ય બેઠક (General)';
+            const cName = formatPersonName(c);
+            const cParty = formatPartyName(c.party);
+            const seatType = c.currentOffice?.portfolio || dict.general_seat;
             corpsHtml += \`
               <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem;">
                 <div style="font-size: 0.75rem; color: #0284c7; font-weight: 700;">\${seatType}</div>
                 <div style="font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0;">\${cName}</div>
                 <div style="font-size: 0.8rem; color: var(--muted);">\${cParty}</div>
                 <div style="margin-top: 0.4rem; font-size: 0.75rem;">
-                  <a href="javascript:void(0)" onclick="viewProfile('\${c.person_id}')" style="color: #2563eb; font-weight: 600;">વિગતો &rarr;</a>
+                  <a href="javascript:void(0)" onclick="viewProfile('\${c.person_id}')" style="color: #2563eb; font-weight: 600;">\${dict.details}</a>
                 </div>
               </div>
             \`;
@@ -799,19 +1233,19 @@ function renderClientHTML() {
           bodyHtml = \`
             \${mayorHtml}
             <div style="margin-top: 0.5rem;">
-              <div style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem;">વોર્ડના ૪ ચૂંટાયેલા કોર્પોરેટરો (4 Elected Ward Corporators - 50% Women Reserved):</div>
+              <div style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem;">\${dict.ward_corps_label}</div>
               \${corpsHtml}
             </div>
             <div style="font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.75rem;">
-              <span class="source-tag">🔍 સત્તાવાર સ્થાનિક ચૂંટણી રેકોર્ડ SEC Gujarat</span>
-              <span style="font-size: 0.75rem; color: var(--muted);">વોર્ડ બેઠકો: ૪/૪ પ્રમાણિત</span>
+              <span class="source-tag">\${dict.src_sec_gujarat}</span>
+              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.ward_seats_certified}</span>
             </div>
           \`;
         } else if (step.representative) {
           const rep = step.representative;
-          const pName = rep.canonical_name_gu + ' (' + rep.canonical_name_en + ')';
-          const pParty = rep.party ? rep.party.name_gu + ' (' + rep.party.abbreviation + ')' : 'અપક્ષ';
-          const term = rep.currentOffice ? rep.currentOffice.office_name_gu : '';
+          const pName = formatPersonName(rep);
+          const pParty = formatPartyName(rep.party);
+          const term = formatOfficeName(rep.currentOffice);
           const photo = rep.photo_url || '/placeholder.jpg';
 
           bodyHtml = \`
@@ -823,8 +1257,8 @@ function renderClientHTML() {
               </div>
             </div>
             <div style="font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem;">
-              <span class="source-tag">🔍 સત્તાવાર ચૂંટણી રેકોર્ડ ECI / GLA</span>
-              <a href="javascript:void(0)" onclick="viewProfile('\${rep.person_id}')" style="font-weight: 600; color: #2563eb; font-size: 0.85rem;">સંપૂર્ણ પ્રોફાઇલ જુઓ &rarr;</a>
+              <span class="source-tag">\${dict.src_eci_gla}</span>
+              <a href="javascript:void(0)" onclick="viewProfile('\${rep.person_id}')" style="font-weight: 600; color: #2563eb; font-size: 0.85rem;">\${dict.view_full_profile}</a>
             </div>
           \`;
         } else {
@@ -832,12 +1266,15 @@ function renderClientHTML() {
           if (step.pilot_examples && step.pilot_examples.length) {
             let pillsHtml = '';
             step.pilot_examples.forEach(ex => {
-              const label = ex.name_gu + (ex.badge.includes('Smart') ? ' (સ્માર્ટ વિલેજ)' : ' (ડિજિટલ)');
+              let exName = ex.name_gu;
+              if (currentLang === 'en') exName = ex.name_en;
+              else if (currentLang === 'hi') exName = ex.name_hi || ex.name_gu;
+              const label = exName + (ex.badge.includes('Smart') ? ' (Smart Village)' : ' (Digital)');
               pillsHtml += \`<button type="button" class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; width: auto; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; cursor: pointer;" onclick="loadLadderGP('\${ex.id}')">🌾 \${label}</button> \`;
             });
             pilotPills = \`
               <div style="margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px dashed var(--border);">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">મોડેલ ડિજિટાઈઝ્ડ ગ્રામ પંચાયતો (Pilot Digitized Gram Panchayats):</div>
+                <div style="font-size: 0.75rem; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">\${dict.pilot_gps_label}</div>
                 <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
                   \${pillsHtml}
                 </div>
@@ -845,8 +1282,9 @@ function renderClientHTML() {
             \`;
           }
 
+          const msg = step['message_' + currentLang] || step.message_gu || step.message_en || dict.no_data_level;
           bodyHtml = \`
-            <p style="font-size: 0.85rem; color: var(--muted);">\${step.message_gu || step.message_en || 'આ સ્તર માટે સત્તાવાર રેકોર્ડ્સ ટૂંક સમયમાં ઉપલબ્ધ થશે.'}</p>
+            <p style="font-size: 0.85rem; color: var(--muted);">\${msg}</p>
             \${pilotPills}
           \`;
         }
@@ -854,8 +1292,8 @@ function renderClientHTML() {
         card.innerHTML = \`
           <div class="card-header">
             <div>
-              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700;">સ્તર \${step.tier}: \${step.level}</span>
-              <h4 style="font-size: 1.05rem;">\${step.level_name_gu}</h4>
+              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700;">\${dict.tier_prefix}\${step.tier}: \${step.level}</span>
+              <h4 style="font-size: 1.05rem;">\${levelName}</h4>
             </div>
             <span class="tier-badge \${badgeClass}">\${badgeText}</span>
           </div>
@@ -866,6 +1304,7 @@ function renderClientHTML() {
     }
 
     async function loadDirectory() {
+      const dict = I18N[currentLang];
       const q = document.getElementById('search-input').value;
       const level = document.getElementById('filter-level').value;
       let url = '/api/v1/politicians?limit=20';
@@ -880,9 +1319,13 @@ function renderClientHTML() {
       (data.items || []).forEach(p => {
         const card = document.createElement('div');
         card.className = 'ladder-card';
-        const pName = p.canonical_name_gu + ' (' + p.canonical_name_en + ')';
-        const pParty = p.party ? p.party.name_gu + ' (' + p.party.abbreviation + ')' : 'અપક્ષ';
-        const office = p.currentOffice ? p.currentOffice.office_name_gu : 'જનપ્રતિનિધિ';
+        const pName = formatPersonName(p);
+        const pParty = formatPartyName(p.party);
+        const office = formatOfficeName(p.currentOffice);
+        let constName = dict.statewide;
+        if (p.constituency) {
+          constName = p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en;
+        }
 
         card.innerHTML = \`
           <div class="rep-row">
@@ -891,13 +1334,13 @@ function renderClientHTML() {
               <h3>\${pName}</h3>
               <div class="rep-meta">\${office} · \${pParty}</div>
               <div style="font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem;">
-                બેઠક: \${p.constituency ? p.constituency.name_gu : 'રાજ્યવ્યાપી'}
+                \${dict.seat_prefix}\${constName}
               </div>
             </div>
           </div>
           <div style="display: flex; justify-content: space-between; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem;">
-            <span style="font-size: 0.75rem; color: var(--muted);">સમાન ક્રમાંક · અકારાદિ સોર્ટ</span>
-            <a href="javascript:void(0)" onclick="viewProfile('\${p.person_id}')" style="font-size: 0.85rem; font-weight: 600; color: #2563eb;">તમામ વિગતો &rarr;</a>
+            <span style="font-size: 0.75rem; color: var(--muted);">\${dict.equal_rank_label}</span>
+            <a href="javascript:void(0)" onclick="viewProfile('\${p.person_id}')" style="font-size: 0.85rem; font-weight: 600; color: #2563eb;">\${dict.all_details}</a>
           </div>
         \`;
         grid.appendChild(card);
@@ -911,6 +1354,7 @@ function renderClientHTML() {
     }
 
     async function viewProfile(id) {
+      const dict = I18N[currentLang];
       const res = await fetch('/api/v1/politicians/' + id);
       const data = await res.json();
       const p = data.person;
@@ -920,36 +1364,45 @@ function renderClientHTML() {
         data.cases.forEach(c => {
           const isResolved = ['acquitted', 'discharged', 'quashed', 'closed'].includes(c.current_status);
           const statusBadge = isResolved
-            ? '<span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: bold;">નિર્દોષ / બંધ (' + c.current_status + ')</span>'
-            : '<span style="background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: bold;">ન્યાયાધીન (' + c.current_status + ')</span>';
+            ? \`<span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: bold;">\${dict.acquitted_closed} (\${c.current_status})</span>\`
+            : \`<span style="background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: bold;">\${dict.pending_trial} (\${c.current_status})</span>\`;
           casesHtml += \`
             <div style="background: #fff; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-top: 0.5rem;">
               <div style="display: flex; justify-content: space-between;">
-                <strong>કોર્ટ સંદર્ભ: \${c.case_ref}</strong>
+                <strong>\${dict.court_ref}\${c.case_ref}</strong>
                 \${statusBadge}
               </div>
               <div style="font-size: 0.85rem; margin: 0.4rem 0;">\${c.offence_description}</div>
-              <div style="font-size: 0.75rem; color: var(--muted);">અદાલત: \${c.court} · ચકાસણી: ૨-સમીક્ષક માન્યતા</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">\${dict.court_label}\${c.court} · \${dict.court_review}</div>
             </div>
           \`;
         });
       } else {
-        casesHtml = '<p style="font-size: 0.85rem; color: var(--muted);">ચૂંટણી એફિડેવિટ મુજબ કોઈ કેસ જાહેર કરાયેલ નથી.</p>';
+        casesHtml = \`<p style="font-size: 0.85rem; color: var(--muted);">\${dict.no_cases_declared}</p>\`;
       }
 
       let achHtml = '';
       if (data.achievements && data.achievements.length) {
         data.achievements.forEach(a => {
+          let aTitle = a.title_gu + ' (' + a.title_en + ')';
+          let aDesc = a.description_gu;
+          if (currentLang === 'en') {
+            aTitle = a.title_en;
+            aDesc = a.description_en || a.description_gu;
+          } else if (currentLang === 'hi') {
+            aTitle = (a.title_hi || a.title_gu) + ' (' + a.title_en + ')';
+            aDesc = a.description_hi || a.description_gu;
+          }
           achHtml += \`
             <div style="background: #fff; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-top: 0.5rem;">
-              <strong>\${a.title_gu} (\${a.title_en})</strong>
-              <div style="font-size: 0.85rem; margin: 0.4rem 0;">\${a.description_gu}</div>
-              <div style="font-size: 0.75rem; color: var(--muted);">સ્રોત: \${a.source ? a.source.name : 'સત્તાવાર રેકોર્ડ'}</div>
+              <strong>\${aTitle}</strong>
+              <div style="font-size: 0.85rem; margin: 0.4rem 0;">\${aDesc}</div>
+              <div style="font-size: 0.75rem; color: var(--muted);">\${dict.source_label}\${a.source ? a.source.name : dict.official_record}</div>
             </div>
           \`;
         });
       } else {
-        achHtml = '<p style="font-size: 0.85rem; color: var(--muted);">સત્તાવાર ઓડિટ રેકોર્ડ ઉપલબ્ધતા મુજબ અહેવાલિત થશે.</p>';
+        achHtml = \`<p style="font-size: 0.85rem; color: var(--muted);">\${dict.no_achievements}</p>\`;
       }
 
       let affHtml = '';
@@ -958,20 +1411,20 @@ function renderClientHTML() {
         affHtml = \`
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 0.5rem;">
             <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">કુલ સંપત્તિ (Assets)</span>
-              <div style="font-weight: 700;">\${aff.declared_assets?.formatted_total || 'માહિતી નથી'}</div>
+              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.assets_label}</span>
+              <div style="font-weight: 700;">\${aff.declared_assets?.formatted_total || dict.badge_pending}</div>
             </div>
             <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">દેવાં (Liabilities)</span>
-              <div style="font-weight: 700;">\${aff.declared_liabilities?.formatted_total || 'Nil'}</div>
+              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.liabilities_label}</span>
+              <div style="font-weight: 700;">\${aff.declared_liabilities?.formatted_total || dict.nil_text}</div>
             </div>
             <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">શિક્ષણ (Education)</span>
-              <div style="font-weight: 700; font-size: 0.85rem;">\${aff.education_level || 'માહિતી નથી'}</div>
+              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.education_label}</span>
+              <div style="font-weight: 700; font-size: 0.85rem;">\${aff.education_level || dict.badge_pending}</div>
             </div>
           </div>
           <div style="margin-top: 0.5rem;">
-            <a href="\${aff.affidavit_url}" target="_blank" class="source-tag">📄 સત્તાવાર ફોર્મ ૨૬ એફિડેવિટ (PDF) ડાઉનલોડ &rarr;</a>
+            <a href="\${aff.affidavit_url}" target="_blank" class="source-tag">\${dict.affidavit_pdf_btn}</a>
           </div>
         \`;
       }
@@ -985,18 +1438,18 @@ function renderClientHTML() {
               <h2 style="font-size:1.3rem;">\${p.canonical_name_gu}</h2>
               <div style="font-size:0.9rem;color:var(--muted);">\${p.canonical_name_en} · \${p.canonical_name_hi}</div>
             </div>
-            <button onclick="this.closest('div[style*=fixed]').remove()" style="width:auto;padding:0.4rem 0.8rem;background:#e2e8f0;border:none;border-radius:4px;cursor:pointer;">બંધ કરો</button>
+            <button onclick="this.closest('div[style*=fixed]').remove()" style="width:auto;padding:0.4rem 0.8rem;background:#e2e8f0;border:none;border-radius:4px;cursor:pointer;">\${dict.close_btn}</button>
           </div>
           <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">ચૂંટણી એફિડેવિટ ડેટા (Form 26 Affidavits)</h4>
+            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.affidavits_title}</h4>
             \${affHtml}
           </div>
           <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">કેસ અને વિવાદો (Cases & Controversies - Presumption of Innocence)</h4>
+            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.cases_title}</h4>
             \${casesHtml}
           </div>
           <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">કાર્ય અને સિદ્ધિઓ (Work & Achievements - Source-Backed)</h4>
+            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.achievements_title}</h4>
             \${achHtml}
           </div>
         </div>
@@ -1040,8 +1493,19 @@ function renderClientHTML() {
 
     function setLang(lang) {
       currentLang = lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-      event.target.classList.add('active');
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+      });
+      applyTranslations();
+      populateDistrictDropdown();
+      const dId = document.getElementById('sel-district').value;
+      const filtered = dId ? allConstituencies.filter(c => c.admin_unit_id === dId) : allConstituencies;
+      populateACDropdown(filtered);
+      populateMCDropdown();
+      if (lastLadderData) {
+        renderLadder(lastLadderData);
+      }
+      loadDirectory();
     }
 
     window.addEventListener('DOMContentLoaded', init);

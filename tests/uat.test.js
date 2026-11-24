@@ -442,4 +442,47 @@ describe('ChuneChehre Comprehensive User Acceptance Testing (UAT)', () => {
       assert(!p.family_members, 'No family members');
     });
   });
+
+  // =========================================================================
+  // UAT-14: Language Switcher & Multilingual UI Support (Gujarati, Hindi, English)
+  // =========================================================================
+  test('UAT-14: Language switcher dictionary and multilingual UI data integrity (Gujarati, Hindi, English)', async () => {
+    const htmlRes = await apiCall({ url: '/' });
+    assert.strictEqual(htmlRes.status, 200);
+    const html = htmlRes.rawBody;
+
+    // 1. Language buttons exist with correct event handlers
+    assert(html.includes('data-lang="gu" onclick="setLang(\'gu\')"'), 'Must have Gujarati switcher button');
+    assert(html.includes('data-lang="hi" onclick="setLang(\'hi\')"'), 'Must have Hindi switcher button');
+    assert(html.includes('data-lang="en" onclick="setLang(\'en\')"'), 'Must have English switcher button');
+
+    // 2. Extract and parse I18N dictionary from client script
+    const scriptMatch = html.match(/const I18N = ({[\s\S]*?\n    };)/);
+    assert(scriptMatch, 'Client script must contain complete I18N dictionary');
+    const i18n = new Function('return ' + scriptMatch[1])();
+
+    assert(i18n.gu && i18n.hi && i18n.en, 'Must have translations for gu, hi, and en');
+    const requiredKeys = [
+      'site_subtitle', 'hero_title', 'hero_desc', 'tab_dropdown', 'tab_mc', 'tab_pincode', 'tab_geo',
+      'label_district', 'label_ac', 'label_mc', 'label_ward', 'meta_box', 'ladder_title', 'dir_title',
+      'tier_prefix', 'badge_verified', 'badge_pending', 'src_eci_gla', 'src_sec_gujarat',
+      'view_full_profile', 'mayor_label', 'ward_corps_label', 'pilot_gps_label', 'independent'
+    ];
+    for (const lang of ['gu', 'hi', 'en']) {
+      for (const k of requiredKeys) {
+        assert(i18n[lang][k], `I18N[${lang}].${k} must be defined and non-empty`);
+      }
+    }
+
+    // 3. Multilingual data resolution check
+    const cm = db.getPersonById('p-bhupendra-patel');
+    assert(cm.canonical_name_gu && cm.canonical_name_hi && cm.canonical_name_en, 'CM name must exist in Gujarati, Hindi, and English');
+    assert.strictEqual(cm.canonical_name_en, 'Bhupendra Patel');
+    assert.strictEqual(cm.canonical_name_hi, 'भूपेंद्र पटेल');
+
+    const ac = db.constituencies.get('ac-41');
+    assert(ac.name_gu && ac.name_hi && ac.name_en, 'Constituency name must exist in all 3 languages');
+    assert.strictEqual(ac.name_en, 'Ghatlodia');
+    assert.strictEqual(ac.name_hi, 'घाटलोडिया');
+  });
 });
