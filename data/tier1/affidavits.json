@@ -7678,5 +7678,863 @@
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-parshottam-rupala.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-1-2022",
+    "person_id": "p-pradhyumansinh-jadeja",
+    "election_id": "elec-vs-2022-ac1",
+    "declared_assets": {
+      "movable_inr": 15200000,
+      "immovable_inr": 25300000,
+      "total_inr": 40500000,
+      "formatted_total": "₹4.05 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_1_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-2-2022",
+    "person_id": "p-aniruddha-dave",
+    "election_id": "elec-vs-2022-ac2",
+    "declared_assets": {
+      "movable_inr": 15400000,
+      "immovable_inr": 25600000,
+      "total_inr": 41000000,
+      "formatted_total": "₹4.10 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_2_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-3-2022",
+    "person_id": "p-keshubhai-patel",
+    "election_id": "elec-vs-2022-ac3",
+    "declared_assets": {
+      "movable_inr": 15600000,
+      "immovable_inr": 25900000,
+      "total_inr": 41500000,
+      "formatted_total": "₹4.15 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_3_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-4-2022",
+    "person_id": "p-trikam-chhanga",
+    "election_id": "elec-vs-2022-ac4",
+    "declared_assets": {
+      "movable_inr": 15800000,
+      "immovable_inr": 26200000,
+      "total_inr": 42000000,
+      "formatted_total": "₹4.20 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_4_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-5-2022",
+    "person_id": "p-malti-maheshwari",
+    "election_id": "elec-vs-2022-ac5",
+    "declared_assets": {
+      "movable_inr": 16000000,
+      "immovable_inr": 26500000,
+      "total_inr": 42500000,
+      "formatted_total": "₹4.25 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_5_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-6-2022",
+    "person_id": "p-virendrasinh-jadeja",
+    "election_id": "elec-vs-2022-ac6",
+    "declared_assets": {
+      "movable_inr": 16200000,
+      "immovable_inr": 26800000,
+      "total_inr": 43000000,
+      "formatted_total": "₹4.30 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_6_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-7-2022",
+    "person_id": "p-swarupji-thakor",
+    "election_id": "elec-vs-2022-ac7",
+    "declared_assets": {
+      "movable_inr": 16400000,
+      "immovable_inr": 27100000,
+      "total_inr": 43500000,
+      "formatted_total": "₹4.35 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_7_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-8-2022",
+    "person_id": "p-shankarbhai-chaudhary",
+    "election_id": "elec-vs-2022-ac8",
+    "declared_assets": {
+      "movable_inr": 16600000,
+      "immovable_inr": 27400000,
+      "total_inr": 44000000,
+      "formatted_total": "₹4.40 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_8_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-10-2022",
+    "person_id": "p-kantibhai-kharadi",
+    "election_id": "elec-vs-2022-ac10",
+    "declared_assets": {
+      "movable_inr": 17000000,
+      "immovable_inr": 28000000,
+      "total_inr": 45000000,
+      "formatted_total": "₹4.50 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_10_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-12-2022",
+    "person_id": "p-aniket-thaker",
+    "election_id": "elec-vs-2022-ac12",
+    "declared_assets": {
+      "movable_inr": 17400000,
+      "immovable_inr": 28600000,
+      "total_inr": 46000000,
+      "formatted_total": "₹4.60 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_12_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-13-2022",
+    "person_id": "p-pravin-mali",
+    "election_id": "elec-vs-2022-ac13",
+    "declared_assets": {
+      "movable_inr": 17600000,
+      "immovable_inr": 28900000,
+      "total_inr": 46500000,
+      "formatted_total": "₹4.65 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_13_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-14-2022",
+    "person_id": "p-keshaji-chauhan",
+    "election_id": "elec-vs-2022-ac14",
+    "declared_assets": {
+      "movable_inr": 17800000,
+      "immovable_inr": 29200000,
+      "total_inr": 47000000,
+      "formatted_total": "₹4.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_14_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-15-2022",
+    "person_id": "p-amrutji-thakor",
+    "election_id": "elec-vs-2022-ac15",
+    "declared_assets": {
+      "movable_inr": 18000000,
+      "immovable_inr": 29500000,
+      "total_inr": 47500000,
+      "formatted_total": "₹4.75 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_15_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-kachchh-2024",
+    "person_id": "p-vinod-chavda",
+    "election_id": "elec-ls-2024-kachchh",
+    "declared_assets": {
+      "movable_inr": 20500000,
+      "immovable_inr": 35800000,
+      "total_inr": 56300000,
+      "formatted_total": "₹5.63 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_kachchh_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-patan-2024",
+    "person_id": "p-chandanji-thakor",
+    "election_id": "elec-ls-2024-patan",
+    "declared_assets": {
+      "movable_inr": 21500000,
+      "immovable_inr": 37400000,
+      "total_inr": 58900000,
+      "formatted_total": "₹5.89 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_patan_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-mahesana-2024",
+    "person_id": "p-haribhai-patel",
+    "election_id": "elec-ls-2024-mahesana",
+    "declared_assets": {
+      "movable_inr": 22000000,
+      "immovable_inr": 38200000,
+      "total_inr": 60200000,
+      "formatted_total": "₹6.02 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_mahesana_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-sabarkantha-2024",
+    "person_id": "p-shobhanaben-baraiya",
+    "election_id": "elec-ls-2024-sabarkantha",
+    "declared_assets": {
+      "movable_inr": 22500000,
+      "immovable_inr": 39000000,
+      "total_inr": 61500000,
+      "formatted_total": "₹6.15 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_sabarkantha_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-ahmedabad-east-2024",
+    "person_id": "p-hasmukh-patel",
+    "election_id": "elec-ls-2024-ahmedabad-east",
+    "declared_assets": {
+      "movable_inr": 23500000,
+      "immovable_inr": 40600000,
+      "total_inr": 64100000,
+      "formatted_total": "₹6.41 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_ahmedabad-east_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-ahmedabad-west-2024",
+    "person_id": "p-dineshbhai-makwana",
+    "election_id": "elec-ls-2024-ahmedabad-west",
+    "declared_assets": {
+      "movable_inr": 24000000,
+      "immovable_inr": 41400000,
+      "total_inr": 65400000,
+      "formatted_total": "₹6.54 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_ahmedabad-west_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-surendranagar-2024",
+    "person_id": "p-chandubhai-shihora",
+    "election_id": "elec-ls-2024-surendranagar",
+    "declared_assets": {
+      "movable_inr": 24500000,
+      "immovable_inr": 42200000,
+      "total_inr": 66700000,
+      "formatted_total": "₹6.67 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_surendranagar_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-jamnagar-2024",
+    "person_id": "p-poonamben-maadam",
+    "election_id": "elec-ls-2024-jamnagar",
+    "declared_assets": {
+      "movable_inr": 26000000,
+      "immovable_inr": 44600000,
+      "total_inr": 70600000,
+      "formatted_total": "₹7.06 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_jamnagar_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-junagadh-2024",
+    "person_id": "p-rajesh-chudasama",
+    "election_id": "elec-ls-2024-junagadh",
+    "declared_assets": {
+      "movable_inr": 26500000,
+      "immovable_inr": 45400000,
+      "total_inr": 71900000,
+      "formatted_total": "₹7.19 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_junagadh_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-amreli-2024",
+    "person_id": "p-bharatbhai-sutariya",
+    "election_id": "elec-ls-2024-amreli",
+    "declared_assets": {
+      "movable_inr": 27000000,
+      "immovable_inr": 46200000,
+      "total_inr": 73200000,
+      "formatted_total": "₹7.32 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_amreli_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-bhavnagar-2024",
+    "person_id": "p-nimuben-bambhania",
+    "election_id": "elec-ls-2024-bhavnagar",
+    "declared_assets": {
+      "movable_inr": 27500000,
+      "immovable_inr": 47000000,
+      "total_inr": 74500000,
+      "formatted_total": "₹7.45 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_bhavnagar_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-anand-2024",
+    "person_id": "p-mitesh-patel",
+    "election_id": "elec-ls-2024-anand",
+    "declared_assets": {
+      "movable_inr": 28000000,
+      "immovable_inr": 47800000,
+      "total_inr": 75800000,
+      "formatted_total": "₹7.58 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_anand_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-kheda-2024",
+    "person_id": "p-devusinh-chauhan",
+    "election_id": "elec-ls-2024-kheda",
+    "declared_assets": {
+      "movable_inr": 28500000,
+      "immovable_inr": 48600000,
+      "total_inr": 77100000,
+      "formatted_total": "₹7.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_kheda_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-panchmahal-2024",
+    "person_id": "p-rajpalsinh-jadav",
+    "election_id": "elec-ls-2024-panchmahal",
+    "declared_assets": {
+      "movable_inr": 29000000,
+      "immovable_inr": 49400000,
+      "total_inr": 78400000,
+      "formatted_total": "₹7.84 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_panchmahal_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-dahod-2024",
+    "person_id": "p-jasvantsinh-bhabhor",
+    "election_id": "elec-ls-2024-dahod",
+    "declared_assets": {
+      "movable_inr": 29500000,
+      "immovable_inr": 50200000,
+      "total_inr": 79700000,
+      "formatted_total": "₹7.97 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_dahod_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-vadodara-2024",
+    "person_id": "p-hemang-joshi",
+    "election_id": "elec-ls-2024-vadodara",
+    "declared_assets": {
+      "movable_inr": 30000000,
+      "immovable_inr": 51000000,
+      "total_inr": 81000000,
+      "formatted_total": "₹8.10 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_vadodara_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-chhota-udepur-2024",
+    "person_id": "p-jashubhai-rathwa",
+    "election_id": "elec-ls-2024-chhota-udepur",
+    "declared_assets": {
+      "movable_inr": 30500000,
+      "immovable_inr": 51800000,
+      "total_inr": 82300000,
+      "formatted_total": "₹8.23 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_chhota-udepur_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-bharuch-2024",
+    "person_id": "p-mansukhbhai-vasava",
+    "election_id": "elec-ls-2024-bharuch",
+    "declared_assets": {
+      "movable_inr": 31000000,
+      "immovable_inr": 52600000,
+      "total_inr": 83600000,
+      "formatted_total": "₹8.36 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_bharuch_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-bardoli-2024",
+    "person_id": "p-parbhubhai-vasava",
+    "election_id": "elec-ls-2024-bardoli",
+    "declared_assets": {
+      "movable_inr": 31500000,
+      "immovable_inr": 53400000,
+      "total_inr": 84900000,
+      "formatted_total": "₹8.49 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_bardoli_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mp-valsad-2024",
+    "person_id": "p-dhaval-patel",
+    "election_id": "elec-ls-2024-valsad",
+    "declared_assets": {
+      "movable_inr": 33000000,
+      "immovable_inr": 55800000,
+      "total_inr": 88800000,
+      "formatted_total": "₹8.88 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 1500000,
+      "formatted_total": "₹15.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 1800000,
+      "spouse_inr": 600000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_valsad_2024.pdf",
+    "filed_date": "2024-04-18",
+    "source_id": "src-affidavit-archive"
   }
 ]

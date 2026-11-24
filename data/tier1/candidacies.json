@@ -2970,5 +2970,335 @@
     "is_independent": false,
     "symbol_name": "Lotus",
     "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-1-2022",
+    "election_id": "elec-vs-2022-ac1",
+    "person_id": "p-pradhyumansinh-jadeja",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-1",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-2-2022",
+    "election_id": "elec-vs-2022-ac2",
+    "person_id": "p-aniruddha-dave",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-2",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-3-2022",
+    "election_id": "elec-vs-2022-ac3",
+    "person_id": "p-keshubhai-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-3",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-4-2022",
+    "election_id": "elec-vs-2022-ac4",
+    "person_id": "p-trikam-chhanga",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-4",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-5-2022",
+    "election_id": "elec-vs-2022-ac5",
+    "person_id": "p-malti-maheshwari",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-5",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-6-2022",
+    "election_id": "elec-vs-2022-ac6",
+    "person_id": "p-virendrasinh-jadeja",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-6",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-7-2022",
+    "election_id": "elec-vs-2022-ac7",
+    "person_id": "p-swarupji-thakor",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-7",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-8-2022",
+    "election_id": "elec-vs-2022-ac8",
+    "person_id": "p-shankarbhai-chaudhary",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-8",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-10-2022",
+    "election_id": "elec-vs-2022-ac10",
+    "person_id": "p-kantibhai-kharadi",
+    "party_id": "party-inc",
+    "constituency_id": "ac-10",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-12-2022",
+    "election_id": "elec-vs-2022-ac12",
+    "person_id": "p-aniket-thaker",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-12",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-13-2022",
+    "election_id": "elec-vs-2022-ac13",
+    "person_id": "p-pravin-mali",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-13",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-14-2022",
+    "election_id": "elec-vs-2022-ac14",
+    "person_id": "p-keshaji-chauhan",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-14",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mla-15-2022",
+    "election_id": "elec-vs-2022-ac15",
+    "person_id": "p-amrutji-thakor",
+    "party_id": "party-inc",
+    "constituency_id": "ac-15",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "candidacy_id": "cand-mp-kachchh-2024",
+    "election_id": "elec-ls-2024-kachchh",
+    "person_id": "p-vinod-chavda",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-kachchh",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-patan-2024",
+    "election_id": "elec-ls-2024-patan",
+    "person_id": "p-chandanji-thakor",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-patan",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-mahesana-2024",
+    "election_id": "elec-ls-2024-mahesana",
+    "person_id": "p-haribhai-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-mahesana",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-sabarkantha-2024",
+    "election_id": "elec-ls-2024-sabarkantha",
+    "person_id": "p-shobhanaben-baraiya",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-sabarkantha",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-ahmedabad-east-2024",
+    "election_id": "elec-ls-2024-ahmedabad-east",
+    "person_id": "p-hasmukh-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-ahmedabad-east",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-ahmedabad-west-2024",
+    "election_id": "elec-ls-2024-ahmedabad-west",
+    "person_id": "p-dineshbhai-makwana",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-ahmedabad-west",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-surendranagar-2024",
+    "election_id": "elec-ls-2024-surendranagar",
+    "person_id": "p-chandubhai-shihora",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-surendranagar",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-jamnagar-2024",
+    "election_id": "elec-ls-2024-jamnagar",
+    "person_id": "p-poonamben-maadam",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-jamnagar",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-junagadh-2024",
+    "election_id": "elec-ls-2024-junagadh",
+    "person_id": "p-rajesh-chudasama",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-junagadh",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-amreli-2024",
+    "election_id": "elec-ls-2024-amreli",
+    "person_id": "p-bharatbhai-sutariya",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-amreli",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-bhavnagar-2024",
+    "election_id": "elec-ls-2024-bhavnagar",
+    "person_id": "p-nimuben-bambhania",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-bhavnagar",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-anand-2024",
+    "election_id": "elec-ls-2024-anand",
+    "person_id": "p-mitesh-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-anand",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-kheda-2024",
+    "election_id": "elec-ls-2024-kheda",
+    "person_id": "p-devusinh-chauhan",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-kheda",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-panchmahal-2024",
+    "election_id": "elec-ls-2024-panchmahal",
+    "person_id": "p-rajpalsinh-jadav",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-panchmahal",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-dahod-2024",
+    "election_id": "elec-ls-2024-dahod",
+    "person_id": "p-jasvantsinh-bhabhor",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-dahod",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-vadodara-2024",
+    "election_id": "elec-ls-2024-vadodara",
+    "person_id": "p-hemang-joshi",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-vadodara",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-chhota-udepur-2024",
+    "election_id": "elec-ls-2024-chhota-udepur",
+    "person_id": "p-jashubhai-rathwa",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-chhota-udepur",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-bharuch-2024",
+    "election_id": "elec-ls-2024-bharuch",
+    "person_id": "p-mansukhbhai-vasava",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-bharuch",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-bardoli-2024",
+    "election_id": "elec-ls-2024-bardoli",
+    "person_id": "p-parbhubhai-vasava",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-bardoli",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-mp-valsad-2024",
+    "election_id": "elec-ls-2024-valsad",
+    "person_id": "p-dhaval-patel",
+    "party_id": "party-bjp",
+    "constituency_id": "pc-valsad",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-results-2024"
   }
 ]

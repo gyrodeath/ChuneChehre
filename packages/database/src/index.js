@@ -288,6 +288,11 @@ class DatabaseStore {
       dist = this.adminUnits.get(districtId);
     }
 
+    // If district is resolved but no AC was explicitly passed, resolve first AC in district
+    if (!ac && dist) {
+      ac = Array.from(this.constituencies.values()).find(c => c.level === 'vidhan_sabha' && c.admin_unit_id === dist.unit_id) || null;
+    }
+
     // 1. Gram Panchayat / Ward Level (Tier 4) - Explicit coverage badge
     let targetGp = null;
     if (gramPanchayatId) {
@@ -511,6 +516,12 @@ class DatabaseStore {
           selectedWard = this.wards.get(wardId);
         } else if (ac) {
           selectedWard = Array.from(this.wards.values()).find(w => w.ac_id === ac.constituency_id && w.local_body_id === targetLb.local_body_id);
+        }
+        if (!selectedWard) {
+          const availableWards = Array.from(this.wards.values()).filter(w => w.local_body_id === targetLb.local_body_id);
+          if (availableWards.length > 0) {
+            selectedWard = availableWards[0];
+          }
         }
 
         if (selectedWard) {

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-24T11:27:53.007Z",
+  "timestamp": "2026-11-24T11:45:15.645Z",
   "metrics": {
     "total_sources": 22,
-    "total_politicians_indexed": 290,
+    "total_politicians_indexed": 323,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
     "total_districts": 34,
@@ -21,7 +21,7 @@
     "total_sarpanchs": 5,
     "total_legal_cases_tracked": 26,
     "total_achievements_verified": 10,
-    "affidavits_parsed": 290
+    "affidavits_parsed": 323
   },
   "checks": [
     {

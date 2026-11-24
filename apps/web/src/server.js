@@ -340,6 +340,27 @@ function renderClientHTML() {
     select, input, button { width: 100%; padding: 0.65rem 0.75rem; border: 1px solid var(--border); border-radius: 6px; font-size: 0.95rem; }
     .btn-primary { background: #0f172a; color: white; font-weight: 600; cursor: pointer; border: none; }
     .btn-primary:hover { background: #1e293b; }
+    .btn-locate {
+      background: #2563eb !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.65rem 1.25rem;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.4rem;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+      box-shadow: 0 1px 3px rgba(37, 99, 235, 0.3);
+      width: 100%;
+    }
+    .btn-locate:hover {
+      background: #1d4ed8 !important;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.4);
+    }
     .ladder { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
     .ladder-card { background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem; }
     .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap; }
@@ -401,6 +422,9 @@ function renderClientHTML() {
             <option value="" data-i18n="opt_select_ac">બેઠક પસંદ કરો...</option>
           </select>
         </div>
+        <div class="field" style="align-self: flex-end;">
+          <button type="button" class="btn-locate" id="btn-locate-ac" data-i18n="btn_locate" onclick="onLocateClick()">શોધો (Locate)</button>
+        </div>
       </div>
 
       <!-- Mode 1b: Municipal Corporation & Ward (Tier 2) -->
@@ -417,6 +441,9 @@ function renderClientHTML() {
             <option value="" data-i18n="opt_select_ward">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
           </select>
         </div>
+        <div class="field" style="align-self: flex-end;">
+          <button type="button" class="btn-locate" id="btn-locate-mc" data-i18n="btn_locate" onclick="onLocateMCClick()">શોધો (Locate)</button>
+        </div>
       </div>
 
       <!-- Mode 2: PIN Code -->
@@ -426,7 +453,7 @@ function renderClientHTML() {
           <input type="text" id="input-pin" placeholder="e.g. 380061, 385535, 382010" maxlength="6">
         </div>
         <div class="field" style="align-self: flex-end;">
-          <button class="btn-primary" id="btn-pin" data-i18n="btn_search_pin" onclick="lookupPin()">શોધો (Search PIN)</button>
+          <button class="btn-locate" id="btn-pin" data-i18n="btn_search_pin" onclick="lookupPin()">શોધો (Search PIN)</button>
         </div>
       </div>
 
@@ -435,7 +462,7 @@ function renderClientHTML() {
         <p id="geo-note" data-i18n="geo_note" style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem;">
           🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.
         </p>
-        <button class="btn-primary" id="btn-geo" data-i18n="btn_locate_me" style="max-width: 250px;" onclick="locateByGPS()">મારા સ્થાન આધારે શોધો (Locate Me)</button>
+        <button class="btn-locate" id="btn-geo" data-i18n="btn_locate_me" style="max-width: 280px;" onclick="locateByGPS()">મારા સ્થાન આધારે શોધો (Locate Me)</button>
       </div>
 
       <div class="meta-box" id="meta-box" data-i18n="meta_box" style="margin-top: 1rem;">
@@ -580,6 +607,7 @@ function renderClientHTML() {
         label_ward: 'વોર્ડ (Ward)',
         opt_select_ward: 'પહેલા મહાનગરપાલિકા પસંદ કરો...',
         label_pincode: '૬-અંકનો પિન કોડ (PIN Code)',
+        btn_locate: 'શોધો (Locate)',
         btn_search_pin: 'શોધો (Search PIN)',
         geo_note: '🔒 <strong>ગોપનીયતા સુરક્ષા (DPDP Act):</strong> તમારું સ્થાન સર્વર પર સંગ્રહિત થતું નથી. બ્રાઉઝરમાં જ સીમાચિહ્નો સાથે મેળવીને તમારો મતવિસ્તાર નક્કી થાય છે.',
         btn_locate_me: 'મારા સ્થાન આધારે શોધો (Locate Me)',
@@ -693,6 +721,7 @@ function renderClientHTML() {
         label_ward: 'वार्ड (Ward)',
         opt_select_ward: 'पहले नगर निगम चुनें...',
         label_pincode: '६-अंकों का पिन कोड (PIN Code)',
+        btn_locate: 'खोजें (Locate)',
         btn_search_pin: 'खोजें (Search PIN)',
         geo_note: '🔒 <strong>गोपनीयता सुरक्षा (DPDP Act):</strong> आपका स्थान सर्वर पर संग्रहीत नहीं होता है। ब्राउज़र में ही सीमाओं का मिलान करके निर्वाचन क्षेत्र तय होता है।',
         btn_locate_me: 'मेरे स्थान के आधार पर खोजें (Locate Me)',
@@ -806,6 +835,7 @@ function renderClientHTML() {
         label_ward: 'Ward',
         opt_select_ward: 'Select Corporation first...',
         label_pincode: '6-digit PIN Code',
+        btn_locate: 'Locate',
         btn_search_pin: 'Search PIN',
         geo_note: '🔒 <strong>Privacy Protected (DPDP Act):</strong> Your location is never logged or stored on our servers. Boundaries are resolved statelessly in your browser.',
         btn_locate_me: 'Use My Location (Locate Me)',
@@ -1035,12 +1065,45 @@ function renderClientHTML() {
 
     function onDistrictChange() {
       const dId = document.getElementById('sel-district').value;
+      const acSelect = document.getElementById('sel-ac');
       if (!dId) {
         populateACDropdown(allConstituencies);
       } else {
         const filtered = allConstituencies.filter(c => c.admin_unit_id === dId);
         populateACDropdown(filtered);
+        if (filtered.length > 0) {
+          acSelect.value = filtered[0].constituency_id;
+        }
       }
+    }
+
+    function onLocateClick() {
+      const acSelect = document.getElementById('sel-ac');
+      const distSelect = document.getElementById('sel-district');
+      let acId = acSelect.value;
+      const distId = distSelect.value;
+
+      if (!acId && distId) {
+        const matchingAcs = allConstituencies.filter(c => c.admin_unit_id === distId);
+        if (matchingAcs.length > 0) {
+          acId = matchingAcs[0].constituency_id;
+          acSelect.value = acId;
+        }
+      } else if (!acId && !distId) {
+        acId = 'ac-41';
+        acSelect.value = acId;
+      }
+      loadLadder(acId);
+    }
+
+    function onLocateMCClick() {
+      const mcSelect = document.getElementById('sel-mc');
+      if (!mcSelect.value && allLocalBodies.length > 0) {
+        mcSelect.value = allLocalBodies[0].local_body_id;
+        onMCChange();
+        return;
+      }
+      loadLadderMC();
     }
 
     async function onMCChange() {
@@ -1065,6 +1128,9 @@ function renderClientHTML() {
           opt.textContent = dict.ward_prefix + w.ward_number + ': ' + wName;
           wardSelect.appendChild(opt);
         });
+        if (wards.length > 0) {
+          wardSelect.value = wards[0].ward_id;
+        }
       }
       loadLadderMC();
     }
@@ -1192,7 +1258,7 @@ function renderClientHTML() {
         const levelName = step['level_name_' + currentLang] || step.level_name_gu || step.level_name_en;
 
         let bodyHtml = '';
-        if (step.level === 'municipal_corp' && step.corporators && step.corporators.length) {
+        if (step.level === 'municipal_corp' && ((step.corporators && step.corporators.length) || step.mayor)) {
           let mayorHtml = '';
           if (step.mayor) {
             const m = step.mayor;
@@ -1212,9 +1278,12 @@ function renderClientHTML() {
             \`;
           }
 
-          let corpsHtml = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">';
-          step.corporators.forEach(c => {
-            const cName = formatPersonName(c);
+          let corpsHtml = '';
+          if (step.corporators && step.corporators.length) {
+            corpsHtml = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">';
+            step.corporators.forEach(c => {
+              if (!c) return;
+              const cName = formatPersonName(c);
             const cParty = formatPartyName(c.party);
             const seatType = c.currentOffice?.portfolio || dict.general_seat;
             corpsHtml += \`
@@ -1229,13 +1298,11 @@ function renderClientHTML() {
             \`;
           });
           corpsHtml += '</div>';
+          }
 
           bodyHtml = \`
             \${mayorHtml}
-            <div style="margin-top: 0.5rem;">
-              <div style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem;">\${dict.ward_corps_label}</div>
-              \${corpsHtml}
-            </div>
+            \${corpsHtml ? '<div style="margin-top: 0.5rem;"><div style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem;">' + dict.ward_corps_label + '</div>' + corpsHtml + '</div>' : ''}
             <div style="font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.75rem;">
               <span class="source-tag">\${dict.src_sec_gujarat}</span>
               <span style="font-size: 0.75rem; color: var(--muted);">\${dict.ward_seats_certified}</span>
