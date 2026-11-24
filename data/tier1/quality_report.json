@@ -1,19 +1,24 @@
 {
-  "timestamp": "2026-11-23T20:37:56.666Z",
+  "timestamp": "2026-11-24T10:29:14.670Z",
   "metrics": {
-    "total_sources": 11,
-    "total_politicians_indexed": 185,
+    "total_sources": 18,
+    "total_politicians_indexed": 226,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
     "total_districts": 34,
+    "total_municipal_corporations": 17,
+    "established_municipal_corporations": 8,
+    "upgraded_pending_corporations": 9,
+    "total_wards_cataloged": 9,
+    "total_corporators_and_mayors": 41,
     "total_legal_cases_tracked": 3,
     "total_achievements_verified": 3,
-    "affidavits_parsed": 4
+    "affidavits_parsed": 40
   },
   "checks": [
     {
       "name": "Principle 1: Source Schema & Taxonomy Validation",
-      "total_sources": 11,
+      "total_sources": 18,
       "valid": true,
       "failures": 0
     },
@@ -39,6 +44,15 @@
       "lok_sabha_seats": 26,
       "districts_count": 34,
       "vav_tharad_notified": true,
+      "valid": true
+    },
+    {
+      "name": "Tier 2 Municipal Corporations: 17 Corporations Audit & Honest Gaps",
+      "total_corps": 17,
+      "established_corps": 8,
+      "upgraded_pending_corps": 9,
+      "wards_cataloged": 9,
+      "honest_gaps_declared": true,
       "valid": true
     }
   ],

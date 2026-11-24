@@ -1,0 +1,335 @@
+[
+  {
+    "ward_id": "ward-amc-01",
+    "local_body_id": "mc-amc",
+    "ward_number": 1,
+    "name_en": "Ghatlodia",
+    "name_gu": "ઘાટલોડિયા",
+    "name_hi": "घाटलोडिया",
+    "ac_id": "ac-41",
+    "total_seats": 4,
+    "source_id": "src-sec-amc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Jatin Patel",
+        "name_gu": "જતિન પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Geetaben Patel",
+        "name_gu": "ગીતાબેન પટેલ",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Alpesh Patel",
+        "name_gu": "અલ્પેશ પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Bhavnaben Joshi",
+        "name_gu": "ભાવનાબેન જોશી",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-amc-02",
+    "local_body_id": "mc-amc",
+    "ward_number": 2,
+    "name_en": "Bodakdev",
+    "name_gu": "બોડકદેવ",
+    "name_hi": "बोडकदेव",
+    "ac_id": "ac-41",
+    "total_seats": 4,
+    "source_id": "src-sec-amc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Dr. Sujay Patel",
+        "name_gu": "ડૉ. સુજય પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Minakshiben Shukla",
+        "name_gu": "મીનાક્ષીબેન શુક્લા",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Pragnesh Patel",
+        "name_gu": "પ્રજ્ઞેશ પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Rashmiben Raval",
+        "name_gu": "રશ્મિબેન રાવલ",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-amc-03",
+    "local_body_id": "mc-amc",
+    "ward_number": 3,
+    "name_en": "Navrangpura",
+    "name_gu": "નવરંગપુરા",
+    "name_hi": "नवरंगपुरा",
+    "ac_id": "ac-44",
+    "total_seats": 4,
+    "source_id": "src-sec-amc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Kiritbhai Parmar",
+        "name_gu": "કિરીટભાઈ પરમાર",
+        "party": "party-bjp",
+        "seat": "General (SC)"
+      },
+      {
+        "name_en": "Ramilaben Bhavsar",
+        "name_gu": "રમિલાબેન ભાવસાર",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Pushpaben Mistri",
+        "name_gu": "પુષ્પાબેન મિસ્ત્રી",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Nirav Kavi",
+        "name_gu": "નીરવ કવિ",
+        "party": "party-bjp",
+        "seat": "General"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-amc-16",
+    "local_body_id": "mc-amc",
+    "ward_number": 16,
+    "name_en": "Danilimda",
+    "name_gu": "દાણીલીમડા",
+    "name_hi": "दानीलीमडा",
+    "ac_id": "ac-54",
+    "total_seats": 4,
+    "source_id": "src-sec-amc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Shahnawaz Shaikh",
+        "name_gu": "શાહનવાઝ શેખ",
+        "party": "party-inc",
+        "seat": "General"
+      },
+      {
+        "name_en": "Jamnaben Vegda",
+        "name_gu": "જમનાબેન વેગડા",
+        "party": "party-inc",
+        "seat": "Reserved (Women SC)"
+      },
+      {
+        "name_en": "Rafiqbhai Kazi",
+        "name_gu": "રફીકભાઈ કાઝી",
+        "party": "party-inc",
+        "seat": "General"
+      },
+      {
+        "name_en": "Sitaben Parmar",
+        "name_gu": "સીતાબેન પરમાર",
+        "party": "party-inc",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-smc-04",
+    "local_body_id": "mc-smc",
+    "ward_number": 4,
+    "name_en": "Varachha / Kapodra",
+    "name_gu": "વરાછા / કાપોદ્રા",
+    "name_hi": "वराछा / कापोद्रा",
+    "ac_id": "ac-161",
+    "total_seats": 4,
+    "source_id": "src-sec-smc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Dharmesh Bhanderi",
+        "name_gu": "ધર્મેશ ભંડેરી",
+        "party": "party-aap",
+        "seat": "General"
+      },
+      {
+        "name_en": "Ramilaben Patel",
+        "name_gu": "રમિલાબેન પટેલ",
+        "party": "party-aap",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Kundhan Kotechha",
+        "name_gu": "કુંદન કોઠેચા",
+        "party": "party-aap",
+        "seat": "General"
+      },
+      {
+        "name_en": "Alpaben Patel",
+        "name_gu": "અલ્પાબેન પટેલ",
+        "party": "party-aap",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-smc-12",
+    "local_body_id": "mc-smc",
+    "ward_number": 12,
+    "name_en": "Athwa / Vesu",
+    "name_gu": "અઠવા / વેસુ",
+    "name_hi": "अठवा / वेसू",
+    "ac_id": "ac-165",
+    "total_seats": 4,
+    "source_id": "src-sec-smc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Daxesh Mavani (Mayor)",
+        "name_gu": "દક્ષેશ માવાણી (મેયર)",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Rashmiben Sancheti",
+        "name_gu": "રશ્મિબેન સંચેતી",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Brijesh Patel",
+        "name_gu": "બ્રિજેશ પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Snehalben Shah",
+        "name_gu": "સ્નેહલબેન શાહ",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-rmc-02",
+    "local_body_id": "mc-rmc",
+    "ward_number": 2,
+    "name_en": "Raiya Road / Nana Mava",
+    "name_gu": "રૈયા રોડ / નાના મવા",
+    "name_hi": "रैया रोड / नाना मवा",
+    "ac_id": "ac-69",
+    "total_seats": 4,
+    "source_id": "src-sec-rmc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Nayna Pedhadiya (Mayor)",
+        "name_gu": "નયના પેઢડિયા (મેયર)",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Jaymin Thakar",
+        "name_gu": "જૈમીન ઠાકર",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Babubhai Dangar",
+        "name_gu": "બાબુભાઈ ડાંગર",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Durgaben Vala",
+        "name_gu": "દુર્ગાબેન વાળા",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-vmc-06",
+    "local_body_id": "mc-vmc",
+    "ward_number": 6,
+    "name_en": "Akota / Gotri",
+    "name_gu": "અકોટા / ગોત્રી",
+    "name_hi": "अकोटा / गोत्री",
+    "ac_id": "ac-143",
+    "total_seats": 4,
+    "source_id": "src-sec-vmc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Pinky Soni (Mayor)",
+        "name_gu": "પિન્કી સોની (મેયર)",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Dr. Sheetal Mistry",
+        "name_gu": "ડૉ. શીતલ મિસ્ત્રી",
+        "party": "party-bjp",
+        "seat": "General"
+      },
+      {
+        "name_en": "Hemlataben Gor",
+        "name_gu": "હેમલતાબેન ગોર",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Manoj Patel",
+        "name_gu": "મનોજ પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      }
+    ]
+  },
+  {
+    "ward_id": "ward-gmc-07",
+    "local_body_id": "mc-gmc",
+    "ward_number": 7,
+    "name_en": "Kudasan / Randheja",
+    "name_gu": "કુડાસણ / રાંધેજા",
+    "name_hi": "कुड़ासन / रांधेजा",
+    "ac_id": "ac-35",
+    "total_seats": 4,
+    "source_id": "src-sec-gmc-2021",
+    "corporators_summary": [
+      {
+        "name_en": "Hitesh Makwana (Mayor)",
+        "name_gu": "હિતેશ મકવાણા (મેયર)",
+        "party": "party-bjp",
+        "seat": "General (SC)"
+      },
+      {
+        "name_en": "Premilaben Patel",
+        "name_gu": "પ્રેમિલાબેન પટેલ",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Kailashben Sutariya",
+        "name_gu": "કૈલાશબેન સુતરિયા",
+        "party": "party-bjp",
+        "seat": "Reserved (Women)"
+      },
+      {
+        "name_en": "Jaswant Patel",
+        "name_gu": "જસવંત પટેલ",
+        "party": "party-bjp",
+        "seat": "General"
+      }
+    ]
+  }
+]

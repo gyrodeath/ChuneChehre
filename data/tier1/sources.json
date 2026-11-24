@@ -119,5 +119,82 @@
     "is_live": true,
     "archive_url": null,
     "notes": "Official MP Local Area Development Scheme expenditure data"
+  },
+  {
+    "source_id": "src-sec-gujarat",
+    "source_type": "sec",
+    "name": "State Election Commission (SEC) Gujarat Official Portal",
+    "url": "https://sec.gujarat.gov.in/",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Statutory election authority for urban local bodies and panchayats in Gujarat"
+  },
+  {
+    "source_id": "src-sec-amc-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Ahmedabad Municipal Corporation (AMC) General Election 2021 Results",
+    "url": "https://sec.gujarat.gov.in/amc-election-2021.htm",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified corporator election results across 48 wards (192 seats)"
+  },
+  {
+    "source_id": "src-sec-smc-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Surat Municipal Corporation (SMC) General Election 2021 Results",
+    "url": "https://sec.gujarat.gov.in/smc-election-2021.htm",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified corporator election results across 30 wards (120 seats)"
+  },
+  {
+    "source_id": "src-sec-vmc-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Vadodara Municipal Corporation (VMC) General Election 2021 Results",
+    "url": "https://sec.gujarat.gov.in/vmc-election-2021.htm",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified corporator election results across 19 wards (76 seats)"
+  },
+  {
+    "source_id": "src-sec-rmc-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Rajkot Municipal Corporation (RMC) General Election 2021 Results",
+    "url": "https://sec.gujarat.gov.in/rmc-election-2021.htm",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified corporator election results across 18 wards (72 seats)"
+  },
+  {
+    "source_id": "src-sec-gmc-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Gandhinagar Municipal Corporation (GMC) General Election 2021 Results",
+    "url": "https://sec.gujarat.gov.in/gmc-election-2021.htm",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified corporator election results across 11 wards (44 seats)"
+  },
+  {
+    "source_id": "src-cabinet-mc-upgrade-2025",
+    "source_type": "gazette",
+    "name": "Government of Gujarat Urban Development Department Notification - Upgradation of 9 Municipalities to Municipal Corporations",
+    "url": "https://udd.gujarat.gov.in/notifications-2025",
+    "retrieval_date": "2026-11-23",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official Cabinet decision of January 2025 conferring Municipal Corporation status under GPMC Act 1949"
   }
 ]

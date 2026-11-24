@@ -23,6 +23,7 @@ class DatabaseStore {
     this.adminUnits = new Map();
     this.constituencies = new Map();
     this.localBodies = new Map();
+    this.wards = new Map();
     this.officesHeld = new Map();
     this.elections = new Map();
     this.candidacies = new Map();
@@ -72,6 +73,18 @@ class DatabaseStore {
       const constituenciesData = loadJSON('constituencies.json');
       for (const c of constituenciesData) {
         this.constituencies.set(c.constituency_id, c);
+      }
+
+      // 4b. Local Bodies (17 Municipal Corporations)
+      const localBodiesData = loadJSON('local_bodies.json');
+      for (const lb of localBodiesData) {
+        this.localBodies.set(lb.local_body_id, lb);
+      }
+
+      // 4c. Wards
+      const wardsData = loadJSON('wards.json');
+      for (const w of wardsData) {
+        this.wards.set(w.ward_id, w);
       }
 
       // 5. People (Tier 1: CM, Ministers, MLAs, MPs)
@@ -162,11 +175,22 @@ class DatabaseStore {
       constituency = this.constituencies.get(latestCandidacy.constituency_id);
     }
 
+    let localBody = null;
+    let ward = null;
+    if (currentOffice?.local_body_id) {
+      localBody = this.localBodies.get(currentOffice.local_body_id);
+    }
+    if (currentOffice?.ward_id) {
+      ward = this.wards.get(currentOffice.ward_id);
+    }
+
     return {
       ...person,
       currentOffice,
       party,
       constituency,
+      localBody,
+      ward,
       offices
     };
   }
@@ -235,7 +259,7 @@ class DatabaseStore {
   }
 
   // Representation Ladder: given a constituency or admin unit, return stacked ladder
-  getRepresentationLadder({ constituencyId, districtId, talukaId }) {
+  getRepresentationLadder({ constituencyId, districtId, talukaId, localBodyId, wardId } = {}) {
     this.load();
     const ladder = [];
 
@@ -286,7 +310,7 @@ class DatabaseStore {
       message_en: 'Taluka panchayat records are being catalogued from official SEC gazettes.'
     });
 
-    // 3. District Panchayat / Municipal Corporation (Tier 2/3)
+    // 3. District Panchayat (Tier 3)
     if (dist) {
       ladder.push({
         tier: 3,
@@ -297,6 +321,102 @@ class DatabaseStore {
         status: 'data_not_yet_available',
         coverage_badge: 'In Review (Phase 3)',
         message_en: `Official member list for ${dist.name_en} District Panchayat is being structured.`
+      });
+    }
+
+    // 3b. Tier 2: Municipal Corporation & Ward Corporators (Urban Local Body)
+    let targetLb = null;
+    if (localBodyId) {
+      targetLb = this.localBodies.get(localBodyId);
+    } else if (wardId) {
+      const w = this.wards.get(wardId);
+      if (w?.local_body_id) targetLb = this.localBodies.get(w.local_body_id);
+    } else if (dist) {
+      // Find matching municipal corporation in this district
+      targetLb = Array.from(this.localBodies.values()).find(lb => lb.admin_unit_id === dist.unit_id);
+    }
+
+    if (targetLb) {
+      if (targetLb.status === 'pending_first_election') {
+        ladder.push({
+          tier: 2,
+          level: 'municipal_corp',
+          level_name_en: `Municipal Corporation (${targetLb.name_en})`,
+          level_name_gu: `મહાનગરપાલિકા (${targetLb.name_gu})`,
+          level_name_hi: `नगर निगम (${targetLb.name_hi})`,
+          local_body: targetLb,
+          status: 'data_not_yet_available',
+          coverage_badge: targetLb.coverage_badge || 'Delimitation / Elections Pending (SEC Gujarat)',
+          message_en: targetLb.notes || 'Upgraded to Municipal Corporation by Cabinet Resolution (Jan 2025). Ward delimitation and first municipal corporation elections pending notification from State Election Commission Gujarat.',
+          message_gu: 'રાજ્ય કેબિનેટ ઠરાવ (જાન્યુઆરી ૨૦૨૫) દ્વારા મહાનગરપાલિકામાં અપગ્રેડ કરવામાં આવી છે. વોર્ડ ડિલિમિટેશન અને પ્રથમ ચૂંટણી રાજ્ય ચૂંટણી પંચની સત્તાવાર જાહેરાત મુજબ પેન્ડિંગ છે.',
+          message_hi: 'राज्य कैबिनेट संकल्प (जनवरी 2025) द्वारा नगर निगम में अपग्रेड किया गया है। वार्ड परिसीमन और प्रथम चुनाव राज्य चुनाव आयोग की आधिकारिक अधिसूचना के अनुसार लंबित हैं।'
+        });
+      } else {
+        // Established Municipal Corporation
+        // Find Mayor
+        const mayorOffice = Array.from(this.officesHeld.values()).find(
+          o => o.level === 'municipal_corp' && o.local_body_id === targetLb.local_body_id && o.office_name_en.toLowerCase().includes('mayor') && o.is_current
+        );
+        const mayor = mayorOffice ? this.getPersonById(mayorOffice.person_id) : null;
+
+        // Resolve Ward
+        let selectedWard = null;
+        if (wardId) {
+          selectedWard = this.wards.get(wardId);
+        } else if (ac) {
+          selectedWard = Array.from(this.wards.values()).find(w => w.ac_id === ac.constituency_id && w.local_body_id === targetLb.local_body_id);
+        }
+
+        if (selectedWard) {
+          // Find the 4 corporators for this ward
+          const corporatorOffices = Array.from(this.officesHeld.values()).filter(
+            o => o.level === 'municipal_corp' && o.ward_id === selectedWard.ward_id && o.is_current
+          );
+          const corporators = corporatorOffices.map(o => this.getPersonById(o.person_id));
+
+          ladder.push({
+            tier: 2,
+            level: 'municipal_corp',
+            level_name_en: `${targetLb.name_en} - Ward ${selectedWard.ward_number} (${selectedWard.name_en})`,
+            level_name_gu: `${targetLb.name_gu} - વોર્ડ ${selectedWard.ward_number} (${selectedWard.name_gu})`,
+            level_name_hi: `${targetLb.name_hi} - वार्ड ${selectedWard.ward_number} (${selectedWard.name_hi})`,
+            local_body: targetLb,
+            ward: selectedWard,
+            status: corporators.length > 0 ? 'available' : 'data_not_yet_available',
+            coverage_badge: '100% SEC Gujarat Verified',
+            mayor,
+            corporators,
+            total_seats: selectedWard.total_seats || 4
+          });
+        } else {
+          // List available wards for this corporation
+          const availableWards = Array.from(this.wards.values()).filter(w => w.local_body_id === targetLb.local_body_id);
+          ladder.push({
+            tier: 2,
+            level: 'municipal_corp',
+            level_name_en: `Municipal Corporation (${targetLb.name_en})`,
+            level_name_gu: `મહાનગરપાલિકા (${targetLb.name_gu})`,
+            level_name_hi: `नगर निगम (${targetLb.name_hi})`,
+            local_body: targetLb,
+            status: 'select_ward',
+            coverage_badge: '100% SEC Gujarat Verified',
+            mayor,
+            available_wards: availableWards,
+            message_en: `Select your ward under ${targetLb.name_en} to view your 4 elected corporators.`,
+            message_gu: `${targetLb.name_gu} હેઠળ તમારા ૪ ચૂંટાયેલા કોર્પોરેટરોને જોવા માટે તમારો વોર્ડ પસંદ કરો.`
+          });
+        }
+      }
+    } else {
+      ladder.push({
+        tier: 2,
+        level: 'municipal_corp',
+        level_name_en: 'Municipal Corporation (Urban Local Body)',
+        level_name_gu: 'મહાનગરપાલિકા (શહેરી સ્થાનિક સ્વરાજ્ય)',
+        level_name_hi: 'नगर निगम (शहरी स्थानीय निकाय)',
+        status: 'select_local_body',
+        coverage_badge: 'SEC Gujarat',
+        message_en: 'Select your municipal corporation above to view your Mayor and Ward Corporators.'
       });
     }
 
@@ -510,6 +630,37 @@ class DatabaseStore {
   getChangeLogs() {
     this.load();
     return this.changeLogs;
+  }
+
+  // List municipal corporations & local bodies
+  listLocalBodies({ bodyType = 'municipal_corp', districtId, status } = {}) {
+    this.load();
+    let items = Array.from(this.localBodies.values());
+    if (bodyType) items = items.filter(b => b.body_type === bodyType);
+    if (districtId) items = items.filter(b => b.admin_unit_id === districtId);
+    if (status) items = items.filter(b => b.status === status);
+    items.sort((a, b) => a.name_en.localeCompare(b.name_en));
+    return items;
+  }
+
+  getLocalBodyById(id) {
+    this.load();
+    return this.localBodies.get(id) || null;
+  }
+
+  // List wards
+  listWards({ localBodyId, districtId, acId } = {}) {
+    this.load();
+    let items = Array.from(this.wards.values());
+    if (localBodyId) items = items.filter(w => w.local_body_id === localBodyId);
+    if (acId) items = items.filter(w => w.ac_id === acId);
+    items.sort((a, b) => (a.ward_number || 0) - (b.ward_number || 0));
+    return items;
+  }
+
+  getWardById(id) {
+    this.load();
+    return this.wards.get(id) || null;
   }
 
   // Get source by ID

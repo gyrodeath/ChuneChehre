@@ -83,6 +83,32 @@
         }
       }
     },
+    "/api/v1/local-bodies": {
+      "get": {
+        "summary": "List Municipal Corporations & Local Bodies",
+        "description": "Returns all 17 Gujarat Municipal Corporations (8 established with 2021 election results, 9 newly upgraded with delimitation in progress).",
+        "parameters": [
+          { "name": "bodyType", "in": "query", "schema": { "type": "string", "default": "municipal_corp" } },
+          { "name": "districtId", "in": "query", "schema": { "type": "string" } },
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["established", "pending_first_election"] } }
+        ],
+        "responses": {
+          "200": { "description": "List of municipal corporations and local bodies." }
+        }
+      }
+    },
+    "/api/v1/local-bodies/{id}/wards": {
+      "get": {
+        "summary": "List Wards of Municipal Corporation",
+        "description": "Returns wards for an urban local body, including multi-member seat quotas and corporator rosters.",
+        "parameters": [
+          { "name": "id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "Local body ID (e.g. mc-amc, mc-smc)" }
+        ],
+        "responses": {
+          "200": { "description": "Wards list with 4-member seat configuration." }
+        }
+      }
+    },
     "/api/v1/elections": {
       "get": {
         "summary": "Elections in Region",

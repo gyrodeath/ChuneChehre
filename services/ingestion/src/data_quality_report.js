@@ -39,6 +39,10 @@ export function runDataQualityAudit() {
   const affidavits = loadJSON('affidavits.json');
   const legalCases = loadJSON('legal_cases.json');
   const achievements = loadJSON('achievements.json');
+  const localBodies = fs.existsSync(path.join(TIER1_DIR, 'local_bodies.json'))
+    ? loadJSON('local_bodies.json') : [];
+  const wards = fs.existsSync(path.join(TIER1_DIR, 'wards.json'))
+    ? loadJSON('wards.json') : [];
 
   const sourceMap = new Map(sources.map(s => [s.source_id, s]));
 
@@ -129,6 +133,21 @@ export function runDataQualityAudit() {
     valid: acCount === 182 && pcCount === 26 && distCount === 34 && vavTharadExists
   });
 
+  // Check 6: Tier 2 Municipal Corporations (17 Corps: 8 established + 9 upgraded with honest gaps)
+  const establishedCorps = localBodies.filter(b => b.status === 'established');
+  const upgradedCorps = localBodies.filter(b => b.status === 'pending_first_election');
+  const allUpgradedHaveBadges = upgradedCorps.every(b => b.coverage_badge && b.notes);
+
+  report.checks.push({
+    name: 'Tier 2 Municipal Corporations: 17 Corporations Audit & Honest Gaps',
+    total_corps: localBodies.length,
+    established_corps: establishedCorps.length,
+    upgraded_pending_corps: upgradedCorps.length,
+    wards_cataloged: wards.length,
+    honest_gaps_declared: allUpgradedHaveBadges,
+    valid: localBodies.length === 17 && establishedCorps.length === 8 && upgradedCorps.length === 9 && allUpgradedHaveBadges
+  });
+
   // Summary Metrics
   report.metrics = {
     total_sources: sources.length,
@@ -136,6 +155,11 @@ export function runDataQualityAudit() {
     total_vidhan_sabha_seats: acCount,
     total_lok_sabha_seats: pcCount,
     total_districts: distCount,
+    total_municipal_corporations: localBodies.length,
+    established_municipal_corporations: establishedCorps.length,
+    upgraded_pending_corporations: upgradedCorps.length,
+    total_wards_cataloged: wards.length,
+    total_corporators_and_mayors: offices.filter(o => o.level === 'municipal_corp').length,
     total_legal_cases_tracked: legalCases.length,
     total_achievements_verified: achievements.length,
     affidavits_parsed: affidavits.length

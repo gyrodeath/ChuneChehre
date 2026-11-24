@@ -68,5 +68,14 @@
     "nota_votes": 0,
     "turnout_pct": 0,
     "source_id": "src-eci-results-2024"
+  },
+  {
+    "election_id": "elec-sec-mc-2021",
+    "state_code": "GJ",
+    "election_type": "municipal",
+    "election_year": 2021,
+    "polling_date": "2021-02-21",
+    "counting_date": "2021-02-23",
+    "source_id": "src-sec-gujarat"
   }
 ]

@@ -76,6 +76,18 @@ export class MultiScriptSearchEngine {
         addWords(p.constituency.name_hi);
       }
 
+      if (p.localBody) {
+        addWords(p.localBody.name_en);
+        addWords(p.localBody.name_gu);
+        addWords(p.localBody.name_hi);
+      }
+
+      if (p.ward) {
+        addWords(p.ward.name_en);
+        addWords(p.ward.name_gu);
+        addWords(p.ward.name_hi);
+      }
+
       if (p.party) {
         addWords(p.party.abbreviation);
         addWords(p.party.name_en);

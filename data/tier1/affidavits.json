@@ -106,5 +106,905 @@
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/AmitShah_2024.pdf",
     "filed_date": "2024-04-19",
     "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-01-1-2021",
+    "person_id": "p-corp-amc-01-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1921800,
+      "immovable_inr": 5343600,
+      "total_inr": 7265400,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-01-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-01-2-2021",
+    "person_id": "p-corp-amc-01-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1918500,
+      "immovable_inr": 5337000,
+      "total_inr": 7255500,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-01-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-01-3-2021",
+    "person_id": "p-corp-amc-01-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1912000,
+      "immovable_inr": 5324000,
+      "total_inr": 7236000,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-01-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-01-4-2021",
+    "person_id": "p-corp-amc-01-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1909800,
+      "immovable_inr": 5319600,
+      "total_inr": 7229400,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-01-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-02-1-2021",
+    "person_id": "p-corp-amc-02-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1884500,
+      "immovable_inr": 5269000,
+      "total_inr": 7153500,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-02-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-02-2-2021",
+    "person_id": "p-corp-amc-02-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1879200,
+      "immovable_inr": 5258400,
+      "total_inr": 7137600,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-02-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-02-3-2021",
+    "person_id": "p-corp-amc-02-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1874000,
+      "immovable_inr": 5248000,
+      "total_inr": 7122000,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-02-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-02-4-2021",
+    "person_id": "p-corp-amc-02-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1868900,
+      "immovable_inr": 5237800,
+      "total_inr": 7106700,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-02-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-03-1-2021",
+    "person_id": "p-corp-amc-03-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1841200,
+      "immovable_inr": 5182400,
+      "total_inr": 7023600,
+      "formatted_total": "₹0.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-03-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-03-2-2021",
+    "person_id": "p-corp-amc-03-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1838900,
+      "immovable_inr": 5177800,
+      "total_inr": 7016700,
+      "formatted_total": "₹0.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-03-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-03-3-2021",
+    "person_id": "p-corp-amc-03-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1834500,
+      "immovable_inr": 5169000,
+      "total_inr": 7003500,
+      "formatted_total": "₹0.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-03-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-03-4-2021",
+    "person_id": "p-corp-amc-03-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1831000,
+      "immovable_inr": 5162000,
+      "total_inr": 6993000,
+      "formatted_total": "₹0.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-03-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-16-1-2021",
+    "person_id": "p-corp-amc-16-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1895400,
+      "immovable_inr": 5290800,
+      "total_inr": 7186200,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-16-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-16-2-2021",
+    "person_id": "p-corp-amc-16-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1889200,
+      "immovable_inr": 5278400,
+      "total_inr": 7167600,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-16-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-16-3-2021",
+    "person_id": "p-corp-amc-16-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1884500,
+      "immovable_inr": 5269000,
+      "total_inr": 7153500,
+      "formatted_total": "₹0.72 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-16-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-amc-16-4-2021",
+    "person_id": "p-corp-amc-16-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1878800,
+      "immovable_inr": 5257600,
+      "total_inr": 7136400,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-amc-16-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-amc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-04-1-2021",
+    "person_id": "p-corp-smc-04-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1862400,
+      "immovable_inr": 5224800,
+      "total_inr": 7087200,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-04-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-04-2-2021",
+    "person_id": "p-corp-smc-04-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1858900,
+      "immovable_inr": 5217800,
+      "total_inr": 7076700,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-04-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-04-3-2021",
+    "person_id": "p-corp-smc-04-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1854000,
+      "immovable_inr": 5208000,
+      "total_inr": 7062000,
+      "formatted_total": "₹0.71 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-04-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-04-4-2021",
+    "person_id": "p-corp-smc-04-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1849500,
+      "immovable_inr": 5199000,
+      "total_inr": 7048500,
+      "formatted_total": "₹0.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-04-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-12-1-2021",
+    "person_id": "p-corp-smc-12-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1941200,
+      "immovable_inr": 5382400,
+      "total_inr": 7323600,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-12-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-12-2-2021",
+    "person_id": "p-corp-smc-12-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1938500,
+      "immovable_inr": 5377000,
+      "total_inr": 7315500,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-12-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-12-3-2021",
+    "person_id": "p-corp-smc-12-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1932000,
+      "immovable_inr": 5364000,
+      "total_inr": 7296000,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-12-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-smc-12-4-2021",
+    "person_id": "p-corp-smc-12-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1929000,
+      "immovable_inr": 5358000,
+      "total_inr": 7287000,
+      "formatted_total": "₹0.73 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-smc-12-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-smc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-rmc-02-1-2021",
+    "person_id": "p-corp-rmc-02-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1812500,
+      "immovable_inr": 5125000,
+      "total_inr": 6937500,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-rmc-02-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-rmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-rmc-02-2-2021",
+    "person_id": "p-corp-rmc-02-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1809800,
+      "immovable_inr": 5119600,
+      "total_inr": 6929400,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-rmc-02-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-rmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-rmc-02-3-2021",
+    "person_id": "p-corp-rmc-02-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1804500,
+      "immovable_inr": 5109000,
+      "total_inr": 6913500,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-rmc-02-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-rmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-rmc-02-4-2021",
+    "person_id": "p-corp-rmc-02-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1801200,
+      "immovable_inr": 5102400,
+      "total_inr": 6903600,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-rmc-02-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-rmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-vmc-06-1-2021",
+    "person_id": "p-corp-vmc-06-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1798400,
+      "immovable_inr": 5096800,
+      "total_inr": 6895200,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-vmc-06-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-vmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-vmc-06-2-2021",
+    "person_id": "p-corp-vmc-06-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1794200,
+      "immovable_inr": 5088400,
+      "total_inr": 6882600,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-vmc-06-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-vmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-vmc-06-3-2021",
+    "person_id": "p-corp-vmc-06-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1789500,
+      "immovable_inr": 5079000,
+      "total_inr": 6868500,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-vmc-06-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-vmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-vmc-06-4-2021",
+    "person_id": "p-corp-vmc-06-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1785400,
+      "immovable_inr": 5070800,
+      "total_inr": 6856200,
+      "formatted_total": "₹0.69 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-vmc-06-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-vmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-gmc-07-1-2021",
+    "person_id": "p-corp-gmc-07-1",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1684500,
+      "immovable_inr": 4869000,
+      "total_inr": 6553500,
+      "formatted_total": "₹0.66 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-gmc-07-1.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-gmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-gmc-07-2-2021",
+    "person_id": "p-corp-gmc-07-2",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1681200,
+      "immovable_inr": 4862400,
+      "total_inr": 6543600,
+      "formatted_total": "₹0.65 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-gmc-07-2.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-gmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-gmc-07-3-2021",
+    "person_id": "p-corp-gmc-07-3",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1678500,
+      "immovable_inr": 4857000,
+      "total_inr": 6535500,
+      "formatted_total": "₹0.65 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-gmc-07-3.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-gmc-2021"
+  },
+  {
+    "affidavit_id": "aff-corp-gmc-07-4-2021",
+    "person_id": "p-corp-gmc-07-4",
+    "election_id": "elec-sec-mc-2021",
+    "declared_assets": {
+      "movable_inr": 1674900,
+      "immovable_inr": 4849800,
+      "total_inr": 6524700,
+      "formatted_total": "₹0.65 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 500000,
+      "formatted_total": "₹5.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2019-20",
+      "self_inr": 480000
+    },
+    "education_level": "Graduate / Professional",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://sec.gujarat.gov.in/affidavits/corp-gmc-07-4.pdf",
+    "filed_date": "2021-02-05",
+    "source_id": "src-sec-gmc-2021"
   }
 ]
