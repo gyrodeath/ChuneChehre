@@ -334,7 +334,8 @@ export function renderStyles() {
       padding-top: var(--sp-2);
       border-top: 1px solid var(--border-subtle);
     }
-    .header-nav a, .header-nav button {
+    .header-nav .nav-item, .header-nav a, .header-nav button {
+      position: relative;
       display: inline-flex;
       align-items: center;
       gap: 6px;
@@ -351,8 +352,24 @@ export function renderStyles() {
       width: auto;
       transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
     }
-    .header-nav a:hover, .header-nav button:hover,
-    .header-nav a[aria-current="page"], .header-nav button[aria-current="page"] {
+    .header-nav .nav-item::after {
+      content: '';
+      position: absolute;
+      left: var(--sp-3);
+      right: var(--sp-3);
+      bottom: 6px;
+      height: 2px;
+      background: var(--accent);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform var(--dur-fast) var(--ease-out);
+    }
+    .header-nav .nav-item:hover::after,
+    .header-nav .nav-item[aria-current="page"]::after {
+      transform: scaleX(1);
+    }
+    .header-nav .nav-item:hover,
+    .header-nav .nav-item[aria-current="page"] {
       background: var(--accent-soft);
       color: var(--accent-text);
     }
@@ -734,14 +751,28 @@ export function renderStyles() {
       gap: var(--sp-6);
     }
     footer h4 { color: #FFFFFF; margin-bottom: var(--sp-3); font-size: var(--text-base); }
-    footer a {
+    .footer-meta { margin-top: var(--sp-3); font-size: 0.8rem; color: #94A3B8; }
+    .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
+    footer a, .footer-link-btn {
       display: inline-flex;
       align-items: center;
+      gap: 6px;
       min-height: var(--touch-min);
+      padding: 4px 0;
       color: #E2E8F0;
+      font-family: inherit;
+      font-size: var(--text-sm);
+      font-weight: 500;
       text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: auto;
+      text-align: left;
     }
-    footer a:hover { text-decoration: underline; color: #5EEAD4; }
+    footer a:hover, .footer-link-btn:hover { text-decoration: underline; color: #5EEAD4; }
+    .view-crossfade { animation: ccFadeIn 180ms var(--ease-out); }
+    @keyframes ccFadeIn { from { opacity: 0.4; } to { opacity: 1; } }
 
     /* Respect prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {

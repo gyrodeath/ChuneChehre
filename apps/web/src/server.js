@@ -12,6 +12,7 @@ import { MultiScriptSearchEngine } from '@chunechehre/search';
 import { GUJARAT_METRICS, auditDataMinimization } from '@chunechehre/core';
 import { renderStyles } from './ui/styles.js';
 import { getClientIconScript } from './ui/icons.js';
+import { renderHeader, renderFooter } from './ui/chrome.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -354,27 +355,9 @@ function renderClientHTML() {
   <style>${renderStyles()}</style>
 </head>
 <body>
+${renderHeader()}
 
-  <header>
-    <div class="brand">
-      <h1>ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)</h1>
-      <p data-i18n="site_subtitle">ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી</p>
-      <nav class="header-nav">
-        <a href="#hero-title" data-i18n="nav_locate">સેવક શોધો (Locate Sevak)</a>
-        <a href="#section-elections" data-i18n="nav_elections">ચૂંટણીઓ (Elections)</a>
-        <a href="#dir-title" data-i18n="nav_directory">ડિરેક્ટરી (Directory)</a>
-        <a href="javascript:void(0)" onclick="openChangeLogModal()" data-i18n="nav_changelog">ફેરફાર લોગ (Change Log)</a>
-        <a href="/api/v1/export/politicians.json" target="_blank" data-i18n="nav_export">ઓપન ડેટા (Open Data)</a>
-      </nav>
-    </div>
-    <div class="lang-picker">
-      <button class="lang-btn active" data-lang="gu" onclick="setLang('gu')">ગુજરાતી</button>
-      <button class="lang-btn" data-lang="hi" onclick="setLang('hi')">हिन्दी</button>
-      <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
-    </div>
-  </header>
-
-  <main>
+  <main id="main-content" tabindex="-1">
     <section class="hero">
       <h2 id="hero-title" data-i18n="hero_title">તમારા સેવકને શોધો (Locate Your Sevak)</h2>
       <p id="hero-desc" data-i18n="hero_desc" style="color: var(--muted); font-size: 0.9rem;">તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.</p>
@@ -515,7 +498,7 @@ function renderClientHTML() {
     </section>
 
     <!-- Methodology & Neutrality Brief (Acceptance Checklist) -->
-    <section style="margin-top: 4rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
+    <section id="section-methodology" style="margin-top: 4rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
       <h3 id="principles-title" data-i18n="principles_title" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)</h3>
       <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: #334155; display: flex; flex-direction: column; gap: 0.5rem;">
         <li data-i18n="p_source"><strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.</li>
@@ -580,32 +563,7 @@ function renderClientHTML() {
     </div>
   </div>
 
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <h4 data-i18n="footer_about_title">ChuneChehre (ચૂંટેલા ચહેરા)</h4>
-        <p data-i18n="footer_about_p1">ગુજરાત રાજ્ય - પ્રથમ તબક્કો (Phase 1 launch). ખુલ્લી, વિશ્વસનીય અને તટસ્થ લોકશાહી જાગૃતિ માટે સમર્પિત.</p>
-        <p style="margin-top: 0.5rem; font-size: 0.75rem;">Open Source under AGPL-3.0 · Hosted on AWS ap-south-1 (Mumbai).</p>
-      </div>
-      <div>
-        <h4 data-i18n="footer_nav_title">ઝડપી લિંક્સ (Navigation)</h4>
-        <p><a href="#hero-title" data-i18n="footer_nav_locate">સેવક શોધો</a></p>
-        <p><a href="#section-elections" data-i18n="nav_elections">ચૂંટણીઓ (Elections)</a></p>
-        <p><a href="#search-input" data-i18n="footer_nav_dir">પ્રતિનિધિ ડિરેક્ટરી</a></p>
-        <p><a href="javascript:void(0)" onclick="openChangeLogModal()" data-i18n="nav_changelog">ફેરફાર લોગ (Change Log)</a></p>
-        <p><a href="/api/v1/export/politicians.json" target="_blank" data-i18n="export_data_btn">ઓપન ડેટા (JSON Export)</a></p>
-        <p><a href="/api/openapi.json" target="_blank" data-i18n="footer_nav_api">OpenAPI દસ્તાવેજીકરણ (API)</a></p>
-        <p><a href="javascript:void(0)" onclick="openCorrectionModal()" data-i18n="footer_nav_reply">ભૂલ સુધારો / Right of Reply</a></p>
-      </div>
-      <div>
-        <h4 data-i18n="footer_sources_title">સત્તાવાર સ્રોતો (Primary Sources)</h4>
-        <p><a href="https://results.eci.gov.in" target="_blank" data-i18n="footer_src_eci">ભારતનું ચૂંટણી પંચ (ECI)</a></p>
-        <p><a href="https://gla.gujarat.gov.in" target="_blank" data-i18n="footer_src_gla">ગુજરાત વિધાનસભા (GLA)</a></p>
-        <p><a href="https://sansad.in" target="_blank" data-i18n="footer_src_sansad">ભારતીય સંસદ (Digital Sansad)</a></p>
-        <p><a href="https://affidavitarchive.nic.in" target="_blank" data-i18n="footer_src_affidavit">એફિડેવિટ પોર્ટલ (Form 26)</a></p>
-      </div>
-    </div>
-  </footer>
+${renderFooter()}
 
   <script>
     ${getClientIconScript()}
@@ -709,8 +667,10 @@ function renderClientHTML() {
         nav_locate: 'સેવક શોધો (Locate)',
         nav_elections: 'ચૂંટણીઓ (Elections)',
         nav_directory: 'ડિરેક્ટરી (Directory)',
+        nav_methodology: 'તટસ્થતા અને પદ્ધતિ',
         nav_changelog: 'ફેરફાર લોગ (Change Log)',
         nav_export: 'ઓપન ડેટા (Open Data)',
+        skip_to_main: 'મુખ્ય વિષય પર જાઓ',
         elections_title: 'મારા વિસ્તારની ચૂંટણીઓ (Elections in My Region)',
         elections_desc: 'તમારા વિસ્તારની ભૂતકાળની અને આગામી ચૂંટણીઓ, સત્તાવાર તારીખો, ઉમેદવારો અને પરિણામો.',
         all_elections_opt: 'બધી ચૂંટણીઓ (All Gujarat Elections)...',
@@ -842,8 +802,10 @@ function renderClientHTML() {
         nav_locate: 'सेवक खोजें (Locate)',
         nav_elections: 'चुनाव (Elections)',
         nav_directory: 'निर्देशिका (Directory)',
+        nav_methodology: 'कार्यप्रणाली एवं तटस्थता',
         nav_changelog: 'बदलाव लॉग (Change Log)',
         nav_export: 'ओपन डेटा (Open Data)',
+        skip_to_main: 'मुख्य सामग्री पर जाएं',
         elections_title: 'मेरे क्षेत्र के चुनाव (Elections in My Region)',
         elections_desc: 'अपने क्षेत्र के पिछले और आगामी चुनाव, आधिकारिक तिथियां, उम्मीदवार और परिणाम देखें।',
         all_elections_opt: 'सभी चुनाव (All Gujarat Elections)...',
@@ -975,8 +937,10 @@ function renderClientHTML() {
         nav_locate: 'Locate Sevak',
         nav_elections: 'Elections',
         nav_directory: 'Directory',
+        nav_methodology: 'Methodology',
         nav_changelog: 'Change Log',
         nav_export: 'Open Data',
+        skip_to_main: 'Skip to main content',
         elections_title: 'Elections in My Region',
         elections_desc: 'View past and upcoming elections for your region, official schedules, candidate affidavits, and certified results.',
         all_elections_opt: 'All Gujarat Elections...',
@@ -1849,10 +1813,37 @@ function renderClientHTML() {
       document.getElementById('modal-changelog').style.display = 'none';
     }
 
+    let currentTheme = 'light';
+    function applyTheme(theme) {
+      currentTheme = theme;
+      document.documentElement.setAttribute('data-theme', theme);
+      const btn = document.getElementById('theme-toggle');
+      const slot = document.getElementById('theme-icon-slot');
+      if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+      if (slot) slot.innerHTML = svgIcon(theme === 'dark' ? 'sun' : 'moon', 18);
+    }
+    function toggleTheme() {
+      applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
+    }
+    function navigateSection(navKey, targetId, ev) {
+      if (ev) ev.preventDefault();
+      document.querySelectorAll('.header-nav .nav-item[data-nav]').forEach(el => {
+        if (el.getAttribute('data-nav') === navKey) el.setAttribute('aria-current', 'page');
+        else el.removeAttribute('aria-current');
+      });
+      const el = document.getElementById(targetId);
+      if (el) {
+        el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      }
+    }
+
     function setLang(lang) {
       currentLang = lang;
+      document.documentElement.lang = lang;
       document.querySelectorAll('.lang-btn').forEach(b => {
-        b.classList.toggle('active', b.getAttribute('data-lang') === lang);
+        const active = b.getAttribute('data-lang') === lang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       applyTranslations();
       populateDistrictDropdown();
@@ -1869,7 +1860,12 @@ function renderClientHTML() {
       loadElections(elecAc);
     }
 
-    window.addEventListener('DOMContentLoaded', init);
+    window.addEventListener('DOMContentLoaded', () => {
+      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        applyTheme('dark');
+      }
+      init();
+    });
   </script>
 </body>
 </html>`;
