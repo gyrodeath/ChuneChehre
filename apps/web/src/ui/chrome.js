@@ -63,12 +63,12 @@ export function renderFooter() {
   <footer>
     <div class="footer-inner">
       <div>
-        <h4 data-i18n="footer_about_title">ChuneChehre (ચૂંટેલા ચહેરા)</h4>
+        <h3 data-i18n="footer_about_title">ChuneChehre (ચૂંટેલા ચહેરા)</h3>
         <p data-i18n="footer_about_p1">ગુજરાત રાજ્ય - પ્રથમ તબક્કો (Phase 1 launch). ખુલ્લી, વિશ્વસનીય અને તટસ્થ લોકશાહી જાગૃતિ માટે સમર્પિત.</p>
         <p class="footer-meta">Open Source under AGPL-3.0 · Zero Trackers · Zero Cookies.</p>
       </div>
       <div>
-        <h4 data-i18n="footer_nav_title">ઝડપી લિંક્સ (Navigation)</h4>
+        <h3 data-i18n="footer_nav_title">ઝડપી લિંક્સ (Navigation)</h3>
         <ul class="footer-links">
           <li><a href="#hero-title" data-i18n="footer_nav_locate">સેવક શોધો</a></li>
           <li><a href="#section-elections" data-i18n="nav_elections">ચૂંટણીઓ (Elections)</a></li>
@@ -81,7 +81,7 @@ export function renderFooter() {
         </ul>
       </div>
       <div>
-        <h4 data-i18n="footer_sources_title">સત્તાવાર સ્રોતો (Primary Sources)</h4>
+        <h3 data-i18n="footer_sources_title">સત્તાવાર સ્રોતો (Primary Sources)</h3>
         <ul class="footer-links">
           <li><a href="https://results.eci.gov.in" target="_blank" rel="noopener noreferrer"><span data-i18n="footer_src_eci">ભારતનું ચૂંટણી પંચ (ECI)</span> ${getSvgIcon('externalLink', 14)}</a></li>
           <li><a href="https://gla.gujarat.gov.in" target="_blank" rel="noopener noreferrer"><span data-i18n="footer_src_gla">ગુજરાત વિધાનસભા (GLA)</span> ${getSvgIcon('externalLink', 14)}</a></li>

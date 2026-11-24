@@ -1687,13 +1687,19 @@ ${renderFooter()}
     });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        const openPops = document.querySelectorAll('.source-popover:not([hidden])');
+        if (openPops.length) {
+          openPops.forEach(p => {
+            p.setAttribute('hidden', '');
+            if (p.previousElementSibling) p.previousElementSibling.setAttribute('aria-expanded', 'false');
+          });
+          return;
+        }
+        const corr = document.getElementById('modal-correction');
+        if (corr && corr.style.display !== 'none') { closeCorrectionModal(); return; }
+        const chg = document.getElementById('modal-changelog');
+        if (chg && chg.style.display !== 'none') { closeChangeLogModal(); return; }
         closeProfileModal();
-        closeCorrectionModal();
-        closeChangeLogModal();
-        document.querySelectorAll('.source-popover:not([hidden])').forEach(p => {
-          p.setAttribute('hidden', '');
-          if (p.previousElementSibling) p.previousElementSibling.setAttribute('aria-expanded', 'false');
-        });
       }
     });
     window.addEventListener('resize', updateTabIndicator);

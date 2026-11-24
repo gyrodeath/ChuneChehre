@@ -291,13 +291,15 @@ export function renderStyles() {
 
     /* 4. Header, Nav, Language & Theme Switchers */
     .site-header {
-      position: sticky;
-      top: 0;
+      position: static;
       z-index: 500;
       background: var(--bg-header);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border-subtle);
       transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+    }
+    @media (min-width: 768px) {
+      .site-header { position: sticky; top: 0; }
     }
     .header-inner {
       max-width: var(--container-max);
@@ -986,7 +988,7 @@ export function renderStyles() {
       grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: var(--sp-6);
     }
-    footer h4 { color: #FFFFFF; margin-bottom: var(--sp-3); font-size: var(--text-base); }
+    footer h3, footer h4 { color: #FFFFFF; margin-bottom: var(--sp-3); font-size: var(--text-base); }
     .footer-meta { margin-top: var(--sp-3); font-size: 0.8rem; color: #94A3B8; }
     .footer-links { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 2px; }
     footer a, .footer-link-btn {
@@ -1023,6 +1025,7 @@ export function renderStyles() {
       padding: var(--sp-3);
       overflow-y: auto;
     }
+    #modal-correction, #modal-changelog { z-index: 2100; }
     .dialog-sheet {
       background: var(--bg-surface);
       color: var(--text-primary);
@@ -1045,7 +1048,12 @@ export function renderStyles() {
       padding: var(--sp-4) var(--sp-5);
       border-bottom: 1px solid var(--border-subtle);
       background: var(--bg-surface);
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+    .dialog-header > :first-child { flex: 1; min-width: 0; }
+    .dialog-header > :last-child { flex-shrink: 0; }
+    @media (max-width: 479px) {
+      .dialog-header { padding: var(--sp-3); gap: var(--sp-2); }
     }
     .dialog-body {
       padding: var(--sp-5);
