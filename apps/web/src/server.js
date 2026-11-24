@@ -84,11 +84,12 @@ export function requestHandler(req, res) {
 
     // 2. LOCATE YOUR SEVAK (F1)
     if (pathname === '/api/v1/locate' && method === 'GET') {
-      const { constituencyId, districtId, talukaId, pincode, lat, lon, localBodyId, wardId } = query;
+      const { constituencyId, districtId, talukaId, pincode, lat, lon, localBodyId, wardId, gramPanchayatId } = query;
 
       let resolvedConstituencyId = constituencyId;
       let resolvedLocalBodyId = localBodyId;
       let resolvedWardId = wardId;
+      let resolvedGramPanchayatId = gramPanchayatId;
 
       // Check PIN code
       if (pincode) {
@@ -139,12 +140,13 @@ export function requestHandler(req, res) {
         districtId,
         talukaId,
         localBodyId: resolvedLocalBodyId,
-        wardId: resolvedWardId
+        wardId: resolvedWardId,
+        gramPanchayatId: resolvedGramPanchayatId
       });
 
       return sendJSON(200, {
         status: 'success',
-        query: { constituencyId: resolvedConstituencyId, districtId, talukaId, localBodyId: resolvedLocalBodyId, wardId: resolvedWardId },
+        query: { constituencyId: resolvedConstituencyId, districtId, talukaId, localBodyId: resolvedLocalBodyId, wardId: resolvedWardId, gramPanchayatId: resolvedGramPanchayatId },
         delimitation_info: GUJARAT_METRICS,
         ladder
       });
@@ -196,7 +198,7 @@ export function requestHandler(req, res) {
       return sendJSON(200, { total: list.length, items: list });
     }
 
-    // 5b. MUNICIPAL CORPORATIONS (17 CORPS)
+    // 5b. MUNICIPAL CORPORATIONS, PANCHAYATS & LOCAL BODIES
     if (pathname === '/api/v1/local-bodies' && method === 'GET') {
       const { bodyType = 'municipal_corp', districtId, status } = query;
       const list = db.listLocalBodies({ bodyType, districtId, status });
@@ -204,6 +206,7 @@ export function requestHandler(req, res) {
         total: list.length,
         established_count: list.filter(b => b.status === 'established').length,
         upgraded_pending_count: list.filter(b => b.status === 'pending_first_election').length,
+        transitional_count: list.filter(b => b.status === 'transitional_bifurcation').length,
         items: list
       });
     }
@@ -471,6 +474,10 @@ function renderClientHTML() {
             <option value="lok_sabha">સાંસદ (MP - Lok Sabha)</option>
             <option value="rajya_sabha">રાજ્યસભા સાંસદ (Rajya Sabha)</option>
             <option value="municipal_corp">કોર્પોરેટર / મેયર (Corporators & Mayors)</option>
+            <option value="dist_panchayat">જિલ્લા પંચાયત પ્રમુખ (District Panchayat Presidents)</option>
+            <option value="municipality">નગરપાલિકા પ્રમુખ (Municipality Presidents)</option>
+            <option value="taluka_panchayat">તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)</option>
+            <option value="gram_panchayat">સરપંચ (Gram Panchayat Sarpanch)</option>
           </select>
         </div>
       </div>
@@ -648,6 +655,12 @@ function renderClientHTML() {
       renderLadder(data.ladder);
     }
 
+    async function loadLadderGP(gpId) {
+      const res = await fetch('/api/v1/locate?gramPanchayatId=' + gpId);
+      const data = await res.json();
+      renderLadder(data.ladder);
+    }
+
     function switchMode(mode) {
       document.getElementById('mode-dropdown').style.display = mode === 'dropdown' ? 'grid' : 'none';
       document.getElementById('mode-mc').style.display = mode === 'mc' ? 'grid' : 'none';
@@ -815,8 +828,26 @@ function renderClientHTML() {
             </div>
           \`;
         } else {
+          let pilotPills = '';
+          if (step.pilot_examples && step.pilot_examples.length) {
+            let pillsHtml = '';
+            step.pilot_examples.forEach(ex => {
+              const label = ex.name_gu + (ex.badge.includes('Smart') ? ' (સ્માર્ટ વિલેજ)' : ' (ડિજિટલ)');
+              pillsHtml += \`<button type="button" class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; width: auto; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; cursor: pointer;" onclick="loadLadderGP('\${ex.id}')">🌾 \${label}</button> \`;
+            });
+            pilotPills = \`
+              <div style="margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px dashed var(--border);">
+                <div style="font-size: 0.75rem; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">મોડેલ ડિજિટાઈઝ્ડ ગ્રામ પંચાયતો (Pilot Digitized Gram Panchayats):</div>
+                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+                  \${pillsHtml}
+                </div>
+              </div>
+            \`;
+          }
+
           bodyHtml = \`
             <p style="font-size: 0.85rem; color: var(--muted);">\${step.message_gu || step.message_en || 'આ સ્તર માટે સત્તાવાર રેકોર્ડ્સ ટૂંક સમયમાં ઉપલબ્ધ થશે.'}</p>
+            \${pilotPills}
           \`;
         }
 

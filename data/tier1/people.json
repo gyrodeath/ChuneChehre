@@ -2484,5 +2484,1154 @@
     "photo_url": "/photos/corp-gmc-07-4.jpg",
     "photo_source_id": "src-sec-gmc-2021",
     "is_active": true
+  },
+  {
+    "person_id": "person-dp-ahmedabad-pramukh",
+    "canonical_name_en": "Kanchanben Vaghela",
+    "canonical_name_gu": "કંચનબેન વાઘેલા",
+    "canonical_name_hi": "कंचनबेन वाघेला",
+    "transliterated_names": [
+      "kanchanben vaghela"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-ahmedabad.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.ahmedabad@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-amreli-pramukh",
+    "canonical_name_en": "Rekhaben Katariya",
+    "canonical_name_gu": "રેખાબેન કટારીયા",
+    "canonical_name_hi": "रेखाबेन कटारिया",
+    "transliterated_names": [
+      "rekhaben katariya"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-amreli.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.amreli@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-anand-pramukh",
+    "canonical_name_en": "Hansaben Parmar",
+    "canonical_name_gu": "હંસાબેન પરમાર",
+    "canonical_name_hi": "हंसाबेन परमार",
+    "transliterated_names": [
+      "hansaben parmar"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-anand.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.anand@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-aravalli-pramukh",
+    "canonical_name_en": "Lalitaben Patel",
+    "canonical_name_gu": "લલિતાબેન પટેલ",
+    "canonical_name_hi": "ललिताबेन पटेल",
+    "transliterated_names": [
+      "lalitaben patel"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-aravalli.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.aravalli@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-banaskantha-pramukh",
+    "canonical_name_en": "Varishenben Patel",
+    "canonical_name_gu": "વારિશેનબેન પટેલ",
+    "canonical_name_hi": "वारिशेनबेन पटेल",
+    "transliterated_names": [
+      "varishenben patel"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-banaskantha.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.banaskantha@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-bharuch-pramukh",
+    "canonical_name_en": "Alkeshbhai Patel",
+    "canonical_name_gu": "અલ્કેશભાઈ પટેલ",
+    "canonical_name_hi": "अल्केशभाई पटेल",
+    "transliterated_names": [
+      "alkeshbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-bharuch.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.bharuch@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-bhavnagar-pramukh",
+    "canonical_name_en": "Raghuvirbhai Gohil",
+    "canonical_name_gu": "રઘુવીરભાઈ ગોહિલ",
+    "canonical_name_hi": "रघुवीरभाई गोहिल",
+    "transliterated_names": [
+      "raghuvirbhai gohil"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-bhavnagar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.bhavnagar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-botad-pramukh",
+    "canonical_name_en": "Ghanshyambhai Virani",
+    "canonical_name_gu": "ઘનશ્યામભાઈ વિરાણી",
+    "canonical_name_hi": "घनश्यामभाई विरानी",
+    "transliterated_names": [
+      "ghanshyambhai virani"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-botad.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.botad@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-chhota-udepur-pramukh",
+    "canonical_name_en": "Malkaben Rathwa",
+    "canonical_name_gu": "મલકાબેન રાઠવા",
+    "canonical_name_hi": "मलकाबेन राठवा",
+    "transliterated_names": [
+      "malkaben rathwa"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-chhota-udepur.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.chhota-udepur@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-dahod-pramukh",
+    "canonical_name_en": "Sheetaben Bhabhor",
+    "canonical_name_gu": "શીતાબેન ભાભોર",
+    "canonical_name_hi": "शीताबेन भाभोर",
+    "transliterated_names": [
+      "sheetaben bhabhor"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-dahod.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.dahod@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-dang-pramukh",
+    "canonical_name_en": "Nirmalaben Gamit",
+    "canonical_name_gu": "નિર્મલાબેન ગામીત",
+    "canonical_name_hi": "निर्मलाबेन गामीत",
+    "transliterated_names": [
+      "nirmalaben gamit"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-dang.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.dang@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-devbhumi-dwarka-pramukh",
+    "canonical_name_en": "Rameshbhai Chavda",
+    "canonical_name_gu": "રમેશભાઈ ચાવડા",
+    "canonical_name_hi": "रमेशभाई चावड़ा",
+    "transliterated_names": [
+      "rameshbhai chavda"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-devbhumi-dwarka.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.devbhumi-dwarka@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-gandhinagar-pramukh",
+    "canonical_name_en": "Dilipbhai Patel",
+    "canonical_name_gu": "દિલીપભાઈ પટેલ",
+    "canonical_name_hi": "दिलीपभाई पटेल",
+    "transliterated_names": [
+      "dilipbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-gandhinagar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.gandhinagar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-gir-somnath-pramukh",
+    "canonical_name_en": "Rambhai Vadher",
+    "canonical_name_gu": "રામભાઈ વાઢેર",
+    "canonical_name_hi": "रामभाई वाढेर",
+    "transliterated_names": [
+      "rambhai vadher"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-gir-somnath.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.gir-somnath@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-jamnagar-pramukh",
+    "canonical_name_en": "Dharamshibhai Chheta",
+    "canonical_name_gu": "ધરમશીભાઈ છેટા",
+    "canonical_name_hi": "धरमशीभाई छेटा",
+    "transliterated_names": [
+      "dharamshibhai chheta"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-jamnagar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.jamnagar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-junagadh-pramukh",
+    "canonical_name_en": "Shantaben Khatariya",
+    "canonical_name_gu": "શાંતાબેન ખટારીયા",
+    "canonical_name_hi": "शांताबेन खटारिया",
+    "transliterated_names": [
+      "shantaben khatariya"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-junagadh.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.junagadh@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-kheda-pramukh",
+    "canonical_name_en": "Naynaben Patel",
+    "canonical_name_gu": "નયનાબેન પટેલ",
+    "canonical_name_hi": "नयनाबेन पटेल",
+    "transliterated_names": [
+      "naynaben patel"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-kheda.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.kheda@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-kutch-pramukh",
+    "canonical_name_en": "Janaksinh Jadeja",
+    "canonical_name_gu": "જનકસિંહ જાડેજા",
+    "canonical_name_hi": "जनकसिंह जडेजा",
+    "transliterated_names": [
+      "janaksinh jadeja"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-kutch.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.kutch@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-mahisagar-pramukh",
+    "canonical_name_en": "Ramanbhai Dindor",
+    "canonical_name_gu": "રમણભાઈ ડીંડોર",
+    "canonical_name_hi": "रमणभाई डींडोर",
+    "transliterated_names": [
+      "ramanbhai dindor"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-mahisagar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.mahisagar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-mehsana-pramukh",
+    "canonical_name_en": "Prahladbhai Patel",
+    "canonical_name_gu": "પ્રહલાદભાઈ પટેલ",
+    "canonical_name_hi": "प्रहलादभाई पटेल",
+    "transliterated_names": [
+      "prahladbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-mehsana.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.mehsana@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-morbi-pramukh",
+    "canonical_name_en": "Chandrikaben Kadiwar",
+    "canonical_name_gu": "ચંદ્રિકાબેન કડીવાર",
+    "canonical_name_hi": "चंद्रिकाबेन कड़ीवार",
+    "transliterated_names": [
+      "chandrikaben kadiwar"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-morbi.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.morbi@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-narmada-pramukh",
+    "canonical_name_en": "Perulben Vasava",
+    "canonical_name_gu": "પેરુલબેન વસાવા",
+    "canonical_name_hi": "पेरुलबेन वसावा",
+    "transliterated_names": [
+      "perulben vasava"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-narmada.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.narmada@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-navsari-pramukh",
+    "canonical_name_en": "Bhikhubhai Patel",
+    "canonical_name_gu": "ભીખુભાઈ પટેલ",
+    "canonical_name_hi": "भीखूभाई पटेल",
+    "transliterated_names": [
+      "bhikhubhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-navsari.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.navsari@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-panchmahal-pramukh",
+    "canonical_name_en": "Kamleshbhai Patel",
+    "canonical_name_gu": "કમલેશભાઈ પટેલ",
+    "canonical_name_hi": "कमलेशभाई पटेल",
+    "transliterated_names": [
+      "kamleshbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-panchmahal.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.panchmahal@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-patan-pramukh",
+    "canonical_name_en": "Bhanuben Prajapati",
+    "canonical_name_gu": "ભાનુબેન પ્રજાપતિ",
+    "canonical_name_hi": "भानुबेन प्रजापति",
+    "transliterated_names": [
+      "bhanuben prajapati"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-patan.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.patan@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-porbandar-pramukh",
+    "canonical_name_en": "Mansukhbhai Karavadra",
+    "canonical_name_gu": "મનસુખભાઈ કારાવદરા",
+    "canonical_name_hi": "मनसुखभाई कारवदरा",
+    "transliterated_names": [
+      "mansukhbhai karavadra"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-porbandar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.porbandar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-rajkot-pramukh",
+    "canonical_name_en": "Pravinaben Chawda",
+    "canonical_name_gu": "પ્રવીણાબેન ચાવડા",
+    "canonical_name_hi": "प्रवीणाबेन चावड़ा",
+    "transliterated_names": [
+      "pravinaben chawda"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-rajkot.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.rajkot@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-sabarkantha-pramukh",
+    "canonical_name_en": "Dhirubhai Patel",
+    "canonical_name_gu": "ધીરુભાઈ પટેલ",
+    "canonical_name_hi": "धीरूभाई पटेल",
+    "transliterated_names": [
+      "dhirubhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-sabarkantha.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.sabarkantha@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-surat-pramukh",
+    "canonical_name_en": "Bharatbhai Rathod",
+    "canonical_name_gu": "ભારતભાઈ રાઠોડ",
+    "canonical_name_hi": "भारतभाई राठौड़",
+    "transliterated_names": [
+      "bharatbhai rathod"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-surat.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.surat@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-surendranagar-pramukh",
+    "canonical_name_en": "Babubhai Patel",
+    "canonical_name_gu": "બાબુભાઈ પટેલ",
+    "canonical_name_hi": "बाबूभाई पटेल",
+    "transliterated_names": [
+      "babubhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-surendranagar.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.surendranagar@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-tapi-pramukh",
+    "canonical_name_en": "Surajben Gamit",
+    "canonical_name_gu": "સૂરજબેન ગામીત",
+    "canonical_name_hi": "सूरजबेन गामीत",
+    "transliterated_names": [
+      "surajben gamit"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-tapi.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.tapi@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-vadodara-pramukh",
+    "canonical_name_en": "Ashokbhai Patel",
+    "canonical_name_gu": "અશોકભાઈ પટેલ",
+    "canonical_name_hi": "अशोकभाई पटेल",
+    "transliterated_names": [
+      "ashokbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-vadodara.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.vadodara@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-dp-valsad-pramukh",
+    "canonical_name_en": "Alkeshbhai Patel",
+    "canonical_name_gu": "અલ્કેશભાઈ પટેલ",
+    "canonical_name_hi": "अल्केशभाई पटेल",
+    "transliterated_names": [
+      "alkeshbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/dp-valsad.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.valsad@gujaratpanchayats.gov.in",
+    "official_phone": null,
+    "education": "Graduate",
+    "profession": "Public Service / Agriculture",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-dholka-president",
+    "canonical_name_en": "Jayeshbhai Shah",
+    "canonical_name_gu": "જયેશભાઈ શાહ",
+    "canonical_name_hi": "जयेशभाई शाह",
+    "transliterated_names": [
+      "jayeshbhai shah"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-dholka.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@dholkanagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-sanand-president",
+    "canonical_name_en": "Rekhaben Vaghela",
+    "canonical_name_gu": "રેખાબેન વાઘેલા",
+    "canonical_name_hi": "रेखाबेन वाघेला",
+    "transliterated_names": [
+      "rekhaben vaghela"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-sanand.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@sanandnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-viramgam-president",
+    "canonical_name_en": "Maheshbhai Patel",
+    "canonical_name_gu": "મહેશભાઈ પટેલ",
+    "canonical_name_hi": "महेशभाई पटेल",
+    "transliterated_names": [
+      "maheshbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-viramgam.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@viramgamnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-bhuj-president",
+    "canonical_name_en": "Rashmiben Solanki",
+    "canonical_name_gu": "રશ્મિબેન સોલંકી",
+    "canonical_name_hi": "रश्मिबेन सोलंकी",
+    "transliterated_names": [
+      "rashmiben solanki"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-bhuj.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@bhujnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-anjar-president",
+    "canonical_name_en": "Liladharbhai Vaghela",
+    "canonical_name_gu": "લીલાધરભાઈ વાઘેલા",
+    "canonical_name_hi": "लीलाधरभाई वाघेला",
+    "transliterated_names": [
+      "liladharbhai vaghela"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-anjar.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@anjarnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-palanpur-president",
+    "canonical_name_en": "Kiranben Patel",
+    "canonical_name_gu": "કિરણબેન પટેલ",
+    "canonical_name_hi": "किरणबेन पटेल",
+    "transliterated_names": [
+      "kiranben patel"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-palanpur.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@palanpurnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-deesa-president",
+    "canonical_name_en": "Rajubhai Thakor",
+    "canonical_name_gu": "રાજુભાઈ ઠાકોર",
+    "canonical_name_hi": "राजुभाई ठाकोर",
+    "transliterated_names": [
+      "rajubhai thakor"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-deesa.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@deesanagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-godhra-president",
+    "canonical_name_en": "Sanjaybhai Soni",
+    "canonical_name_gu": "સંજયભાઈ સોની",
+    "canonical_name_hi": "संजयभाई सोनी",
+    "transliterated_names": [
+      "sanjaybhai soni"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-godhra.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@godhranagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-bharuch-president",
+    "canonical_name_en": "Amitbhai Chavda",
+    "canonical_name_gu": "અમિતભાઈ ચાવડા",
+    "canonical_name_hi": "अमितभाई चावड़ा",
+    "transliterated_names": [
+      "amitbhai chavda"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-bharuch.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@bharuchnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-ankleshwar-president",
+    "canonical_name_en": "Dhavalbhai Patel",
+    "canonical_name_gu": "ધવલભાઈ પટેલ",
+    "canonical_name_hi": "धवलभाई पटेल",
+    "transliterated_names": [
+      "dhavalbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-ankleshwar.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@ankleshwarnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-valsad-president",
+    "canonical_name_en": "Pankajbhai Desai",
+    "canonical_name_gu": "પંકજભાઈ દેસાઈ",
+    "canonical_name_hi": "पंकजभाई देसाई",
+    "transliterated_names": [
+      "pankajbhai desai"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-valsad.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@valsadnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-bilimora-president",
+    "canonical_name_en": "Vipulbhai Patel",
+    "canonical_name_gu": "વિપુલભાઈ પટેલ",
+    "canonical_name_hi": "विपुलभाई पटेल",
+    "transliterated_names": [
+      "vipulbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-bilimora.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@bilimoranagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-himatnagar-president",
+    "canonical_name_en": "Yatinbhai Gandhi",
+    "canonical_name_gu": "યતીનભાઈ ગાંધી",
+    "canonical_name_hi": "यतीनभाई गांधी",
+    "transliterated_names": [
+      "yatinbhai gandhi"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-himatnagar.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@himatnagarnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-modasa-president",
+    "canonical_name_en": "Jashwantbhai Bhavsar",
+    "canonical_name_gu": "જશવંતભાઈ ભાવસાર",
+    "canonical_name_hi": "जशवंतभाई भावसार",
+    "transliterated_names": [
+      "jashwantbhai bhavsar"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-modasa.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@modasanagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-vyara-president",
+    "canonical_name_en": "Sonalben Gamit",
+    "canonical_name_gu": "સોનલબેન ગામીત",
+    "canonical_name_hi": "सोनलबेन गामीत",
+    "transliterated_names": [
+      "sonalben gamit"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-vyara.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@vyaranagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-muni-botad-president",
+    "canonical_name_en": "Manharbhai Vala",
+    "canonical_name_gu": "મનહરભાઈ વાળા",
+    "canonical_name_hi": "मनहरभाई वाला",
+    "transliterated_names": [
+      "manharbhai vala"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/muni-botad.jpg",
+    "photo_source_id": "src-udd-gujarat",
+    "official_email": "president@botadnagarpalika.gujarat.gov.in",
+    "education": "Graduate",
+    "profession": "Civic Administration / Business",
+    "source_id": "src-udd-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-dholka-pramukh",
+    "canonical_name_en": "Rameshbhai Makwana",
+    "canonical_name_gu": "રમેશભાઈ મકવાણા",
+    "canonical_name_hi": "रमेशभाई मकवाना",
+    "transliterated_names": [
+      "rameshbhai makwana"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-dholka.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.dholka@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-sanand-pramukh",
+    "canonical_name_en": "Gitaben Koli",
+    "canonical_name_gu": "ગીતાબેન કોળી",
+    "canonical_name_hi": "गीताबेन कोली",
+    "transliterated_names": [
+      "gitaben koli"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-sanand.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.sanand@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-vav-pramukh",
+    "canonical_name_en": "Chetanbhai Thakor",
+    "canonical_name_gu": "ચેતનભાઈ ઠાકોર",
+    "canonical_name_hi": "चेतनभाई ठाकोर",
+    "transliterated_names": [
+      "chetanbhai thakor"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-vav.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.vav@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-tharad-pramukh",
+    "canonical_name_en": "Savitaben Patel",
+    "canonical_name_gu": "સવિતાબેન પટેલ",
+    "canonical_name_hi": "सविताबेन पटेल",
+    "transliterated_names": [
+      "savitaben patel"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-tharad.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.tharad@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-suigam-pramukh",
+    "canonical_name_en": "Bharatbhai Rajput",
+    "canonical_name_gu": "ભારતભાઈ રાજપૂત",
+    "canonical_name_hi": "भारतभाई राजपूत",
+    "transliterated_names": [
+      "bharatbhai rajput"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-suigam.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.suigam@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-vadodara-rural-pramukh",
+    "canonical_name_en": "Minaben Solanki",
+    "canonical_name_gu": "મીનાબેન સોલંકી",
+    "canonical_name_hi": "मीनाबेन सोलंकी",
+    "transliterated_names": [
+      "minaben solanki"
+    ],
+    "gender": "F",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-vadodara-rural.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.vadodara rural@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-choryasi-pramukh",
+    "canonical_name_en": "Jagdishbhai Patel",
+    "canonical_name_gu": "જગદીશભાઈ પટેલ",
+    "canonical_name_hi": "जगदीशभाई पटेल",
+    "transliterated_names": [
+      "jagdishbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-choryasi.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.choryasi@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-tp-rajkot-rural-pramukh",
+    "canonical_name_en": "Nileshbhai Vaghela",
+    "canonical_name_gu": "નિલેશભાઈ વાઘેલા",
+    "canonical_name_hi": "निलेशभाई वाघेला",
+    "transliterated_names": [
+      "nileshbhai vaghela"
+    ],
+    "gender": "M",
+    "current_party_id": "party-bjp",
+    "photo_url": "/static/photos/tp-rajkot-rural.jpg",
+    "photo_source_id": "src-panchayat-gujarat",
+    "official_email": "pramukh.rajkot rural@gujaratpanchayats.gov.in",
+    "education": "Higher Secondary / Graduate",
+    "profession": "Agriculture / Public Service",
+    "source_id": "src-panchayat-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-gp-punsari-sarpanch",
+    "canonical_name_en": "Himanshu Patel",
+    "canonical_name_gu": "હિમાંશુ પટેલ",
+    "canonical_name_hi": "हिमांशु पटेल",
+    "transliterated_names": [
+      "himanshu patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-ind",
+    "photo_url": "/static/photos/gp-punsari.jpg",
+    "photo_source_id": "src-devcomm-gujarat",
+    "official_email": "sarpanch.punsari@gujaratpanchayats.gov.in",
+    "education": "Graduate / Professional",
+    "profession": "Agriculture / Rural Development",
+    "source_id": "src-devcomm-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-gp-dharmaj-sarpanch",
+    "canonical_name_en": "Rajeshbhai Patel",
+    "canonical_name_gu": "રાજેશભાઈ પટેલ",
+    "canonical_name_hi": "राजेशभाई पटेल",
+    "transliterated_names": [
+      "rajeshbhai patel"
+    ],
+    "gender": "M",
+    "current_party_id": "party-ind",
+    "photo_url": "/static/photos/gp-dharmaj.jpg",
+    "photo_source_id": "src-devcomm-gujarat",
+    "official_email": "sarpanch.dharmaj@gujaratpanchayats.gov.in",
+    "education": "Graduate / Professional",
+    "profession": "Agriculture / Rural Development",
+    "source_id": "src-devcomm-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-gp-madhapar-sarpanch",
+    "canonical_name_en": "Arjanbhai Bhudiya",
+    "canonical_name_gu": "અર્જનભાઈ ભૂડિયા",
+    "canonical_name_hi": "अर्जनभाई भूड़िया",
+    "transliterated_names": [
+      "arjanbhai bhudiya"
+    ],
+    "gender": "M",
+    "current_party_id": "party-ind",
+    "photo_url": "/static/photos/gp-madhapar.jpg",
+    "photo_source_id": "src-devcomm-gujarat",
+    "official_email": "sarpanch.madhapar@gujaratpanchayats.gov.in",
+    "education": "Graduate / Professional",
+    "profession": "Agriculture / Rural Development",
+    "source_id": "src-devcomm-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-gp-vav-gam-sarpanch",
+    "canonical_name_en": "Shankarbhai Chaudhary",
+    "canonical_name_gu": "શંકરભાઈ ચૌધરી",
+    "canonical_name_hi": "शंकरभाई चौधरी",
+    "transliterated_names": [
+      "shankarbhai chaudhary"
+    ],
+    "gender": "M",
+    "current_party_id": "party-ind",
+    "photo_url": "/static/photos/gp-vav-gam.jpg",
+    "photo_source_id": "src-devcomm-gujarat",
+    "official_email": "sarpanch.vavgam@gujaratpanchayats.gov.in",
+    "education": "Graduate / Professional",
+    "profession": "Agriculture / Rural Development",
+    "source_id": "src-devcomm-gujarat",
+    "is_active": true
+  },
+  {
+    "person_id": "person-gp-sanand-gam-sarpanch",
+    "canonical_name_en": "Pravinbhai Vaghela",
+    "canonical_name_gu": "પ્રવીણભાઈ વાઘેલા",
+    "canonical_name_hi": "प्रवीणभाई वाघेला",
+    "transliterated_names": [
+      "pravinbhai vaghela"
+    ],
+    "gender": "M",
+    "current_party_id": "party-ind",
+    "photo_url": "/static/photos/gp-sanand-gam.jpg",
+    "photo_source_id": "src-devcomm-gujarat",
+    "official_email": "sarpanch.sanandrural@gujaratpanchayats.gov.in",
+    "education": "Graduate / Professional",
+    "profession": "Agriculture / Rural Development",
+    "source_id": "src-devcomm-gujarat",
+    "is_active": true
   }
 ]

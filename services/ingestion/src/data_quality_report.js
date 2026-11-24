@@ -134,18 +134,47 @@ export function runDataQualityAudit() {
   });
 
   // Check 6: Tier 2 Municipal Corporations (17 Corps: 8 established + 9 upgraded with honest gaps)
-  const establishedCorps = localBodies.filter(b => b.status === 'established');
-  const upgradedCorps = localBodies.filter(b => b.status === 'pending_first_election');
+  const municipalCorps = localBodies.filter(b => b.body_type === 'municipal_corp');
+  const establishedCorps = municipalCorps.filter(b => b.status === 'established');
+  const upgradedCorps = municipalCorps.filter(b => b.status === 'pending_first_election');
   const allUpgradedHaveBadges = upgradedCorps.every(b => b.coverage_badge && b.notes);
 
   report.checks.push({
     name: 'Tier 2 Municipal Corporations: 17 Corporations Audit & Honest Gaps',
-    total_corps: localBodies.length,
+    total_corps: municipalCorps.length,
     established_corps: establishedCorps.length,
     upgraded_pending_corps: upgradedCorps.length,
     wards_cataloged: wards.length,
     honest_gaps_declared: allUpgradedHaveBadges,
-    valid: localBodies.length === 17 && establishedCorps.length === 8 && upgradedCorps.length === 9 && allUpgradedHaveBadges
+    valid: municipalCorps.length === 17 && establishedCorps.length === 8 && upgradedCorps.length === 9 && allUpgradedHaveBadges
+  });
+
+  // Check 7: Tier 3 Panchayats & Municipalities Audit
+  const districtPanchayats = localBodies.filter(b => b.body_type === 'dist_panchayat');
+  const municipalities = localBodies.filter(b => b.body_type === 'municipality');
+  const talukaPanchayats = localBodies.filter(b => b.body_type === 'taluka_panchayat');
+  const establishedDps = districtPanchayats.filter(b => b.status === 'established');
+  const transitionalDps = districtPanchayats.filter(b => b.status === 'transitional_bifurcation');
+
+  report.checks.push({
+    name: 'Tier 3 Panchayats & Municipalities: 34 District Panchayats & Nagarpalikas',
+    total_district_panchayats: districtPanchayats.length,
+    established_district_panchayats: establishedDps.length,
+    transitional_district_panchayats: transitionalDps.length,
+    total_municipalities: municipalities.length,
+    total_taluka_panchayats: talukaPanchayats.length,
+    valid: districtPanchayats.length === 34 && establishedDps.length === 33 && transitionalDps.length === 1 && municipalities.length > 0 && talukaPanchayats.length > 0
+  });
+
+  // Check 8: Tier 4 Gram Panchayats & Honest Coverage Audit
+  const gramPanchayats = localBodies.filter(b => b.body_type === 'gram_panchayat');
+  const allGpsHaveCoverageBadges = gramPanchayats.every(b => b.coverage_badge && b.source_id);
+
+  report.checks.push({
+    name: 'Tier 4 Gram Panchayats: Pilot Digitized & Honest Coverage Badges',
+    total_model_gram_panchayats: gramPanchayats.length,
+    coverage_badges_verified: allGpsHaveCoverageBadges,
+    valid: gramPanchayats.length > 0 && allGpsHaveCoverageBadges
   });
 
   // Summary Metrics
@@ -155,11 +184,19 @@ export function runDataQualityAudit() {
     total_vidhan_sabha_seats: acCount,
     total_lok_sabha_seats: pcCount,
     total_districts: distCount,
-    total_municipal_corporations: localBodies.length,
+    total_municipal_corporations: municipalCorps.length,
     established_municipal_corporations: establishedCorps.length,
     upgraded_pending_corporations: upgradedCorps.length,
+    total_district_panchayats: districtPanchayats.length,
+    total_municipalities_cataloged: municipalities.length,
+    total_taluka_panchayats_cataloged: talukaPanchayats.length,
+    total_model_gram_panchayats: gramPanchayats.length,
     total_wards_cataloged: wards.length,
     total_corporators_and_mayors: offices.filter(o => o.level === 'municipal_corp').length,
+    total_district_pramukhs: offices.filter(o => o.level === 'dist_panchayat').length,
+    total_municipality_presidents: offices.filter(o => o.level === 'municipality').length,
+    total_taluka_pramukhs: offices.filter(o => o.level === 'taluka_panchayat').length,
+    total_sarpanchs: offices.filter(o => o.level === 'gram_panchayat').length,
     total_legal_cases_tracked: legalCases.length,
     total_achievements_verified: achievements.length,
     affidavits_parsed: affidavits.length

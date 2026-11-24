@@ -32,6 +32,9 @@
           { "name": "constituencyId", "in": "query", "schema": { "type": "string" }, "description": "Vidhan Sabha or Lok Sabha constituency ID" },
           { "name": "districtId", "in": "query", "schema": { "type": "string" }, "description": "District administrative unit ID" },
           { "name": "talukaId", "in": "query", "schema": { "type": "string" }, "description": "Taluka administrative unit ID" },
+          { "name": "localBodyId", "in": "query", "schema": { "type": "string" }, "description": "Local body ID (Municipal Corporation, Municipality, District Panchayat, Taluka Panchayat, or Gram Panchayat)" },
+          { "name": "wardId", "in": "query", "schema": { "type": "string" }, "description": "Ward ID for urban municipal corporation" },
+          { "name": "gramPanchayatId", "in": "query", "schema": { "type": "string" }, "description": "Gram Panchayat ID for rural village level" },
           { "name": "pincode", "in": "query", "schema": { "type": "string" }, "description": "Indian 6-digit postal PIN code (triggers disambiguation if overlapping)" }
         ],
         "responses": {
@@ -85,15 +88,15 @@
     },
     "/api/v1/local-bodies": {
       "get": {
-        "summary": "List Municipal Corporations & Local Bodies",
-        "description": "Returns all 17 Gujarat Municipal Corporations (8 established with 2021 election results, 9 newly upgraded with delimitation in progress).",
+        "summary": "List Municipal Corporations, Panchayats & Local Bodies",
+        "description": "Returns Gujarat local bodies across Tiers 2, 3, and 4 (17 Municipal Corporations, 34 District Panchayats, Nagarpalikas, Taluka Panchayats, and Gram Panchayats with coverage badges).",
         "parameters": [
-          { "name": "bodyType", "in": "query", "schema": { "type": "string", "default": "municipal_corp" } },
+          { "name": "bodyType", "in": "query", "schema": { "type": "string", "enum": ["municipal_corp", "dist_panchayat", "municipality", "taluka_panchayat", "gram_panchayat", "all"], "default": "municipal_corp" } },
           { "name": "districtId", "in": "query", "schema": { "type": "string" } },
-          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["established", "pending_first_election"] } }
+          { "name": "status", "in": "query", "schema": { "type": "string", "enum": ["established", "pending_first_election", "transitional_bifurcation"] } }
         ],
         "responses": {
-          "200": { "description": "List of municipal corporations and local bodies." }
+          "200": { "description": "List of municipal corporations, district/taluka panchayats, municipalities, and gram panchayats." }
         }
       }
     },

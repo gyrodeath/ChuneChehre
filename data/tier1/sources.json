@@ -196,5 +196,49 @@
     "is_live": true,
     "archive_url": null,
     "notes": "Official Cabinet decision of January 2025 conferring Municipal Corporation status under GPMC Act 1949"
+  },
+  {
+    "source_id": "src-panchayat-gujarat",
+    "source_type": "official_govt",
+    "name": "Panchayats, Rural Housing & Rural Development Dept, Govt of Gujarat",
+    "url": "https://panchayat.gujarat.gov.in/",
+    "retrieval_date": "2026-11-24",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified statutory administrative portal for Gujarat 3-tier Panchayati Raj institutions (District, Taluka, Gram Panchayats)"
+  },
+  {
+    "source_id": "src-udd-gujarat",
+    "source_type": "official_govt",
+    "name": "Urban Development & Urban Housing Department, Govt of Gujarat - Municipalities Directory",
+    "url": "https://udd.gujarat.gov.in/municipalities",
+    "retrieval_date": "2026-11-24",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "State statutory authority for Nagarpalikas and Municipalities under Gujarat Municipalities Act 1963"
+  },
+  {
+    "source_id": "src-devcomm-gujarat",
+    "source_type": "official_govt",
+    "name": "Office of the Development Commissioner Gujarat - Gram Panchayat Certified Directory",
+    "url": "https://panchayat.gujarat.gov.in/panchayat/portal/",
+    "retrieval_date": "2026-11-24",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Official portal for village panchayat administrative records and sarpanch notifications"
+  },
+  {
+    "source_id": "src-sec-localbodies-2021",
+    "source_type": "sec",
+    "name": "SEC Gujarat - Local Body & Panchayat General Elections 2021 Certified Results",
+    "url": "https://sec.gujarat.gov.in/panchayat-results-2021.htm",
+    "retrieval_date": "2026-11-24",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified election results for 31 District Panchayats, 231 Taluka Panchayats, and 81 Municipalities"
   }
 ]

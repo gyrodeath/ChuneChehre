@@ -31,7 +31,11 @@ export function auditDataMinimization(data) {
     for (const key of Object.keys(current)) {
       const lowerKey = key.toLowerCase();
       for (const prohibited of PROHIBITED_ATTRIBUTES) {
-        if (lowerKey === prohibited || lowerKey.includes(prohibited)) {
+        const isMatch = prohibited === 'pan'
+          ? (lowerKey === 'pan' || lowerKey.startsWith('pan_') || lowerKey.endsWith('_pan') || lowerKey.includes('_pan_') || lowerKey === 'pan_card' || lowerKey === 'pancard')
+          : (lowerKey === prohibited || lowerKey.includes(prohibited));
+
+        if (isMatch) {
           throw new DataGovernanceError(
             `Violation of Principle 5: Prohibited private field '${key}' detected in data payload.`,
             'ERR_DATA_MINIMIZATION_BREACH',
