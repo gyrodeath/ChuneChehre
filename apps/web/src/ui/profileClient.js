@@ -193,8 +193,8 @@ export function getProfileClientScript() {
         const rawName = p.constituency[langKey] ||
                        p.constituency.name_gu ||
                        p.constituency.name_en;
-        // Detect placeholder “Representative AC‑xx” (ignore case & extra spaces)
-        const placeholder = /^representative\s+ac-\d+/i;
+        // Detect placeholder like “Representative AC‑45” possibly with party suffix e.g. "(BJP)"
+        const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
         if (rawName && placeholder.test(rawName.trim())) {
           // Use the concrete constituency name if available
           return p.constituency.constituency_name || rawName;
