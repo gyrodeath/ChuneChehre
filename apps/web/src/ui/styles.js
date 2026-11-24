@@ -1210,6 +1210,46 @@ export function renderStyles() {
       transition: width var(--dur-slow) var(--ease-out);
     }
 
+    /* Methodology Grid & Modal Footer Actions */
+    .methodology-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--sp-3);
+      margin: var(--sp-2) 0 var(--sp-4);
+    }
+    @media (min-width: 768px) {
+      .methodology-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .principle-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: var(--sp-4);
+      display: flex;
+      align-items: flex-start;
+      gap: var(--sp-3);
+      font-size: var(--text-sm);
+      color: var(--text-secondary);
+    }
+    .principle-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .method-actions, .dialog-footer-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--sp-3);
+      justify-content: flex-end;
+    }
+    .method-actions { justify-content: flex-start; }
+
     /* Respect prefers-reduced-motion */
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }

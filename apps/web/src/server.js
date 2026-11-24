@@ -17,6 +17,7 @@ import { renderHeroSection } from './ui/hero.js';
 import { renderDirectorySection } from './ui/directory.js';
 import { getProfileClientScript } from './ui/profileClient.js';
 import { renderElectionsSection, getElectionsClientScript } from './ui/elections.js';
+import { renderMethodologySection, renderCorrectionModal, renderChangeLogModal } from './ui/methodologyAndModals.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -374,71 +375,12 @@ ${renderElectionsSection()}
 
 ${renderDirectorySection()}
 
-    <!-- Methodology & Neutrality Brief (Acceptance Checklist) -->
-    <section id="section-methodology" style="margin-top: 4rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem;">
-      <h3 id="principles-title" data-i18n="principles_title" style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.75rem;">સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)</h3>
-      <ul style="padding-left: 1.25rem; font-size: 0.9rem; color: #334155; display: flex; flex-direction: column; gap: 0.5rem;">
-        <li data-i18n="p_source"><strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.</li>
-        <li data-i18n="p_equal"><strong>સમાન વ્યવહાર (Equal Treatment):</strong> શાસક પક્ષ, વિરોધ પક્ષ અથવા અપક્ષ - તમામ પ્રતિનિધિઓ માટે સમાન ટેમ્પલેટ અને સમાન ક્રમ રાખવામાં આવે છે. સોર્ટિંગ હંમેશા અકારાદિ ક્રમે (Alphabetical) હોય છે.</li>
-        <li data-i18n="p_innocence"><strong>નિર્દોષતાનું અનુમાન (Status Taxonomy):</strong> અદાલતી કેસોમાં ક્યારેય પક્ષપાતી લેબલ વાપરવામાં આવતા નથી. કેસની વર્તમાન સ્થિતિ (FIR &rarr; ચાર્જશીટ &rarr; ટ્રાયલ &rarr; નિર્દોષ છૂટકારો) સ્પષ્ટ દર્શાવાય છે.</li>
-        <li data-i18n="p_privacy"><strong>જાહેર ભૂમિકા સુધી મર્યાદિત:</strong> વ્યક્તિગત ફોન નંબર, રહેઠાણનું સરનામું, આધાર કે પાન નંબર જેવી અંગત માહિતી ક્યારેય પ્રસિદ્ધ કરવામાં આવતી નથી (DPDP Act 2023 compliant).</li>
-      </ul>
-      <div style="margin-top: 1rem;">
-        <button class="btn-primary" id="btn-report-error" data-i18n="btn_report_error" style="max-width: 260px; font-size: 0.85rem;" onclick="openCorrectionModal()">ભૂલની જાણ કરો / સુધારો સૂચવો</button>
-      </div>
-    </section>
+${renderMethodologySection()}
   </main>
 
-  <!-- Correction / Right of Reply Modal -->
-  <div id="modal-correction" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000; padding: 1rem;">
-    <div style="background: white; border-radius: 8px; max-width: 500px; width: 100%; padding: 1.5rem; max-height: 90vh; overflow-y: auto;">
-      <h3 style="margin-bottom: 0.5rem;" data-i18n="corr_modal_title">ભૂલ સુધારો / સત્તાવાર પ્રત્યુત્તર (Right of Reply)</h3>
-      <p style="font-size: 0.8rem; color: var(--muted); margin-bottom: 1rem;" data-i18n="corr_modal_desc">ચૂંટાયેલા પ્રતિનિધિ અથવા નાગરિક સત્તાવાર પુરાવા સાથે સુધારો સબમિટ કરી શકે છે. ૭૨ કલાકમાં સમીક્ષા કરવામાં આવશે.</p>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label data-i18n="corr_lbl_type">સુધારા પ્રકાર (Type)</label>
-        <select id="corr-type">
-          <option value="error_report" data-i18n="corr_opt_error">તથ્યલક્ષી ભૂલ રિપોર્ટ (Factual Error Report)</option>
-          <option value="source_submission" data-i18n="corr_opt_source">નવો સત્તાવાર સ્રોત (Submit Verified Source)</option>
-          <option value="right_of_reply" data-i18n="corr_opt_reply">પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)</option>
-        </select>
-      </div>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label data-i18n="corr_lbl_name">તમારું નામ (Name - Optional)</label>
-        <input type="text" id="corr-name" placeholder="તમારું નામ...">
-      </div>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label data-i18n="corr_lbl_email">સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)</label>
-        <input type="email" id="corr-email" placeholder="email@domain.com">
-      </div>
-      <div class="field" style="margin-bottom: 0.75rem;">
-        <label data-i18n="corr_lbl_msg">વિગત / પુરાવા લિંક (Details & Evidence URL)</label>
-        <textarea id="corr-msg" rows="4" style="width: 100%; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;"></textarea>
-      </div>
-      <div style="display: flex; gap: 0.5rem; margin-top: 1rem;">
-        <button class="btn-primary" onclick="submitCorrection()" data-i18n="corr_btn_submit">સબમિટ કરો (Submit)</button>
-        <button style="background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px;" onclick="closeCorrectionModal()" data-i18n="corr_btn_cancel">રદ કરો</button>
-      </div>
-    </div>
-  </div>
+${renderCorrectionModal()}
 
-  <!-- Public Change Log Modal (Feature F6 & Principle 6) -->
-  <div id="modal-changelog" style="display:none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); align-items: center; justify-content: center; z-index: 1000; padding: 1rem;">
-    <div style="background: white; border-radius: 8px; max-width: 650px; width: 100%; padding: 1.5rem; max-height: 90vh; overflow-y: auto;">
-      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 0.75rem; margin-bottom: 1rem;">
-        <div>
-          <h3 style="margin: 0;" data-i18n="changelog_title">સાર્વજનિક ફેરફાર લોગ અને ઓડિટ ટ્રેલ (Public Change Log)</h3>
-          <p style="font-size: 0.8rem; color: var(--muted); margin: 0.25rem 0 0;" data-i18n="changelog_desc">સંપાદકીય પારદર્શિતા અને તટસ્થતા માટે દરેક ડેટા ફેરફાર અને સુધારાનો સાર્વજનિક રેકોર્ડ.</p>
-        </div>
-        <button onclick="closeChangeLogModal()" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted);">&times;</button>
-      </div>
-      <div id="changelog-list" style="display: flex; flex-direction: column; gap: 0.75rem;">
-        <div style="text-align: center; color: var(--muted); padding: 1.5rem;">લોગ લોડ થઈ રહ્યા છે...</div>
-      </div>
-      <div style="margin-top: 1.25rem; text-align: right;">
-        <button style="background: #e2e8f0; border: none; cursor: pointer; border-radius: 4px; padding: 0.5rem 1rem;" onclick="closeChangeLogModal()" data-i18n="close_btn">બંધ કરો</button>
-      </div>
-    </div>
-  </div>
+${renderChangeLogModal()}
 
 ${renderFooter()}
 
@@ -493,6 +435,7 @@ ${renderFooter()}
         opt_tp: 'તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)',
         opt_gp: 'સરપંચ (Gram Panchayat Sarpanch)',
         principles_title: 'સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)',
+        method_kicker: 'જાહેર ડેટા નિયમો',
         p_source: '<strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.',
         p_equal: '<strong>સમાન વ્યવહાર (Equal Treatment):</strong> શાસક પક્ષ, વિરોધ પક્ષ અથવા અપક્ષ - તમામ પ્રતિનિધિઓ માટે સમાન ટેમ્પલેટ અને સમાન ક્રમ રાખવામાં આવે છે. સોર્ટિંગ હંમેશા અકારાદિ ક્રમે (Alphabetical) હોય છે.',
         p_innocence: '<strong>નિર્દોષતાનું અનુમાન (Status Taxonomy):</strong> અદાલતી કેસોમાં ક્યારેય પક્ષપાતી લેબલ વાપરવામાં આવતા નથી. કેસની વર્તમાન સ્થિતિ (FIR &rarr; ચાર્જશીટ &rarr; ટ્રાયલ &rarr; નિર્દોષ છૂટકારો) સ્પષ્ટ દર્શાવાય છે.',
@@ -652,6 +595,7 @@ ${renderFooter()}
         opt_tp: 'तालुका पंचायत अध्यक्ष (Taluka Panchayat Presidents)',
         opt_gp: 'सरपंच (Gram Panchayat Sarpanch)',
         principles_title: 'सिद्धांत और तटस्थता (Non-Partisan Methodology)',
+        method_kicker: 'सार्वजनिक डेटा नियम',
         p_source: '<strong>प्रमाण आधारित (Source-Backed):</strong> प्रत्येक तथ्य के साथ आधिकारिक सरकारी दस्तावेज, अदालत के आदेश या चुनाव आयोग का लिंक होता है। बिना स्रोत के कोई जानकारी प्रकाशित नहीं होती।',
         p_equal: '<strong>समान व्यवहार (Equal Treatment):</strong> सत्ता पक्ष, विपक्ष या निर्दलीय - सभी प्रतिनिधियों के लिए समान टेम्पलेट और समान क्रम रहता है। डिफ़ॉल्ट क्रम वर्णमाला (Alphabetical) अनुसार होता है।',
         p_innocence: '<strong>निर्दोषता का अनुमान (Status Taxonomy):</strong> कानूनी मामलों में कभी पक्षपाती लेबल का उपयोग नहीं होता। मामले की वर्तमान स्थिति (FIR &rarr; चार्जशीट &rarr; ट्रायल &rarr; दोषमुक्त/निर्दोष) स्पष्ट दिखाई जाती है।',
@@ -811,6 +755,7 @@ ${renderFooter()}
         opt_tp: 'Taluka Panchayat Presidents',
         opt_gp: 'Gram Panchayat Sarpanch',
         principles_title: 'Principles & Non-Partisan Methodology',
+        method_kicker: 'Public Data Governance Charter',
         p_source: '<strong>Source-Backed:</strong> Every fact displays an official government document, court order, or ECI verification link. No source, no publication.',
         p_equal: '<strong>Equal Treatment:</strong> Ruling party, opposition, or independents use the identical template, fields, and ordering. Default sort is strictly alphabetical, never by party.',
         p_innocence: '<strong>Presumption of Innocence (Status Taxonomy):</strong> Legal matters strictly use official stage taxonomy: Allegation &rarr; FIR &rarr; Chargesheet &rarr; Trial &rarr; Convicted / Acquitted / Closed. Acquittals are highlighted.',
@@ -1566,7 +1511,12 @@ ${renderFooter()}
     ${getProfileClientScript()}
 
     function openCorrectionModal() {
-      document.getElementById('modal-correction').style.display = 'flex';
+      const m = document.getElementById('modal-correction');
+      const fb = document.getElementById('corr-feedback');
+      if (fb) { fb.style.display = 'none'; fb.textContent = ''; }
+      m.style.display = 'flex';
+      const firstField = document.getElementById('corr-type');
+      if (firstField) firstField.focus();
     }
     function closeCorrectionModal() {
       document.getElementById('modal-correction').style.display = 'none';
@@ -1577,9 +1527,10 @@ ${renderFooter()}
       const name = document.getElementById('corr-name').value;
       const email = document.getElementById('corr-email').value;
       const msg = document.getElementById('corr-msg').value;
+      const fb = document.getElementById('corr-feedback');
 
       if (!msg.trim()) {
-        alert('કૃપા કરીને વિગતો દાખલ કરો.');
+        if (fb) { fb.textContent = 'કૃપા કરીને વિગતો દાખલ કરો / Please enter details.'; fb.style.display = 'block'; }
         return;
       }
 
@@ -1596,8 +1547,14 @@ ${renderFooter()}
         })
       });
       const data = await res.json();
-      alert(data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.');
-      closeCorrectionModal();
+      if (fb) {
+        fb.textContent = data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.';
+        fb.style.display = 'block';
+        fb.style.borderColor = 'var(--verified-border)';
+        fb.style.background = 'var(--verified-bg)';
+        fb.style.color = 'var(--verified-text)';
+      }
+      document.getElementById('corr-msg').value = '';
     }
 
     function populateElectionsACDropdown() {
@@ -1629,32 +1586,31 @@ ${renderFooter()}
       const modal = document.getElementById('modal-changelog');
       modal.style.display = 'flex';
       const cont = document.getElementById('changelog-list');
-      cont.innerHTML = '<div style="text-align: center; color: var(--muted); padding: 1.5rem;">લોગ લોડ થઈ રહ્યા છે...</div>';
+      cont.innerHTML = '<div class="skeleton skeleton-card"></div>';
+      const closeBtn = modal.querySelector('.icon-close-btn');
+      if (closeBtn) closeBtn.focus();
 
       const res = await fetch('/api/v1/changelog');
       const data = await res.json();
       const logs = data.items || [];
       cont.innerHTML = '';
       if (logs.length === 0) {
-        cont.innerHTML = '<div style="padding: 1rem; color: var(--muted);">કોઈ ફેરફાર રેકોર્ડ નથી.</div>';
+        cont.innerHTML = '<div class="empty-state">કોઈ ફેરફાર રેકોર્ડ નથી.</div>';
         return;
       }
       logs.forEach(l => {
         const row = document.createElement('div');
-        row.style.background = '#f8fafc';
-        row.style.border = '1px solid var(--border)';
-        row.style.borderRadius = '6px';
-        row.style.padding = '0.75rem';
-        row.style.fontSize = '0.85rem';
+        row.className = 'sub-card';
+        row.style.marginBottom = '0';
         const dateStr = new Date(l.changed_at).toLocaleString('en-IN');
-        row.innerHTML = '<div style="display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.25rem;">' +
-          '<span style="font-weight: 700; color: #2563eb; text-transform: uppercase;">' + l.change_type + ' · ' + l.target_table + ' (' + l.target_id + ')</span>' +
-          '<span>' + dateStr + '</span>' +
+        row.innerHTML = '<div class="sub-card-head" style="margin-bottom:4px;">' +
+          '<span class="tier-label" style="color:var(--accent-text);">' + escapeHtml(l.change_type + ' · ' + l.target_table + ' (' + l.target_id + ')') + '</span>' +
+          '<span class="rep-meta">' + escapeHtml(dateStr) + '</span>' +
         '</div>' +
-        '<div style="font-weight: 600; color: #1e293b;">' + l.reason + '</div>' +
-        '<div style="font-size: 0.75rem; color: var(--muted); margin-top: 0.35rem; display: flex; justify-content: space-between;">' +
-          '<span>🛡️ Verification: 2-Reviewer Verified</span>' +
-          '<span>DPDP Compliant Audit</span>' +
+        '<div style="font-weight:600;color:var(--text-primary);margin-bottom:6px;">' + escapeHtml(l.reason) + '</div>' +
+        '<div class="card-footer-bar" style="padding-top:6px;">' +
+          '<span class="tier-badge badge-verified">' + svgIcon('shieldCheck', 13) + ' <span>2-Reviewer Verified</span></span>' +
+          '<span class="rep-meta">DPDP Compliant Audit</span>' +
         '</div>';
         cont.appendChild(row);
       });
@@ -1682,6 +1638,12 @@ ${renderFooter()}
         if (el.getAttribute('data-nav') === navKey) el.setAttribute('aria-current', 'page');
         else el.removeAttribute('aria-current');
       });
+      const main = document.getElementById('main-content');
+      if (main) {
+        main.classList.remove('view-crossfade');
+        void main.offsetWidth;
+        main.classList.add('view-crossfade');
+      }
       const el = document.getElementById(targetId);
       if (el) {
         el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -1715,6 +1677,14 @@ ${renderFooter()}
       loadElections(elecAc);
     }
 
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.source-pop-wrap')) {
+        document.querySelectorAll('.source-popover:not([hidden])').forEach(p => {
+          p.setAttribute('hidden', '');
+          if (p.previousElementSibling) p.previousElementSibling.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closeProfileModal();
@@ -1733,6 +1703,22 @@ ${renderFooter()}
       }
       if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
         applyTheme('dark');
+      }
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduceMotion && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              if (entry.target.animate) {
+                entry.target.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+                  { duration: 240, easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
+              }
+              animateMetersAndCounts(entry.target);
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('main > section').forEach(sec => io.observe(sec));
       }
       updateTabIndicator();
       init();
