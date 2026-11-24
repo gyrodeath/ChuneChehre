@@ -15,6 +15,7 @@ import { getClientIconScript } from './ui/icons.js';
 import { renderHeader, renderFooter } from './ui/chrome.js';
 import { renderHeroSection } from './ui/hero.js';
 import { renderDirectorySection } from './ui/directory.js';
+import { getProfileClientScript } from './ui/profileClient.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const FONTS_DIR = path.resolve(__dirname, '../public/fonts');
@@ -607,6 +608,24 @@ ${renderFooter()}
         official_record: 'સત્તાવાર રેકોર્ડ',
         close_btn: 'બંધ કરો',
         nil_text: 'શૂન્ય (Nil)',
+        convicted_label: 'દોષિત ઠરેલ',
+        ptab_record: 'કેસ અને કામગીરી',
+        ptab_affidavits: 'એફિડેવિટ',
+        ptab_elections: 'ચૂંટણી પરિણામો',
+        ptab_legislature: 'વિધાનસભા / સંસદ',
+        ptab_overview: 'હોદ્દાઓ',
+        tax_allegation: 'આક્ષેપ',
+        tax_fir: 'FIR',
+        tax_chargesheet: 'ચાર્જશીટ',
+        tax_trial: 'ટ્રાયલ',
+        last_verified_lbl: 'ચકાસાયેલ',
+        open_source_link: 'સત્તાવાર સ્રોત ખોલો',
+        report_btn_short: 'સુધારો સૂચવો',
+        income_label: 'વાર્ષિક આવક',
+        electoral_history_title: 'ચૂંટણી પ્રદર્શન (Electoral Performance)',
+        legislature_title: 'વિધાનસભા / સંસદીય કામગીરી અને ભંડોળ',
+        offices_held_title: 'ધારણ કરેલા હોદ્દાઓ અને વિભાગો',
+        vote_share_chart_title: 'મત ટકાવારી (Vote Share %)',
         load_more_btn: 'વધુ પ્રતિનિધિઓ જુઓ (Load More)',
         no_results_found: 'કોઈ પ્રતિનિધિ મળ્યા નથી. કૃપા કરીને અન્ય નામ અથવા સ્તર પસંદ કરો.',
         showing_results: 'કુલ પરિણામો: '
@@ -745,6 +764,24 @@ ${renderFooter()}
         official_record: 'आधिकारिक रिकॉर्ड',
         close_btn: 'बंद करें',
         nil_text: 'शून्य (Nil)',
+        convicted_label: 'दोषसिद्ध',
+        ptab_record: 'मामले एवं कार्य',
+        ptab_affidavits: 'शपथपत्र',
+        ptab_elections: 'चुनावी प्रदर्शन',
+        ptab_legislature: 'संसद / विधानसभा',
+        ptab_overview: 'पद और विभाग',
+        tax_allegation: 'आरोप',
+        tax_fir: 'FIR',
+        tax_chargesheet: 'चार्जशीट',
+        tax_trial: 'ट्रायल',
+        last_verified_lbl: 'सत्यापित',
+        open_source_link: 'आधिकारिक स्रोत खोलें',
+        report_btn_short: 'त्रुटि सुधार',
+        income_label: 'वार्षिक आय',
+        electoral_history_title: 'चुनावी प्रदर्शन (Electoral Performance)',
+        legislature_title: 'संसदीय / विधायी कार्य एवं निधि उपयोग',
+        offices_held_title: 'धारित पद और मंत्रालय',
+        vote_share_chart_title: 'मत प्रतिशत (Vote Share %)',
         load_more_btn: 'और प्रतिनिधि देखें (Load More)',
         no_results_found: 'कोई प्रतिनिधि नहीं मिला। कृपया कोई अन्य नाम या स्तर चुनें।',
         showing_results: 'कुल परिणाम: '
@@ -883,6 +920,24 @@ ${renderFooter()}
         official_record: 'Official Record',
         close_btn: 'Close',
         nil_text: 'Nil',
+        convicted_label: 'Convicted',
+        ptab_record: 'Cases & Work',
+        ptab_affidavits: 'Affidavits',
+        ptab_elections: 'Elections',
+        ptab_legislature: 'Legislature',
+        ptab_overview: 'Offices',
+        tax_allegation: 'Allegation',
+        tax_fir: 'FIR',
+        tax_chargesheet: 'Chargesheet',
+        tax_trial: 'Trial',
+        last_verified_lbl: 'Verified',
+        open_source_link: 'Open Primary Source',
+        report_btn_short: 'Right of Reply',
+        income_label: 'Declared Income',
+        electoral_history_title: 'Electoral Performance',
+        legislature_title: 'Legislative Activity & Fund Utilization',
+        offices_held_title: 'Offices & Portfolios Held',
+        vote_share_chart_title: 'Vote Share Performance (%)',
         load_more_btn: 'Load More Representatives',
         no_results_found: 'No representatives matched your search. Try another name or governance level.',
         showing_results: 'Showing: '
@@ -1521,115 +1576,14 @@ ${renderFooter()}
       searchTimer = setTimeout(() => loadDirectory(true), 250);
     }
 
-    async function viewProfile(id) {
-      const dict = I18N[currentLang];
-      const res = await fetch('/api/v1/politicians/' + id);
-      const data = await res.json();
-      const p = data.person;
-
-      let casesHtml = '';
-      if (data.cases && data.cases.length) {
-        data.cases.forEach(c => {
-          const isResolved = ['acquitted', 'discharged', 'quashed', 'closed'].includes(c.current_status);
-          const statusBadge = isResolved
-            ? \`<span style="background: #dcfce7; color: #15803d; padding: 2px 6px; border-radius: 4px; font-weight: bold;">\${dict.acquitted_closed} (\${c.current_status})</span>\`
-            : \`<span style="background: #fee2e2; color: #b91c1c; padding: 2px 6px; border-radius: 4px; font-weight: bold;">\${dict.pending_trial} (\${c.current_status})</span>\`;
-          casesHtml += \`
-            <div style="background: #fff; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-top: 0.5rem;">
-              <div style="display: flex; justify-content: space-between;">
-                <strong>\${dict.court_ref}\${c.case_ref}</strong>
-                \${statusBadge}
-              </div>
-              <div style="font-size: 0.85rem; margin: 0.4rem 0;">\${c.offence_description}</div>
-              <div style="font-size: 0.75rem; color: var(--muted);">\${dict.court_label}\${c.court} · \${dict.court_review}</div>
-            </div>
-          \`;
-        });
-      } else {
-        casesHtml = \`<p style="font-size: 0.85rem; color: var(--muted);">\${dict.no_cases_declared}</p>\`;
-      }
-
-      let achHtml = '';
-      if (data.achievements && data.achievements.length) {
-        data.achievements.forEach(a => {
-          let aTitle = a.title_gu + ' (' + a.title_en + ')';
-          let aDesc = a.description_gu;
-          if (currentLang === 'en') {
-            aTitle = a.title_en;
-            aDesc = a.description_en || a.description_gu;
-          } else if (currentLang === 'hi') {
-            aTitle = (a.title_hi || a.title_gu) + ' (' + a.title_en + ')';
-            aDesc = a.description_hi || a.description_gu;
-          }
-          achHtml += \`
-            <div style="background: #fff; border: 1px solid var(--border); padding: 0.75rem; border-radius: 6px; margin-top: 0.5rem;">
-              <strong>\${aTitle}</strong>
-              <div style="font-size: 0.85rem; margin: 0.4rem 0;">\${aDesc}</div>
-              <div style="font-size: 0.75rem; color: var(--muted);">\${dict.source_label}\${a.source ? a.source.name : dict.official_record}</div>
-            </div>
-          \`;
-        });
-      } else {
-        achHtml = \`<p style="font-size: 0.85rem; color: var(--muted);">\${dict.no_achievements}</p>\`;
-      }
-
-      let affHtml = '';
-      if (data.affidavits && data.affidavits.length) {
-        const aff = data.affidavits[0];
-        affHtml = \`
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.75rem; margin-top: 0.5rem;">
-            <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.assets_label}</span>
-              <div style="font-weight: 700;">\${aff.declared_assets?.formatted_total || dict.badge_pending}</div>
-            </div>
-            <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.liabilities_label}</span>
-              <div style="font-weight: 700;">\${aff.declared_liabilities?.formatted_total || dict.nil_text}</div>
-            </div>
-            <div style="background: #f8fafc; padding: 0.5rem; border: 1px solid var(--border); border-radius: 4px;">
-              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.education_label}</span>
-              <div style="font-weight: 700; font-size: 0.85rem;">\${aff.education_level || dict.badge_pending}</div>
-            </div>
-          </div>
-          <div style="margin-top: 0.5rem;">
-            <a href="\${aff.affidavit_url}" target="_blank" class="source-tag">\${dict.affidavit_pdf_btn}</a>
-          </div>
-        \`;
-      }
-
-      const modal = document.createElement('div');
-      modal.style = 'position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:2000;display:flex;align-items:center;justify-content:center;padding:1rem;';
-      modal.innerHTML = \`
-        <div style="background:white;border-radius:8px;max-width:700px;width:100%;max-height:90vh;overflow-y:auto;padding:1.5rem;">
-          <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:1rem;margin-bottom:1rem;">
-            <div>
-              <h2 style="font-size:1.3rem;">\${p.canonical_name_gu}</h2>
-              <div style="font-size:0.9rem;color:var(--muted);">\${p.canonical_name_en} · \${p.canonical_name_hi}</div>
-            </div>
-            <button onclick="this.closest('div[style*=fixed]').remove()" style="width:auto;padding:0.4rem 0.8rem;background:#e2e8f0;border:none;border-radius:4px;cursor:pointer;">\${dict.close_btn}</button>
-          </div>
-          <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.affidavits_title}</h4>
-            \${affHtml}
-          </div>
-          <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.cases_title}</h4>
-            \${casesHtml}
-          </div>
-          <div style="margin-bottom:1.5rem;">
-            <h4 style="font-size:1rem;margin-bottom:0.5rem;">\${dict.achievements_title}</h4>
-            \${achHtml}
-          </div>
-        </div>
-      \`;
-      document.body.appendChild(modal);
-    }
+    ${getProfileClientScript()}
 
     function openCorrectionModal() {
       document.getElementById('modal-correction').style.display = 'flex';
     }
     function closeCorrectionModal() {
       document.getElementById('modal-correction').style.display = 'none';
+      activeCorrectionTarget = { table: 'person', id: 'general-feedback' };
     }
     async function submitCorrection() {
       const type = document.getElementById('corr-type').value;
@@ -1646,8 +1600,8 @@ ${renderFooter()}
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          target_table: 'person',
-          target_id: 'general-feedback',
+          target_table: activeCorrectionTarget.table,
+          target_id: activeCorrectionTarget.id,
           submission_type: type,
           message: msg,
           submitted_by: name,
@@ -1905,6 +1859,17 @@ ${renderFooter()}
       loadElections(elecAc);
     }
 
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProfileModal();
+        closeCorrectionModal();
+        closeChangeLogModal();
+        document.querySelectorAll('.source-popover:not([hidden])').forEach(p => {
+          p.setAttribute('hidden', '');
+          if (p.previousElementSibling) p.previousElementSibling.setAttribute('aria-expanded', 'false');
+        });
+      }
+    });
     window.addEventListener('resize', updateTabIndicator);
     window.addEventListener('DOMContentLoaded', () => {
       if (navigator.connection && navigator.connection.saveData) {
