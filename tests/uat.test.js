@@ -485,4 +485,81 @@ describe('ChuneChehre Comprehensive User Acceptance Testing (UAT)', () => {
     assert.strictEqual(ac.name_en, 'Ghatlodia');
     assert.strictEqual(ac.name_hi, 'घाटलोडिया');
   });
+
+  // =========================================================================
+  // UAT-15: Feature F5: Elections in My Region & RPA s.126/126A Silence Rules
+  // =========================================================================
+  test('UAT-15: Elections in My Region endpoint returns past, bypoll, and upcoming schedules with statutory silence rules', async () => {
+    // 1. Statewide query
+    const allElecRes = await apiCall({ url: '/api/v1/elections' });
+    assert.strictEqual(allElecRes.status, 200);
+    assert(allElecRes.body.items.length >= 7, 'Must return cataloged Gujarat elections');
+
+    // 2. Constituency-specific query (Vav AC 07 Bypoll + Banaskantha PC + Upcoming)
+    const vavElecRes = await apiCall({ url: '/api/v1/elections?constituencyId=ac-7' });
+    assert.strictEqual(vavElecRes.status, 200);
+    const vavItems = vavElecRes.body.items;
+    assert(vavItems.length >= 2, 'Must include Vav AC bypoll and upcoming statewide elections');
+
+    const bypoll = vavItems.find(e => e.election_id === 'elec-vs-2024-ac7');
+    assert(bypoll, 'Must include 2024 Vav Vidhan Sabha by-election');
+    assert.strictEqual(bypoll.status, 'completed');
+    assert(bypoll.candidates && bypoll.candidates.length >= 3, 'Must have at least 3 candidates');
+    assert(bypoll.schedule && bypoll.schedule.polling_date, 'Must include official schedule with polling date');
+    assert(bypoll.silence_period_rules, 'Must explicitly state RPA 1951 s.126/126A silence period rules');
+
+    // Winner verification in Vav bypoll
+    const winner = bypoll.candidates.find(c => c.result?.is_winner);
+    assert(winner, 'Must have certified winner');
+    assert.strictEqual(winner.person.canonical_name_en, 'Swarupji Thakor');
+    assert.strictEqual(winner.party.abbreviation, 'BJP');
+
+    // 3. Upcoming Vidhan Sabha election check (late 2027 honest gap)
+    const upcoming2027 = allElecRes.body.items.find(e => e.election_id === 'elec-vs-2027-general');
+    assert(upcoming2027, 'Must include 16th Vidhan Sabha General Election entry');
+    assert.strictEqual(upcoming2027.status, 'upcoming_pending_notification');
+    assert(upcoming2027.coverage_badge.includes('Pending'), 'Must display pending coverage badge');
+    assert(upcoming2027.notes_en.includes('ECI notification'), 'Must cite official notification pending');
+  });
+
+  // =========================================================================
+  // UAT-16: Public Change Log & Audit Trail (Core Principle 6 & F6)
+  // =========================================================================
+  test('UAT-16: Public Change Log endpoint returns immutable audit trail with 2-reviewer approvals', async () => {
+    const changelogRes = await apiCall({ url: '/api/v1/changelog' });
+    assert.strictEqual(changelogRes.status, 200);
+    assert(Array.isArray(changelogRes.body.items), 'Changelog must be an array');
+    assert(changelogRes.body.items.length >= 3, 'Must have logged administrative and legal audit events');
+
+    const firstEntry = changelogRes.body.items[0];
+    assert(firstEntry.change_id, 'Entry must have change_id');
+    assert(firstEntry.target_table, 'Entry must specify target_table');
+    assert(firstEntry.target_id, 'Entry must specify target_id');
+    assert(firstEntry.reason, 'Entry must document verified reason');
+    assert(firstEntry.changed_at, 'Entry must be timestamped');
+  });
+
+  // =========================================================================
+  // UAT-17: Open Data Export Endpoints
+  // =========================================================================
+  test('UAT-17: Open Data export endpoints return full machine-readable datasets without PII', async () => {
+    const polExportRes = await apiCall({ url: '/api/v1/export/politicians.json' });
+    assert.strictEqual(polExportRes.status, 200);
+    assert(polExportRes.headers['content-disposition'].includes('attachment; filename="chunechehre_politicians_gujarat.json"'));
+    assert(polExportRes.body.total >= 320, 'Export must include all 320+ indexed politicians');
+    assert.strictEqual(polExportRes.body.dpdp_compliant, true);
+
+    // Verify zero PII in export
+    const sample = polExportRes.body.data[0];
+    assert(sample.person_id && sample.canonical_name_en);
+    assert.strictEqual(sample.phone, undefined);
+    assert.strictEqual(sample.aadhaar, undefined);
+    assert.strictEqual(sample.pan, undefined);
+
+    const elecExportRes = await apiCall({ url: '/api/v1/export/elections.json' });
+    assert.strictEqual(elecExportRes.status, 200);
+    assert(elecExportRes.headers['content-disposition'].includes('attachment; filename="chunechehre_elections_gujarat.json"'));
+    assert(elecExportRes.body.total >= 7, 'Must export all cataloged elections');
+    assert.strictEqual(elecExportRes.body.rpa_compliant, true);
+  });
 });

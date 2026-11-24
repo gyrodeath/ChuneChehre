@@ -726,8 +726,23 @@ class DatabaseStore {
   // Elections in region (Feature F5)
   getElectionsInRegion(constituencyId) {
     this.load();
+    let targetAc = null;
+    let parentPcId = null;
+    if (constituencyId) {
+      targetAc = this.constituencies.get(constituencyId);
+      if (targetAc?.parent_pc_id) {
+        parentPcId = targetAc.parent_pc_id;
+      }
+    }
+
     const elections = Array.from(this.elections.values())
-      .filter(e => e.constituency_id === constituencyId || !constituencyId)
+      .filter(e => {
+        if (!constituencyId) return true;
+        if (e.is_statewide || !e.constituency_id) return true;
+        if (e.constituency_id === constituencyId) return true;
+        if (parentPcId && e.constituency_id === parentPcId) return true;
+        return false;
+      })
       .map(e => {
         const candidacies = Array.from(this.candidacies.values()).filter(c => c.election_id === e.election_id);
         const candidates = candidacies.map(c => {

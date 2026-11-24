@@ -3300,5 +3300,35 @@
     "is_independent": false,
     "symbol_name": "Lotus",
     "source_id": "src-eci-results-2024"
+  },
+  {
+    "candidacy_id": "cand-vav-2024-swarupji",
+    "election_id": "elec-vs-2024-ac7",
+    "person_id": "p-swarupji-thakor",
+    "party_id": "party-bjp",
+    "constituency_id": "ac-7",
+    "is_independent": false,
+    "symbol_name": "Lotus",
+    "source_id": "src-eci-vav-bypoll-2024"
+  },
+  {
+    "candidacy_id": "cand-vav-2024-gulabsinh",
+    "election_id": "elec-vs-2024-ac7",
+    "person_id": "p-mla-160",
+    "party_id": "party-inc",
+    "constituency_id": "ac-7",
+    "is_independent": false,
+    "symbol_name": "Hand",
+    "source_id": "src-eci-vav-bypoll-2024"
+  },
+  {
+    "candidacy_id": "cand-vav-2024-mavji",
+    "election_id": "elec-vs-2024-ac7",
+    "person_id": "p-mavji-desai",
+    "party_id": "party-ind",
+    "constituency_id": "ac-7",
+    "is_independent": true,
+    "symbol_name": "Kite",
+    "source_id": "src-eci-vav-bypoll-2024"
   }
 ]

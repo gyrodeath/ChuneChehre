@@ -1,7 +1,7 @@
 {
-  "timestamp": "2026-11-24T11:45:15.645Z",
+  "timestamp": "2026-11-24T17:33:08.573Z",
   "metrics": {
-    "total_sources": 22,
+    "total_sources": 24,
     "total_politicians_indexed": 323,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
@@ -26,7 +26,7 @@
   "checks": [
     {
       "name": "Principle 1: Source Schema & Taxonomy Validation",
-      "total_sources": 22,
+      "total_sources": 24,
       "valid": true,
       "failures": 0
     },

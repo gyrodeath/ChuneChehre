@@ -240,5 +240,23 @@
     "is_live": true,
     "archive_url": null,
     "notes": "Certified election results for 31 District Panchayats, 231 Taluka Panchayats, and 81 Municipalities"
+  },
+  {
+    "source_id": "src-eci-vav-bypoll-2024",
+    "title": "ECI Press Note: Schedule for Bye-elections to Assembly Constituencies (Vav 07-Gujarat) 2024",
+    "source_type": "eci",
+    "url": "https://eci.gov.in/files/file/15890-schedule-for-bye-elections-to-assembly-constituencies-2024/",
+    "retrieval_date": "2024-11-24",
+    "confidence_tag": "Official record",
+    "verification_notes": "ECI Press Note No. ECI/PN/164/2024 dated 15 Oct 2024"
+  },
+  {
+    "source_id": "src-eci-notification-2027-pending",
+    "title": "Gujarat Legislative Assembly 15th Term Tenure Record",
+    "source_type": "legislative_record",
+    "url": "https://gujaratassembly.gov.in",
+    "retrieval_date": "2026-11-24",
+    "confidence_tag": "Official record",
+    "verification_notes": "Term of 15th Gujarat Vidhan Sabha expires in December 2027. Official ECI election schedule pending notification."
   }
 ]

@@ -600,5 +600,47 @@
     "is_incumbent": false,
     "is_turncoat": false,
     "source_id": "src-eci-results-2022"
+  },
+  {
+    "result_id": "res-cand-vav-2024-swarupji",
+    "candidacy_id": "cand-vav-2024-swarupji",
+    "votes_received": 93240,
+    "vote_share_pct": 42.54,
+    "rank": 1,
+    "is_winner": true,
+    "margin": 2465,
+    "deposit_forfeited": false,
+    "swing_pct": 0,
+    "is_incumbent": false,
+    "is_turncoat": false,
+    "source_id": "src-eci-vav-bypoll-2024"
+  },
+  {
+    "result_id": "res-cand-vav-2024-gulabsinh",
+    "candidacy_id": "cand-vav-2024-gulabsinh",
+    "votes_received": 90775,
+    "vote_share_pct": 41.41,
+    "rank": 2,
+    "is_winner": false,
+    "margin": null,
+    "deposit_forfeited": false,
+    "swing_pct": 0,
+    "is_incumbent": false,
+    "is_turncoat": false,
+    "source_id": "src-eci-vav-bypoll-2024"
+  },
+  {
+    "result_id": "res-cand-vav-2024-mavji",
+    "candidacy_id": "cand-vav-2024-mavji",
+    "votes_received": 27850,
+    "vote_share_pct": 12.71,
+    "rank": 3,
+    "is_winner": false,
+    "margin": null,
+    "deposit_forfeited": true,
+    "swing_pct": 0,
+    "is_incumbent": false,
+    "is_turncoat": false,
+    "source_id": "src-eci-vav-bypoll-2024"
   }
 ]
