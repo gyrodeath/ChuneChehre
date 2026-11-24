@@ -362,9 +362,9 @@ ${renderHeader()}
 ${renderHeroSection()}
 
     <!-- Representation Ladder Stack (F1) -->
-    <h3 id="ladder-title" data-i18n="ladder_title" style="font-size: 1.2rem; font-weight: 700; margin-bottom: 1rem;">તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)</h3>
+    <h2 id="ladder-title" class="section-heading" data-i18n="ladder_title">તમારું પ્રતિનિધિત્વ માળખું (Representation Ladder)</h2>
     <div id="ladder-container" class="ladder">
-      <div style="text-align: center; color: var(--muted); padding: 2rem;" data-i18n="ladder_placeholder">મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...</div>
+      <div class="ladder-card" data-state="empty" style="text-align: center; color: var(--muted);" data-i18n="ladder_placeholder">મતવિસ્તાર પસંદ કરો અથવા પિન કોડ દાખલ કરો...</div>
     </div>
 
     <!-- Elections in My Region (F5) -->
@@ -570,11 +570,11 @@ ${renderFooter()}
         tier_prefix: 'સ્તર ',
         badge_verified: 'સત્તાવાર ચકાસાયેલ',
         badge_pending: 'માહિતી ઉપલબ્ધ નથી',
-        src_eci_gla: '🔍 સત્તાવાર ચૂંટણી રેકોર્ડ ECI / GLA',
-        src_sec_gujarat: '🔍 સત્તાવાર સ્થાનિક ચૂંટણી રેકોર્ડ SEC Gujarat',
-        view_full_profile: 'સંપૂર્ણ પ્રોફાઇલ જુઓ &rarr;',
-        all_details: 'તમામ વિગતો &rarr;',
-        details: 'વિગતો &rarr;',
+        src_eci_gla: 'સત્તાવાર ચૂંટણી રેકોર્ડ ECI / GLA',
+        src_sec_gujarat: 'સત્તાવાર સ્થાનિક ચૂંટણી રેકોર્ડ SEC Gujarat',
+        view_full_profile: 'સંપૂર્ણ પ્રોફાઇલ જુઓ',
+        all_details: 'તમામ વિગતો',
+        details: 'વિગતો',
         mayor_label: 'મહાનગરપાલિકા મેયર (Mayor)',
         mayor_profile: 'મેયર પ્રોફાઇલ &rarr;',
         ward_corps_label: 'વોર્ડના ૪ ચૂંટાયેલા કોર્પોરેટરો (૫૦% મહિલા અનામત):',
@@ -705,11 +705,11 @@ ${renderFooter()}
         tier_prefix: 'स्तर ',
         badge_verified: 'आधिकारिक सत्यापित',
         badge_pending: 'जानकारी उपलब्ध नहीं',
-        src_eci_gla: '🔍 आधिकारिक चुनाव रिकॉर्ड ECI / GLA',
-        src_sec_gujarat: '🔍 आधिकारिक स्थानीय चुनाव रिकॉर्ड SEC Gujarat',
-        view_full_profile: 'पूरी प्रोफ़ाइल देखें &rarr;',
-        all_details: 'सभी विवरण &rarr;',
-        details: 'विवरण &rarr;',
+        src_eci_gla: 'आधिकारिक चुनाव रिकॉर्ड ECI / GLA',
+        src_sec_gujarat: 'आधिकारिक स्थानीय चुनाव रिकॉर्ड SEC Gujarat',
+        view_full_profile: 'पूरी प्रोफ़ाइल देखें',
+        all_details: 'सभी विवरण',
+        details: 'विवरण',
         mayor_label: 'महानगरपालिका महापौर (Mayor)',
         mayor_profile: 'महापौर प्रोफ़ाइल &rarr;',
         ward_corps_label: 'वार्ड के ४ निर्वाचित पार्षद (५०% महिला आरक्षण):',
@@ -840,11 +840,11 @@ ${renderFooter()}
         tier_prefix: 'Tier ',
         badge_verified: 'Officially Verified',
         badge_pending: 'Data Not Yet Available',
-        src_eci_gla: '🔍 Official Election Record ECI / GLA',
-        src_sec_gujarat: '🔍 Official Local Body Record SEC Gujarat',
-        view_full_profile: 'View Full Profile &rarr;',
-        all_details: 'Full Details &rarr;',
-        details: 'Details &rarr;',
+        src_eci_gla: 'Official Election Record ECI / GLA',
+        src_sec_gujarat: 'Official Local Body Record SEC Gujarat',
+        view_full_profile: 'View Full Profile',
+        all_details: 'Full Details',
+        details: 'Details',
         mayor_label: 'Municipal Corporation Mayor',
         mayor_profile: 'Mayor Profile &rarr;',
         ward_corps_label: '4 Elected Ward Corporators (50% Women Reserved):',
@@ -1112,7 +1112,15 @@ ${renderFooter()}
       loadLadderMC();
     }
 
+    function showLadderSkeleton() {
+      const cont = document.getElementById('ladder-container');
+      if (!cont) return;
+      cont.setAttribute('aria-busy', 'true');
+      cont.innerHTML = '<div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>';
+    }
+
     async function loadLadderMC() {
+      showLadderSkeleton();
       const mcId = document.getElementById('sel-mc').value;
       const wardId = document.getElementById('sel-ward').value;
       let url = '/api/v1/locate?';
@@ -1125,6 +1133,7 @@ ${renderFooter()}
     }
 
     async function loadLadderGP(gpId) {
+      showLadderSkeleton();
       const res = await fetch('/api/v1/locate?gramPanchayatId=' + gpId);
       const data = await res.json();
       renderLadder(data.ladder);
@@ -1249,6 +1258,7 @@ ${renderFooter()}
     }
 
     async function loadLadder(explicitAcId) {
+      showLadderSkeleton();
       const acId = explicitAcId || document.getElementById('sel-ac').value;
       const dId = document.getElementById('sel-district').value;
       let url = '/api/v1/locate?';
@@ -1271,19 +1281,31 @@ ${renderFooter()}
       lastLadderData = ladder;
       const dict = I18N[currentLang];
       const cont = document.getElementById('ladder-container');
+      cont.removeAttribute('aria-busy');
       cont.innerHTML = '';
 
       if (!ladder || !ladder.length) {
-        cont.innerHTML = \`<div style="padding: 1rem;">\${dict.ladder_placeholder}</div>\`;
+        cont.innerHTML = \`<div class="ladder-card" data-state="empty">\${dict.ladder_placeholder}</div>\`;
         return;
       }
 
-      ladder.forEach(step => {
-        const card = document.createElement('div');
+      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      ladder.forEach((step, idx) => {
+        const wrap = document.createElement('div');
+        wrap.className = 'ladder-step';
+
+        const node = document.createElement('span');
+        const isVerified = step.status === 'available';
+        node.className = 'ladder-node' + (isVerified ? '' : ' is-pending');
+        node.setAttribute('aria-hidden', 'true');
+        wrap.appendChild(node);
+
+        const card = document.createElement('article');
         card.className = 'ladder-card';
 
-        const isVerified = step.status === 'available';
         const badgeClass = isVerified ? 'badge-verified' : 'badge-pending';
+        const badgeIcon = svgIcon(isVerified ? 'checkCircle' : 'clock', 14);
         const badgeText = isVerified ? dict.badge_verified : (step.coverage_badge || dict.badge_pending);
         const levelName = step['level_name_' + currentLang] || step.level_name_gu || step.level_name_en;
 
@@ -1295,47 +1317,56 @@ ${renderFooter()}
             const mName = formatPersonName(m);
             const mParty = formatPartyName(m.party);
             mayorHtml = \`
-              <div style="background: #f8fafc; border: 1px solid var(--border); border-radius: 6px; padding: 0.6rem 0.8rem; margin-bottom: 0.75rem; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
-                <div style="display: flex; align-items: center; gap: 0.5rem;">
-                  <span style="font-size: 1.25rem;">🏛️</span>
-                  <div>
-                    <div style="font-size: 0.75rem; color: var(--muted); text-transform: uppercase; font-weight: 700;">\${dict.mayor_label}</div>
-                    <div style="font-weight: 700; font-size: 0.95rem;">\${mName} · <span style="font-size: 0.85rem; color: var(--muted); font-weight: normal;">\${mParty}</span></div>
+              <div class="mayor-banner">
+                <div class="rep-row">
+                  \${renderMonogramAvatar(m, 44)}
+                  <div class="rep-details">
+                    <span class="tier-label">\${dict.mayor_label}</span>
+                    <h4 class="rep-name" style="font-size: 1rem;">\${mName}</h4>
+                    <div class="rep-meta">\${mParty}</div>
                   </div>
                 </div>
-                <a href="javascript:void(0)" onclick="viewProfile('\${m.person_id}')" style="font-size: 0.85rem; color: #2563eb; font-weight: 600;">\${dict.mayor_profile}</a>
+                <button type="button" class="btn-link-action" onclick="viewProfile('\${m.person_id}')">
+                  <span>\${dict.mayor_profile}</span>
+                  \${svgIcon('arrowRight', 15)}
+                </button>
               </div>
             \`;
           }
 
           let corpsHtml = '';
           if (step.corporators && step.corporators.length) {
-            corpsHtml = '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem;">';
+            corpsHtml = '<div class="corp-grid">';
             step.corporators.forEach(c => {
               if (!c) return;
               const cName = formatPersonName(c);
-            const cParty = formatPartyName(c.party);
-            const seatType = c.currentOffice?.portfolio || dict.general_seat;
-            corpsHtml += \`
-              <div style="background: white; border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem;">
-                <div style="font-size: 0.75rem; color: #0284c7; font-weight: 700;">\${seatType}</div>
-                <div style="font-weight: 700; font-size: 0.95rem; margin: 0.2rem 0;">\${cName}</div>
-                <div style="font-size: 0.8rem; color: var(--muted);">\${cParty}</div>
-                <div style="margin-top: 0.4rem; font-size: 0.75rem;">
-                  <a href="javascript:void(0)" onclick="viewProfile('\${c.person_id}')" style="color: #2563eb; font-weight: 600;">\${dict.details}</a>
+              const cParty = formatPartyName(c.party);
+              const seatType = c.currentOffice?.portfolio || dict.general_seat;
+              corpsHtml += \`
+                <div class="corp-card">
+                  <div>
+                    <div class="corp-seat-tag">\${seatType}</div>
+                    <h4 style="font-size: 1rem; font-weight: 700; margin: 4px 0;">\${cName}</h4>
+                    <div class="rep-meta">\${cParty}</div>
+                  </div>
+                  <div style="margin-top: 4px;">
+                    <button type="button" class="btn-link-action" style="padding-left: 0;" onclick="viewProfile('\${c.person_id}')">
+                      <span>\${dict.details}</span>
+                      \${svgIcon('arrowRight', 15)}
+                    </button>
+                  </div>
                 </div>
-              </div>
-            \`;
-          });
-          corpsHtml += '</div>';
+              \`;
+            });
+            corpsHtml += '</div>';
           }
 
           bodyHtml = \`
             \${mayorHtml}
-            \${corpsHtml ? '<div style="margin-top: 0.5rem;"><div style="font-size: 0.8rem; font-weight: 700; color: var(--muted); text-transform: uppercase; margin-bottom: 0.4rem;">' + dict.ward_corps_label + '</div>' + corpsHtml + '</div>' : ''}
-            <div style="font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.75rem;">
-              <span class="source-tag">\${dict.src_sec_gujarat}</span>
-              <span style="font-size: 0.75rem; color: var(--muted);">\${dict.ward_seats_certified}</span>
+            \${corpsHtml ? '<div><div class="tier-label" style="margin-bottom: 8px;">' + dict.ward_corps_label + '</div>' + corpsHtml + '</div>' : ''}
+            <div class="card-footer-bar">
+              <span class="source-tag">\${svgIcon('shieldCheck', 15)} <span>\${dict.src_sec_gujarat}</span></span>
+              <span class="rep-meta">\${dict.ward_seats_certified}</span>
             </div>
           \`;
         } else if (step.representative) {
@@ -1343,19 +1374,21 @@ ${renderFooter()}
           const pName = formatPersonName(rep);
           const pParty = formatPartyName(rep.party);
           const term = formatOfficeName(rep.currentOffice);
-          const photo = rep.photo_url || '/placeholder.jpg';
 
           bodyHtml = \`
             <div class="rep-row">
-              \${renderMonogramAvatar(rep)}
+              \${renderMonogramAvatar(rep, 56)}
               <div class="rep-details">
-                <h3>\${pName}</h3>
+                <h4 class="rep-name">\${pName}</h4>
                 <div class="rep-meta">\${term} · \${pParty}</div>
               </div>
             </div>
-            <div style="font-size: 0.85rem; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); padding-top: 0.5rem; margin-top: 0.5rem;">
-              <span class="source-tag">\${dict.src_eci_gla}</span>
-              <a href="javascript:void(0)" onclick="viewProfile('\${rep.person_id}')" style="font-weight: 600; color: #2563eb; font-size: 0.85rem;">\${dict.view_full_profile}</a>
+            <div class="card-footer-bar">
+              <span class="source-tag">\${svgIcon('shieldCheck', 15)} <span>\${dict.src_eci_gla}</span></span>
+              <button type="button" class="btn-link-action" onclick="viewProfile('\${rep.person_id}')">
+                <span>\${dict.view_full_profile}</span>
+                \${svgIcon('arrowRight', 15)}
+              </button>
             </div>
           \`;
         } else {
@@ -1367,12 +1400,12 @@ ${renderFooter()}
               if (currentLang === 'en') exName = ex.name_en;
               else if (currentLang === 'hi') exName = ex.name_hi || ex.name_gu;
               const label = exName + (ex.badge.includes('Smart') ? ' (Smart Village)' : ' (Digital)');
-              pillsHtml += \`<button type="button" class="btn-primary" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; width: auto; background: #f0fdf4; color: #166534; border: 1px solid #bbf7d0; cursor: pointer;" onclick="loadLadderGP('\${ex.id}')">🌾 \${label}</button> \`;
+              pillsHtml += \`<button type="button" class="pilot-btn" onclick="loadLadderGP('\${ex.id}')">\${svgIcon('sprout', 14)} <span>\${label}</span></button>\`;
             });
             pilotPills = \`
-              <div style="margin-top: 0.75rem; padding-top: 0.5rem; border-top: 1px dashed var(--border);">
-                <div style="font-size: 0.75rem; font-weight: 700; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">\${dict.pilot_gps_label}</div>
-                <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
+              <div class="pilot-box">
+                <div class="pilot-title">\${dict.pilot_gps_label}</div>
+                <div class="pilot-actions">
                   \${pillsHtml}
                 </div>
               </div>
@@ -1381,7 +1414,7 @@ ${renderFooter()}
 
           const msg = step['message_' + currentLang] || step.message_gu || step.message_en || dict.no_data_level;
           bodyHtml = \`
-            <p style="font-size: 0.85rem; color: var(--muted);">\${msg}</p>
+            <p class="rep-meta" style="font-size: 0.9375rem;">\${msg}</p>
             \${pilotPills}
           \`;
         }
@@ -1389,14 +1422,23 @@ ${renderFooter()}
         card.innerHTML = \`
           <div class="card-header">
             <div>
-              <span style="font-size: 0.75rem; text-transform: uppercase; color: var(--muted); font-weight: 700;">\${dict.tier_prefix}\${step.tier}: \${step.level}</span>
-              <h4 style="font-size: 1.05rem;">\${levelName}</h4>
+              <span class="tier-label">\${dict.tier_prefix}\${step.tier}: \${step.level}</span>
+              <h3 class="card-title">\${levelName}</h3>
             </div>
-            <span class="tier-badge \${badgeClass}">\${badgeText}</span>
+            <span class="tier-badge \${badgeClass}">\${badgeIcon} <span>\${badgeText}</span></span>
           </div>
           \${bodyHtml}
         \`;
-        cont.appendChild(card);
+
+        wrap.appendChild(card);
+        cont.appendChild(wrap);
+
+        if (!reduceMotion && wrap.animate) {
+          wrap.animate(
+            [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
+            { duration: 240, delay: Math.min(idx * 50, 300), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' }
+          );
+        }
       });
     }
 
