@@ -552,7 +552,11 @@ ${renderFooter()}
         vote_share_chart_title: 'મત ટકાવારી (Vote Share %)',
         load_more_btn: 'વધુ પ્રતિનિધિઓ જુઓ (Load More)',
         no_results_found: 'કોઈ પ્રતિનિધિ મળ્યા નથી. કૃપા કરીને અન્ય નામ અથવા સ્તર પસંદ કરો.',
-        showing_results: 'કુલ પરિણામો: '
+        showing_results: 'કુલ પરિણામો: ',
+        trust_eci: 'ECI પ્રમાણિત',
+        trust_gla: 'GLA સત્તાવાર',
+        trust_privacy: 'ઝીરો ટ્રેકર્સ (DPDP સુરક્ષિત)',
+        trust_open: 'ઓપન સોર્સ (AGPL-3.0)'
       },
       hi: {
         site_subtitle: 'गुजरात के निर्वाचित प्रतिनिधियों के बारे में आधिकारिक सार्वजनिक जानकारी',
@@ -712,7 +716,11 @@ ${renderFooter()}
         vote_share_chart_title: 'मत प्रतिशत (Vote Share %)',
         load_more_btn: 'और प्रतिनिधि देखें (Load More)',
         no_results_found: 'कोई प्रतिनिधि नहीं मिला। कृपया कोई अन्य नाम या स्तर चुनें।',
-        showing_results: 'कुल परिणाम: '
+        showing_results: 'कुल परिणाम: ',
+        trust_eci: 'ECI सत्यापित',
+        trust_gla: 'GLA आधिकारिक',
+        trust_privacy: 'ज़ीरो ट्रैकर्स (DPDP सुरक्षित)',
+        trust_open: 'ओपन सोर्स (AGPL-3.0)'
       },
       en: {
         site_subtitle: "Official public information on Gujarat's elected representatives",
@@ -872,7 +880,11 @@ ${renderFooter()}
         vote_share_chart_title: 'Vote Share Performance (%)',
         load_more_btn: 'Load More Representatives',
         no_results_found: 'No representatives matched your search. Try another name or governance level.',
-        showing_results: 'Showing: '
+        showing_results: 'Showing: ',
+        trust_eci: 'ECI Verified',
+        trust_gla: 'GLA Official',
+        trust_privacy: 'Zero Trackers (DPDP Compliant)',
+        trust_open: 'Open Source (AGPL-3.0)'
       }
     };
 
@@ -1632,9 +1644,45 @@ ${renderFooter()}
     function toggleTheme() {
       applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     }
+
+    /* Mobile hamburger menu toggle */
+    function toggleMobileMenu() {
+      const btn = document.getElementById('hamburger-btn');
+      const menu = document.getElementById('mobile-nav-menu');
+      if (!btn || !menu) return;
+      const isOpen = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+      menu.hidden = isOpen;
+      if (!isOpen) {
+        // Small delay to allow hidden removal before transition
+        requestAnimationFrame(function() { menu.classList.add('is-open'); });
+      } else {
+        menu.classList.remove('is-open');
+      }
+    }
+
+    /* Scroll-based header enhancement */
+    (function initScrollHeader() {
+      var header = document.getElementById('site-header');
+      if (!header) return;
+      var lastY = 0;
+      var ticking = false;
+      function onScroll() {
+        lastY = window.scrollY;
+        if (!ticking) {
+          requestAnimationFrame(function() {
+            header.classList.toggle('is-scrolled', lastY > 20);
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
     function navigateSection(navKey, targetId, ev) {
       if (ev) ev.preventDefault();
-      document.querySelectorAll('.header-nav .nav-item[data-nav]').forEach(el => {
+      document.querySelectorAll('.header-nav .nav-item[data-nav], .mobile-nav-item[data-nav]').forEach(el => {
         if (el.getAttribute('data-nav') === navKey) el.setAttribute('aria-current', 'page');
         else el.removeAttribute('aria-current');
       });

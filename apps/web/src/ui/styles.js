@@ -291,12 +291,16 @@ export function renderStyles() {
 
     /* 4. Header, Nav, Language & Theme Switchers */
     .site-header {
-      position: static;
+      position: relative;
       z-index: 500;
       background: var(--bg-header);
-      backdrop-filter: blur(8px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
-      transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+      transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out), box-shadow var(--dur-base) var(--ease-out);
+    }
+    .site-header.is-scrolled {
+      box-shadow: var(--shadow-sm);
     }
     @media (min-width: 768px) {
       .site-header { position: sticky; top: 0; }
@@ -328,14 +332,36 @@ export function renderStyles() {
       flex-wrap: wrap;
     }
     .header-nav {
-      display: flex;
+      display: none;
       align-items: center;
-      gap: var(--sp-1);
-      flex-wrap: wrap;
+      gap: 0;
       width: 100%;
       padding-top: var(--sp-2);
       border-top: 1px solid var(--border-subtle);
     }
+    @media (min-width: 768px) {
+      .header-nav { display: flex; }
+    }
+
+    /* Glassmorphic floating nav pill (inspired by modern floating-pill navigation) */
+    .nav-pill {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px;
+      margin: 0 auto;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+    }
+    [data-theme="dark"] .nav-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
     .header-nav .nav-item, .header-nav a, .header-nav button {
       position: relative;
       display: inline-flex;
@@ -419,6 +445,130 @@ export function renderStyles() {
       transition: background-color var(--dur-fast) var(--ease-out);
     }
     .theme-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
+
+    /* Hamburger Button (mobile only, animated 2-bar to X morph) */
+    .hamburger-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: var(--touch-min);
+      height: var(--touch-min);
+      padding: 0;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      position: relative;
+      transition: background-color var(--dur-fast) var(--ease-out);
+    }
+    .hamburger-btn:hover { background: var(--accent-soft); }
+    @media (min-width: 768px) {
+      .hamburger-btn { display: none; }
+    }
+    .hamburger-bar {
+      display: block;
+      position: absolute;
+      width: 18px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: transform var(--dur-base) var(--ease-out);
+    }
+    .hamburger-bar:nth-child(1) { transform: translateY(-4px); }
+    .hamburger-bar:nth-child(2) { transform: translateY(4px); }
+    .hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(1) {
+      transform: translateY(0) rotate(45deg);
+    }
+    .hamburger-btn[aria-expanded="true"] .hamburger-bar:nth-child(2) {
+      transform: translateY(0) rotate(-45deg);
+    }
+
+    /* Mobile Navigation Menu (slide-down glass overlay) */
+    .mobile-nav-menu {
+      position: absolute;
+      top: 100%;
+      left: var(--sp-3);
+      right: var(--sp-3);
+      z-index: 600;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      padding: var(--sp-3);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translateY(-8px);
+      pointer-events: none;
+      transition: opacity var(--dur-base) var(--ease-out), transform var(--dur-base) var(--ease-out);
+    }
+    .mobile-nav-menu.is-open {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    @media (min-width: 768px) {
+      .mobile-nav-menu { display: none !important; }
+    }
+    .mobile-nav-item {
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-height: var(--touch-min);
+      padding: var(--sp-2) var(--sp-3);
+      border-radius: var(--radius-sm);
+      color: var(--text-secondary);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+    }
+    .mobile-nav-item:hover, .mobile-nav-item[aria-current="page"] {
+      background: var(--accent-soft);
+      color: var(--accent-text);
+    }
+    .mobile-nav-divider {
+      height: 1px;
+      background: var(--border-subtle);
+      margin: var(--sp-1) var(--sp-3);
+    }
+
+    /* Trust Strip (data source verification badges below header) */
+    .trust-strip {
+      background: var(--accent-soft);
+      border-bottom: 1px solid var(--accent-border);
+      padding: var(--sp-1) var(--sp-4);
+      transition: background-color var(--dur-base) var(--ease-out), border-color var(--dur-base) var(--ease-out);
+    }
+    .trust-strip-inner {
+      max-width: var(--container-max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--sp-2);
+      flex-wrap: wrap;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent-text);
+    }
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .trust-sep {
+      color: var(--accent-border);
+      user-select: none;
+    }
 
     /* 5. Layout Shell (Mobile Single Col -> 12-Col Desktop ~1120px) */
     main {
