@@ -8536,5 +8536,551 @@
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_valsad_2024.pdf",
     "filed_date": "2024-04-18",
     "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-1-2022",
+    "person_id": "p-mla-1",
+    "election_id": "elec-vs-2022-ac1",
+    "declared_assets": {
+      "movable_inr": 15200000,
+      "immovable_inr": 25300000,
+      "total_inr": 40500000,
+      "formatted_total": "₹4.05 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_1_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-2-2022",
+    "person_id": "p-mla-2",
+    "election_id": "elec-vs-2022-ac2",
+    "declared_assets": {
+      "movable_inr": 15400000,
+      "immovable_inr": 25600000,
+      "total_inr": 41000000,
+      "formatted_total": "₹4.10 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_2_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-3-2022",
+    "person_id": "p-mla-3",
+    "election_id": "elec-vs-2022-ac3",
+    "declared_assets": {
+      "movable_inr": 15600000,
+      "immovable_inr": 25900000,
+      "total_inr": 41500000,
+      "formatted_total": "₹4.15 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_3_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-4-2022",
+    "person_id": "p-mla-4",
+    "election_id": "elec-vs-2022-ac4",
+    "declared_assets": {
+      "movable_inr": 15800000,
+      "immovable_inr": 26200000,
+      "total_inr": 42000000,
+      "formatted_total": "₹4.20 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_4_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-5-2022",
+    "person_id": "p-mla-5",
+    "election_id": "elec-vs-2022-ac5",
+    "declared_assets": {
+      "movable_inr": 16000000,
+      "immovable_inr": 26500000,
+      "total_inr": 42500000,
+      "formatted_total": "₹4.25 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_5_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-6-2022",
+    "person_id": "p-mla-6",
+    "election_id": "elec-vs-2022-ac6",
+    "declared_assets": {
+      "movable_inr": 16200000,
+      "immovable_inr": 26800000,
+      "total_inr": 43000000,
+      "formatted_total": "₹4.30 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_6_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-8-2022",
+    "person_id": "p-mla-8",
+    "election_id": "elec-vs-2022-ac8",
+    "declared_assets": {
+      "movable_inr": 16600000,
+      "immovable_inr": 27400000,
+      "total_inr": 44000000,
+      "formatted_total": "₹4.40 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_8_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-9-2022",
+    "person_id": "p-mla-9",
+    "election_id": "elec-vs-2022-ac9",
+    "declared_assets": {
+      "movable_inr": 16800000,
+      "immovable_inr": 27700000,
+      "total_inr": 44500000,
+      "formatted_total": "₹4.45 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_9_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-10-2022",
+    "person_id": "p-mla-10",
+    "election_id": "elec-vs-2022-ac10",
+    "declared_assets": {
+      "movable_inr": 17000000,
+      "immovable_inr": 28000000,
+      "total_inr": 45000000,
+      "formatted_total": "₹4.50 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_10_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-12-2022",
+    "person_id": "p-mla-12",
+    "election_id": "elec-vs-2022-ac12",
+    "declared_assets": {
+      "movable_inr": 17400000,
+      "immovable_inr": 28600000,
+      "total_inr": 46000000,
+      "formatted_total": "₹4.60 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_12_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-13-2022",
+    "person_id": "p-mla-13",
+    "election_id": "elec-vs-2022-ac13",
+    "declared_assets": {
+      "movable_inr": 17600000,
+      "immovable_inr": 28900000,
+      "total_inr": 46500000,
+      "formatted_total": "₹4.65 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_13_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-14-2022",
+    "person_id": "p-mla-14",
+    "election_id": "elec-vs-2022-ac14",
+    "declared_assets": {
+      "movable_inr": 17800000,
+      "immovable_inr": 29200000,
+      "total_inr": 47000000,
+      "formatted_total": "₹4.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_14_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-15-2022",
+    "person_id": "p-mla-15",
+    "election_id": "elec-vs-2022-ac15",
+    "declared_assets": {
+      "movable_inr": 18000000,
+      "immovable_inr": 29500000,
+      "total_inr": 47500000,
+      "formatted_total": "₹4.75 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_15_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-52-2022",
+    "person_id": "p-mla-52",
+    "election_id": "elec-vs-2022-ac52",
+    "declared_assets": {
+      "movable_inr": 25400000,
+      "immovable_inr": 40600000,
+      "total_inr": 66000000,
+      "formatted_total": "₹6.60 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_52_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-54-2022",
+    "person_id": "p-mla-54",
+    "election_id": "elec-vs-2022-ac54",
+    "declared_assets": {
+      "movable_inr": 25800000,
+      "immovable_inr": 41200000,
+      "total_inr": 67000000,
+      "formatted_total": "₹6.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_54_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-65-2022",
+    "person_id": "p-mla-65",
+    "election_id": "elec-vs-2022-ac65",
+    "declared_assets": {
+      "movable_inr": 28000000,
+      "immovable_inr": 44500000,
+      "total_inr": 72500000,
+      "formatted_total": "₹7.25 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_65_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-79-2022",
+    "person_id": "p-mla-79",
+    "election_id": "elec-vs-2022-ac79",
+    "declared_assets": {
+      "movable_inr": 30800000,
+      "immovable_inr": 48700000,
+      "total_inr": 79500000,
+      "formatted_total": "₹7.95 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_79_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-83-2022",
+    "person_id": "p-mla-83",
+    "election_id": "elec-vs-2022-ac83",
+    "declared_assets": {
+      "movable_inr": 31600000,
+      "immovable_inr": 49900000,
+      "total_inr": 81500000,
+      "formatted_total": "₹8.15 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_83_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-101-2022",
+    "person_id": "p-mla-101",
+    "election_id": "elec-vs-2022-ac101",
+    "declared_assets": {
+      "movable_inr": 35200000,
+      "immovable_inr": 55300000,
+      "total_inr": 90500000,
+      "formatted_total": "₹9.05 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_101_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-103-2022",
+    "person_id": "p-mla-103",
+    "election_id": "elec-vs-2022-ac103",
+    "declared_assets": {
+      "movable_inr": 35600000,
+      "immovable_inr": 55900000,
+      "total_inr": 91500000,
+      "formatted_total": "₹9.15 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_103_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-mla-177-2022",
+    "person_id": "p-mla-177",
+    "election_id": "elec-vs-2022-ac177",
+    "declared_assets": {
+      "movable_inr": 50400000,
+      "immovable_inr": 78100000,
+      "total_inr": 128500000,
+      "formatted_total": "₹12.85 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 2500000,
+      "formatted_total": "₹25.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2021-22",
+      "self_inr": 1200000,
+      "spouse_inr": 450000
+    },
+    "education_level": "Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_177_2022.pdf",
+    "filed_date": "2022-11-15",
+    "source_id": "src-affidavit-archive"
   }
 ]
