@@ -1038,6 +1038,7 @@ ${renderFooter()}
         populateACDropdown(filtered);
         if (filtered.length > 0) {
           acSelect.value = filtered[0].constituency_id;
+          loadLadder();
         }
       }
     }

@@ -737,7 +737,7 @@ export function renderStyles() {
     }
     @media (min-width: 768px) {
       .input-grid { grid-template-columns: repeat(12, 1fr); }
-      .input-grid > .field { grid-column: span 5; }
+      .input-grid > .field { grid-column: span 6; }
       .input-grid > .field.field-action { grid-column: span 2; }
       .input-grid > .field.field-search { grid-column: span 8; }
       .input-grid > .field.field-filter { grid-column: span 4; }

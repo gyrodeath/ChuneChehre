@@ -47,12 +47,6 @@ export function renderHeroSection() {
               <option value="" data-i18n="opt_select_ac">બેઠક પસંદ કરો...</option>
             </select>
           </div>
-          <div class="field field-action">
-            <button type="button" class="btn-locate" id="btn-locate-ac" onclick="onLocateClick()">
-              ${getSvgIcon('search', 16)}
-              <span data-i18n="btn_locate">શોધો (Locate)</span>
-            </button>
-          </div>
         </div>
 
         <!-- Mode 1b: Municipal Corporation & Ward (Tier 2) -->
@@ -68,12 +62,6 @@ export function renderHeroSection() {
             <select id="sel-ward" onchange="loadLadderMC()">
               <option value="" data-i18n="opt_select_ward">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
             </select>
-          </div>
-          <div class="field field-action">
-            <button type="button" class="btn-locate" id="btn-locate-mc" onclick="onLocateMCClick()">
-              ${getSvgIcon('search', 16)}
-              <span data-i18n="btn_locate">શોધો (Locate)</span>
-            </button>
           </div>
         </div>
 
