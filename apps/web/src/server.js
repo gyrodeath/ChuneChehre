@@ -396,12 +396,12 @@ ${renderFooter()}
     const I18N = {
       gu: {
         site_subtitle: 'ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી',
-        hero_title: 'તમારા સેવકને શોધો (Locate Your Sevak)',
+        hero_title: 'તમારા સેવકને શોધો',
         hero_desc: 'તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.',
-        tab_dropdown: 'મતવિસ્તાર પસંદ કરો (Dropdown)',
-        tab_mc: 'મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)',
-        tab_pincode: 'પિન કોડ (PIN Code)',
-        tab_geo: 'સ્થાન આધારે (Geolocation)',
+        tab_dropdown: 'મતવિસ્તાર પસંદ કરો',
+        tab_mc: 'મહાનગરપાલિકા અને વોર્ડ',
+        tab_pincode: 'પિન કોડ',
+        tab_geo: 'સ્થાન આધારે',
         label_district: 'જિલ્લો (District - 34 Districts)',
         opt_select_district: 'બધા જિલ્લાઓ...',
         label_ac: 'વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)',
@@ -473,7 +473,7 @@ ${renderFooter()}
         all_details: 'તમામ વિગતો',
         details: 'વિગતો',
         mayor_label: 'મહાનગરપાલિકા મેયર (Mayor)',
-        mayor_profile: 'મેયર પ્રોફાઇલ &rarr;',
+        mayor_profile: 'મેયર પ્રોફાઇલ',
         ward_corps_label: 'વોર્ડના ૪ ચૂંટાયેલા કોર્પોરેટરો (૫૦% મહિલા અનામત):',
         ward_seats_certified: 'વોર્ડ બેઠકો: ૪/૪ પ્રમાણિત',
         pilot_gps_label: 'મોડેલ ડિજિટાઈઝ્ડ ગ્રામ પંચાયતો (Pilot Digitized Gram Panchayats):',
@@ -485,12 +485,12 @@ ${renderFooter()}
         general_seat: 'સામાન્ય બેઠક (General)',
         no_data_level: 'આ સ્તર માટે સત્તાવાર રેકોર્ડ્સ ટૂંક સમયમાં ઉપલબ્ધ થશે.',
         select_ward_prompt: 'વોર્ડ પસંદ કરો...',
-        nav_locate: 'સેવક શોધો (Locate)',
-        nav_elections: 'ચૂંટણીઓ (Elections)',
-        nav_directory: 'ડિરેક્ટરી (Directory)',
-        nav_methodology: 'તટસ્થતા અને પદ્ધતિ',
-        nav_changelog: 'ફેરફાર લોગ (Change Log)',
-        nav_export: 'ઓપન ડેટા (Open Data)',
+        nav_locate: 'સેવક શોધો',
+        nav_elections: 'ચૂંટણીઓ',
+        nav_directory: 'ડિરેક્ટરી',
+        nav_methodology: 'પદ્ધતિ અને તટસ્થતા',
+        nav_changelog: 'ફેરફાર લોગ',
+        nav_export: 'ઓપન ડેટા',
         skip_to_main: 'મુખ્ય વિષય પર જાઓ',
         elections_title: 'મારા વિસ્તારની ચૂંટણીઓ (Elections in My Region)',
         elections_desc: 'તમારા વિસ્તારની ભૂતકાળની અને આગામી ચૂંટણીઓ, સત્તાવાર તારીખો, ઉમેદવારો અને પરિણામો.',
@@ -560,12 +560,12 @@ ${renderFooter()}
       },
       hi: {
         site_subtitle: 'गुजरात के निर्वाचित प्रतिनिधियों के बारे में आधिकारिक सार्वजनिक जानकारी',
-        hero_title: 'अपने सेवक को खोजें (Locate Your Sevak)',
+        hero_title: 'अपने सेवक को खोजें',
         hero_desc: 'अपने क्षेत्र के सभी स्तरों के निर्वाचित प्रतिनिधि, उनका कार्य, चुनाव परिणाम और आधिकारिक शपथपत्र देखें।',
-        tab_dropdown: 'निर्वाचन क्षेत्र चुनें (Dropdown)',
-        tab_mc: 'नगर निगम और वार्ड (Corporation & Ward)',
-        tab_pincode: 'पिन कोड (PIN Code)',
-        tab_geo: 'स्थान के आधार पर (Geolocation)',
+        tab_dropdown: 'निर्वाचन क्षेत्र चुनें',
+        tab_mc: 'नगर निगम और वार्ड',
+        tab_pincode: 'पिन कोड',
+        tab_geo: 'स्थान के आधार पर',
         label_district: 'ज़िला (District - 34 Districts)',
         opt_select_district: 'सभी ज़िले...',
         label_ac: 'विधानसभा सीट (Assembly Constituency - 182 Seats)',
@@ -637,7 +637,7 @@ ${renderFooter()}
         all_details: 'सभी विवरण',
         details: 'विवरण',
         mayor_label: 'महानगरपालिका महापौर (Mayor)',
-        mayor_profile: 'महापौर प्रोफ़ाइल &rarr;',
+        mayor_profile: 'महापौर प्रोफ़ाइल',
         ward_corps_label: 'वार्ड के ४ निर्वाचित पार्षद (५०% महिला आरक्षण):',
         ward_seats_certified: 'वार्ड सीटें: ४/४ प्रमाणित',
         pilot_gps_label: 'मॉडल डिजिटाइज़्ड ग्राम पंचायतें (Pilot Digitized Gram Panchayats):',
@@ -649,12 +649,12 @@ ${renderFooter()}
         general_seat: 'सामान्य सीट (General)',
         no_data_level: 'इस स्तर के आधिकारिक रिकॉर्ड जल्द उपलब्ध होंगे।',
         select_ward_prompt: 'वार्ड चुनें...',
-        nav_locate: 'सेवक खोजें (Locate)',
-        nav_elections: 'चुनाव (Elections)',
-        nav_directory: 'निर्देशिका (Directory)',
+        nav_locate: 'सेवक खोजें',
+        nav_elections: 'चुनाव',
+        nav_directory: 'निर्देशिका',
         nav_methodology: 'कार्यप्रणाली एवं तटस्थता',
-        nav_changelog: 'बदलाव लॉग (Change Log)',
-        nav_export: 'ओपन डेटा (Open Data)',
+        nav_changelog: 'परिवर्तन लॉग',
+        nav_export: 'ओपन डेटा',
         skip_to_main: 'मुख्य सामग्री पर जाएं',
         elections_title: 'मेरे क्षेत्र के चुनाव (Elections in My Region)',
         elections_desc: 'अपने क्षेत्र के पिछले और आगामी चुनाव, आधिकारिक तिथियां, उम्मीदवार और परिणाम देखें।',
@@ -724,12 +724,12 @@ ${renderFooter()}
       },
       en: {
         site_subtitle: "Official public information on Gujarat's elected representatives",
-        hero_title: 'Locate Your Sevak (તમારા સેવકને શોધો)',
+        hero_title: 'Locate Your Sevak',
         hero_desc: 'View elected representatives at all levels of government for your area, their performance, election results, and official affidavits.',
-        tab_dropdown: 'Select Constituency (Dropdown)',
-        tab_mc: 'Municipal Corporation & Ward',
-        tab_pincode: 'PIN Code Lookup',
-        tab_geo: 'Current Location (Geolocation)',
+        tab_dropdown: 'Select Constituency',
+        tab_mc: 'Corporation & Ward',
+        tab_pincode: 'PIN Code',
+        tab_geo: 'Current Location',
         label_district: 'District (34 Districts)',
         opt_select_district: 'All Districts...',
         label_ac: 'Assembly Constituency (182 Seats)',
@@ -801,7 +801,7 @@ ${renderFooter()}
         all_details: 'Full Details',
         details: 'Details',
         mayor_label: 'Municipal Corporation Mayor',
-        mayor_profile: 'Mayor Profile &rarr;',
+        mayor_profile: 'Mayor Profile',
         ward_corps_label: '4 Elected Ward Corporators (50% Women Reserved):',
         ward_seats_certified: 'Ward Seats: 4/4 Certified',
         pilot_gps_label: 'Model Digitized Gram Panchayats:',
@@ -813,11 +813,12 @@ ${renderFooter()}
         general_seat: 'General Seat',
         no_data_level: 'Official records for this level will be available soon.',
         select_ward_prompt: 'Select Ward...',
-        nav_locate: 'Locate Sevak',
+        nav_locate: 'Locate',
         nav_elections: 'Elections',
         nav_directory: 'Directory',
         nav_methodology: 'Methodology',
         nav_changelog: 'Change Log',
+        nav_export: 'Open Data',
         nav_export: 'Open Data',
         skip_to_main: 'Skip to main content',
         elections_title: 'Elections in My Region',
@@ -919,6 +920,10 @@ ${renderFooter()}
 
     function applyTranslations() {
       const dict = I18N[currentLang] || I18N.gu;
+      const brandSub = document.querySelector('.brand-sub');
+      if (brandSub) {
+        brandSub.textContent = currentLang === 'gu' ? '· ચૂંટેલા ચહેરા' : (currentLang === 'hi' ? '· चुने चेहरे' : '· Gujarat Representatives');
+      }
       document.querySelectorAll('[data-i18n]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (dict[key] !== undefined) {
@@ -1477,7 +1482,10 @@ ${renderFooter()}
         const pParty = formatPartyName(p.party);
         const office = formatOfficeName(p.currentOffice);
         let constName = dict.statewide;
-        if (p.constituency) {
+        const isLocalBody = p.localBody && (p.currentOffice?.level === 'dist_panchayat' || p.currentOffice?.level === 'municipality' || p.currentOffice?.level === 'gram_panchayat' || p.currentOffice?.level === 'municipal_corp');
+        if (isLocalBody) {
+          constName = p.localBody['name_' + currentLang] || p.localBody.name_gu || p.localBody.name_en;
+        } else if (p.constituency) {
           constName = p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en;
         }
 
@@ -1487,7 +1495,7 @@ ${renderFooter()}
             <div class="rep-details">
               <h3 class="rep-name">\${pName}</h3>
               <div class="rep-meta">\${office} · \${pParty}</div>
-              <div class="rep-meta">\${dict.seat_prefix}\${constName}</div>
+              <div class="rep-meta">\${isLocalBody ? '' : dict.seat_prefix}\${constName}</div>
             </div>
           </div>
           <div class="card-footer-bar">

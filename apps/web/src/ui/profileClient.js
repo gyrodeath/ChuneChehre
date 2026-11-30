@@ -183,8 +183,33 @@ export function getProfileClientScript() {
       }
       const data = await res.json();
       const p = data.person;
-      const primaryName = currentLang === 'en' ? p.canonical_name_en : (currentLang === 'hi' ? (p.canonical_name_hi || p.canonical_name_en) : p.canonical_name_gu);
-      const allScripts = escapeHtml(p.canonical_name_gu) + ' · ' + escapeHtml(p.canonical_name_hi || '') + ' · ' + escapeHtml(p.canonical_name_en);
+      const primaryName = (() => {
+        // Use canonical name unless it is a placeholder like "Representative AC‑45 (BJP)"
+        const langKey = currentLang === 'en' ? 'canonical_name_en' : (currentLang === 'hi' ? 'canonical_name_hi' : 'canonical_name_gu');
+        const name = p[langKey] || p.canonical_name_en || '';
+        const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
+        if (placeholder.test(name.trim())) {
+          // Fall back to constituency name if available
+          if (p.constituency) {
+            return p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en;
+          }
+          return dict.statewide;
+        }
+        return name;
+      })();
+      // Build the "all scripts" line (Gujarati · Hindi · English) with fallback for placeholders
+const getDisplayName = (lang) => {
+  const key = lang === 'en' ? 'canonical_name_en' : (lang === 'hi' ? 'canonical_name_hi' : 'canonical_name_gu');
+  const name = p[key] || p.canonical_name_en || '';
+  const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
+  if (placeholder.test(name.trim()) && p.constituency) {
+    // Return the constituency name in the same language if available
+    const consKey = 'name_' + lang;
+    return p.constituency[consKey] || p.constituency.name_gu || p.constituency.name_en;
+  }
+  return name;
+};
+const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDisplayName('hi')) + ' · ' + escapeHtml(getDisplayName('en'));
       const officeStr = formatOfficeName(p.currentOffice);
       const partyStr = formatPartyName(p.party);
       const constName = (() => {

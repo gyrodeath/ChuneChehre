@@ -8,26 +8,26 @@ export function renderHeroSection() {
     <section class="hero" aria-labelledby="hero-title">
       ${GUJARAT_OUTLINE_SVG}
       <div class="hero-content">
-        <h2 id="hero-title" data-i18n="hero_title">તમારા સેવકને શોધો (Locate Your Sevak)</h2>
+        <h2 id="hero-title" data-i18n="hero_title">તમારા સેવકને શોધો</h2>
         <p id="hero-desc" class="hero-desc" data-i18n="hero_desc">તમારા વિસ્તારના તમામ સ્તરના ચૂંટાયેલા પ્રતિનિધિઓ, તેમની કામગીરી, ચૂંટણી પરિણામો અને સત્તાવાર એફિડેવિટ જુઓ.</p>
 
         <div class="tabs-shell">
           <div class="tabs" role="tablist" aria-label="Locate modes">
             <button type="button" class="tab-btn active" role="tab" aria-selected="true" id="tab-drop" onclick="switchMode('dropdown')">
               ${getSvgIcon('mapPin', 16)}
-              <span data-i18n="tab_dropdown">મતવિસ્તાર પસંદ કરો (Dropdown)</span>
+              <span data-i18n="tab_dropdown">મતવિસ્તાર પસંદ કરો</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-mc" onclick="switchMode('mc')">
               ${getSvgIcon('building', 16)}
-              <span data-i18n="tab_mc">મહાનગરપાલિકા અને વોર્ડ (Corporation & Ward)</span>
+              <span data-i18n="tab_mc">મહાનગરપાલિકા અને વોર્ડ</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-pin" onclick="switchMode('pincode')">
               ${getSvgIcon('mailbox', 16)}
-              <span data-i18n="tab_pincode">પિન કોડ (PIN Code)</span>
+              <span data-i18n="tab_pincode">પિન કોડ</span>
             </button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" id="tab-geo" onclick="switchMode('geo')">
               ${getSvgIcon('compass', 16)}
-              <span data-i18n="tab_geo">સ્થાન આધારે (Geolocation)</span>
+              <span data-i18n="tab_geo">સ્થાન આધારે</span>
             </button>
           </div>
           <div class="tab-indicator" id="tab-indicator" aria-hidden="true"></div>

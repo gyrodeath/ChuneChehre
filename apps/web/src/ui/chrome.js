@@ -1,6 +1,6 @@
 // ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા)
 // Global Chrome: Skip Link, Sticky Header, Navigation, Language & Theme Switchers, Footer
-// Navigation inspired by modern glassmorphic floating-pill pattern with mobile hamburger menu
+// Clean public-service navigation with glassmorphic pill and individual trust badges
 
 import { BRAND_LOGO_SVG, getSvgIcon } from './icons.js';
 
@@ -13,8 +13,8 @@ export function renderHeader() {
       <div class="brand">
         ${BRAND_LOGO_SVG}
         <div class="brand-text">
-          <h1>ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)</h1>
-          <p data-i18n="site_subtitle">ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી</p>
+          <h1 id="brand-title">ChuneChehre <span class="brand-sub">· ચૂંટેલા ચહેરા</span></h1>
+          <p id="brand-desc" data-i18n="site_subtitle">ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ વિશે સત્તાવાર જાહેર માહિતી</p>
         </div>
       </div>
 
@@ -36,28 +36,28 @@ export function renderHeader() {
       <nav class="header-nav" id="header-nav-desktop" aria-label="Primary navigation">
         <div class="nav-pill">
           <a href="#hero-title" class="nav-item" data-nav="locate" onclick="navigateSection('locate', 'hero-title', event)" aria-current="page">
-            ${getSvgIcon('mapPin', 16)}
-            <span data-i18n="nav_locate">સેવક શોધો (Locate)</span>
+            ${getSvgIcon('mapPin', 15)}
+            <span data-i18n="nav_locate">સેવક શોધો</span>
           </a>
           <a href="#section-elections" class="nav-item" data-nav="elections" onclick="navigateSection('elections', 'section-elections', event)">
-            ${getSvgIcon('clock', 16)}
-            <span data-i18n="nav_elections">ચૂંટણીઓ (Elections)</span>
+            ${getSvgIcon('clock', 15)}
+            <span data-i18n="nav_elections">ચૂંટણીઓ</span>
           </a>
           <a href="#dir-title" class="nav-item" data-nav="directory" onclick="navigateSection('directory', 'dir-title', event)">
-            ${getSvgIcon('search', 16)}
-            <span data-i18n="nav_directory">ડિરેક્ટરી (Directory)</span>
+            ${getSvgIcon('search', 15)}
+            <span data-i18n="nav_directory">ડિરેક્ટરી</span>
           </a>
           <a href="#section-methodology" class="nav-item" data-nav="methodology" onclick="navigateSection('methodology', 'section-methodology', event)">
-            ${getSvgIcon('shieldCheck', 16)}
-            <span data-i18n="nav_methodology">તટસ્થતા અને પદ્ધતિ (Methodology)</span>
+            ${getSvgIcon('shieldCheck', 15)}
+            <span data-i18n="nav_methodology">પદ્ધતિ અને તટસ્થતા</span>
           </a>
           <button type="button" class="nav-item" onclick="openChangeLogModal()">
-            ${getSvgIcon('fileText', 16)}
-            <span data-i18n="nav_changelog">ફેરફાર લોગ (Change Log)</span>
+            ${getSvgIcon('fileText', 15)}
+            <span data-i18n="nav_changelog">ફેરફાર લોગ</span>
           </button>
           <a href="/api/v1/export/politicians.json" target="_blank" rel="noopener noreferrer" class="nav-item">
-            ${getSvgIcon('download', 16)}
-            <span data-i18n="nav_export">ઓપન ડેટા (Open Data)</span>
+            ${getSvgIcon('download', 15)}
+            <span data-i18n="nav_export">ઓપન ડેટા</span>
           </a>
         </div>
       </nav>
@@ -65,53 +65,50 @@ export function renderHeader() {
       <nav class="mobile-nav-menu" id="mobile-nav-menu" aria-label="Mobile navigation" role="navigation" hidden>
         <a href="#hero-title" class="mobile-nav-item" data-nav="locate" onclick="navigateSection('locate', 'hero-title', event); toggleMobileMenu();" aria-current="page">
           ${getSvgIcon('mapPin', 18)}
-          <span data-i18n="nav_locate">સેવક શોધો (Locate)</span>
+          <span data-i18n="nav_locate">સેવક શોધો</span>
         </a>
         <a href="#section-elections" class="mobile-nav-item" data-nav="elections" onclick="navigateSection('elections', 'section-elections', event); toggleMobileMenu();">
           ${getSvgIcon('clock', 18)}
-          <span data-i18n="nav_elections">ચૂંટણીઓ (Elections)</span>
+          <span data-i18n="nav_elections">ચૂંટણીઓ</span>
         </a>
         <a href="#dir-title" class="mobile-nav-item" data-nav="directory" onclick="navigateSection('directory', 'dir-title', event); toggleMobileMenu();">
           ${getSvgIcon('search', 18)}
-          <span data-i18n="nav_directory">ડિરેક્ટરી (Directory)</span>
+          <span data-i18n="nav_directory">ડિરેક્ટરી</span>
         </a>
         <a href="#section-methodology" class="mobile-nav-item" data-nav="methodology" onclick="navigateSection('methodology', 'section-methodology', event); toggleMobileMenu();">
           ${getSvgIcon('shieldCheck', 18)}
-          <span data-i18n="nav_methodology">તટસ્થતા અને પદ્ધતિ (Methodology)</span>
+          <span data-i18n="nav_methodology">પદ્ધતિ અને તટસ્થતા</span>
         </a>
         <div class="mobile-nav-divider"></div>
         <button type="button" class="mobile-nav-item" onclick="openChangeLogModal(); toggleMobileMenu();">
           ${getSvgIcon('fileText', 18)}
-          <span data-i18n="nav_changelog">ફેરફાર લોગ (Change Log)</span>
+          <span data-i18n="nav_changelog">ફેરફાર લોગ</span>
         </button>
         <a href="/api/v1/export/politicians.json" target="_blank" rel="noopener noreferrer" class="mobile-nav-item">
           ${getSvgIcon('download', 18)}
-          <span data-i18n="nav_export">ઓપન ડેટા (Open Data)</span>
+          <span data-i18n="nav_export">ઓપન ડેટા</span>
         </a>
       </nav>
     </div>
   </header>
 
-  <div class="trust-strip" aria-label="Official data sources" role="region">
+  <div class="trust-strip" aria-label="Official verification sources" role="region">
     <div class="trust-strip-inner">
-      <span class="trust-badge">
-        ${getSvgIcon('shieldCheck', 14)}
+      <span class="trust-pill">
+        ${getSvgIcon('shieldCheck', 13)}
         <span data-i18n="trust_eci">ECI Verified</span>
       </span>
-      <span class="trust-sep" aria-hidden="true">·</span>
-      <span class="trust-badge">
-        ${getSvgIcon('shieldCheck', 14)}
+      <span class="trust-pill">
+        ${getSvgIcon('shieldCheck', 13)}
         <span data-i18n="trust_gla">GLA Official</span>
       </span>
-      <span class="trust-sep" aria-hidden="true">·</span>
-      <span class="trust-badge">
-        ${getSvgIcon('lock', 14)}
+      <span class="trust-pill">
+        ${getSvgIcon('lock', 13)}
         <span data-i18n="trust_privacy">Zero Trackers</span>
       </span>
-      <span class="trust-sep" aria-hidden="true">·</span>
-      <span class="trust-badge">
-        ${getSvgIcon('fileText', 14)}
-        <span data-i18n="trust_open">Open Source (AGPL-3.0)</span>
+      <span class="trust-pill">
+        ${getSvgIcon('fileText', 13)}
+        <span data-i18n="trust_open">Open Source</span>
       </span>
     </div>
   </div>`;
