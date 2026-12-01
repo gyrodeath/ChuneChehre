@@ -258,5 +258,38 @@
     "retrieval_date": "2026-11-24",
     "confidence_tag": "Official record",
     "verification_notes": "Term of 15th Gujarat Vidhan Sabha expires in December 2027. Official ECI election schedule pending notification."
+  },
+  {
+    "source_id": "src-adr-myneta-2022",
+    "source_type": "adr",
+    "name": "Association for Democratic Reforms (ADR) / National Election Watch - Gujarat 2022 Analysis",
+    "url": "https://myneta.info/Gujarat2022/",
+    "retrieval_date": "2026-11-25",
+    "confidence_tag": "Credible media",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Non-partisan sworn affidavit financial, educational, and legal aggregation from official Form 26 filings"
+  },
+  {
+    "source_id": "src-adr-myneta-2024",
+    "source_type": "adr",
+    "name": "Association for Democratic Reforms (ADR) / National Election Watch - Lok Sabha 2024 Candidates",
+    "url": "https://myneta.info/LokSabha2024/",
+    "retrieval_date": "2026-11-25",
+    "confidence_tag": "Credible media",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Sworn affidavit financial and educational disclosures for Gujarat Parliamentary constituencies"
+  },
+  {
+    "source_id": "src-sec-gujarat-portal",
+    "source_type": "sec",
+    "name": "State Election Commission (SEC) Gujarat Official Portal",
+    "url": "https://sec.gujarat.gov.in/",
+    "retrieval_date": "2026-11-25",
+    "confidence_tag": "Official record",
+    "is_live": true,
+    "archive_url": null,
+    "notes": "Certified local governance roster for Municipal Corporations, District Panchayats, and Gram Panchayats"
   }
 ]

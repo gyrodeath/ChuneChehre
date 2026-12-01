@@ -4205,5 +4205,93 @@
     "photo_url": "/photos/mla_177.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
+  },
+  {
+    "person_id": "p-rs-govind-dholakia",
+    "canonical_name_en": "Govind Dholakia",
+    "canonical_name_gu": "ગોવિંદ ધોળકિયા",
+    "canonical_name_hi": "गोविंद ढोलकिया",
+    "gender": "M",
+    "dob_year": 1947,
+    "photo_url": "/photos/rs-govind-dholakia.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-mayank-nayak",
+    "canonical_name_en": "Mayank Nayak",
+    "canonical_name_gu": "મયંક નાયક",
+    "canonical_name_hi": "मयंक नायक",
+    "gender": "M",
+    "dob_year": 1974,
+    "photo_url": "/photos/rs-mayank-nayak.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-jasvantsinh-parmar",
+    "canonical_name_en": "Jasvantsinh Parmar",
+    "canonical_name_gu": "જશવંતસિંહ પરમાર",
+    "canonical_name_hi": "जशवंतसिंह परमार",
+    "gender": "M",
+    "dob_year": 1968,
+    "photo_url": "/photos/rs-jasvantsinh-parmar.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-kesridevsinh-jhala",
+    "canonical_name_en": "Kesridevsinh Jhala",
+    "canonical_name_gu": "કેસરીદેવસિંહ ઝાલા",
+    "canonical_name_hi": "केसरीदेवसिंह झाला",
+    "gender": "M",
+    "dob_year": 1982,
+    "photo_url": "/photos/rs-kesridevsinh-jhala.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-babubhai-desai",
+    "canonical_name_en": "Babubhai Desai",
+    "canonical_name_gu": "બાબુભાઈ દેસાઈ",
+    "canonical_name_hi": "बाबूभाई देसाई",
+    "gender": "M",
+    "dob_year": 1957,
+    "photo_url": "/photos/rs-babubhai-desai.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-rajesh-shukla",
+    "canonical_name_en": "Rajesh Shukla",
+    "canonical_name_gu": "રાજેશ શુક્લ",
+    "canonical_name_hi": "राजेश शुक्ल",
+    "gender": "M",
+    "dob_year": 1966,
+    "photo_url": "/photos/rs-rajesh-shukla.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-mukesh-rathwa",
+    "canonical_name_en": "Mukesh Rathwa",
+    "canonical_name_gu": "મુકેશ રાઠવા",
+    "canonical_name_hi": "मुकेश राठवा",
+    "gender": "M",
+    "dob_year": 1971,
+    "photo_url": "/photos/rs-mukesh-rathwa.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
+  },
+  {
+    "person_id": "p-rs-mansingh-parmar",
+    "canonical_name_en": "Mansingh Parmar",
+    "canonical_name_gu": "માનસિંહ પરમાર",
+    "canonical_name_hi": "मानसिंह परमार",
+    "gender": "M",
+    "dob_year": 1964,
+    "photo_url": "/photos/rs-mansingh-parmar.jpg",
+    "photo_source_id": "src-rajyasabha-nic",
+    "is_active": true
   }
 ]

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-11-24T17:33:08.573Z",
+  "timestamp": "2026-12-01T06:09:19.585Z",
   "metrics": {
-    "total_sources": 24,
-    "total_politicians_indexed": 323,
+    "total_sources": 27,
+    "total_politicians_indexed": 348,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
     "total_districts": 34,
@@ -21,12 +21,12 @@
     "total_sarpanchs": 5,
     "total_legal_cases_tracked": 26,
     "total_achievements_verified": 10,
-    "affidavits_parsed": 323
+    "affidavits_parsed": 352
   },
   "checks": [
     {
       "name": "Principle 1: Source Schema & Taxonomy Validation",
-      "total_sources": 24,
+      "total_sources": 27,
       "valid": true,
       "failures": 0
     },

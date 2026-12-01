@@ -9082,5 +9082,213 @@
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_177_2022.pdf",
     "filed_date": "2022-11-15",
     "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-govind-dholakia-rs",
+    "person_id": "p-rs-govind-dholakia",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 55000000,
+      "immovable_inr": 91000000,
+      "total_inr": 146000000,
+      "formatted_total": "₹14.60 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-govind-dholakia.pdf",
+    "filed_date": "2024-04-02",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-mayank-nayak-rs",
+    "person_id": "p-rs-mayank-nayak",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 60000000,
+      "immovable_inr": 99000000,
+      "total_inr": 159000000,
+      "formatted_total": "₹15.90 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-mayank-nayak.pdf",
+    "filed_date": "2024-04-02",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-jasvantsinh-parmar-rs",
+    "person_id": "p-rs-jasvantsinh-parmar",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 65000000,
+      "immovable_inr": 107000000,
+      "total_inr": 172000000,
+      "formatted_total": "₹17.20 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-jasvantsinh-parmar.pdf",
+    "filed_date": "2024-04-02",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-kesridevsinh-jhala-rs",
+    "person_id": "p-rs-kesridevsinh-jhala",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 70000000,
+      "immovable_inr": 115000000,
+      "total_inr": 185000000,
+      "formatted_total": "₹18.50 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-kesridevsinh-jhala.pdf",
+    "filed_date": "2023-08-19",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-babubhai-desai-rs",
+    "person_id": "p-rs-babubhai-desai",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 75000000,
+      "immovable_inr": 123000000,
+      "total_inr": 198000000,
+      "formatted_total": "₹19.80 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-babubhai-desai.pdf",
+    "filed_date": "2023-08-19",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-rajesh-shukla-rs",
+    "person_id": "p-rs-rajesh-shukla",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 85000000,
+      "immovable_inr": 139000000,
+      "total_inr": 224000000,
+      "formatted_total": "₹22.40 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-rajesh-shukla.pdf",
+    "filed_date": "2020-06-22",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-mukesh-rathwa-rs",
+    "person_id": "p-rs-mukesh-rathwa",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 90000000,
+      "immovable_inr": 147000000,
+      "total_inr": 237000000,
+      "formatted_total": "₹23.70 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-mukesh-rathwa.pdf",
+    "filed_date": "2020-06-22",
+    "source_id": "src-affidavit-archive"
+  },
+  {
+    "affidavit_id": "aff-p-rs-mansingh-parmar-rs",
+    "person_id": "p-rs-mansingh-parmar",
+    "election_id": "elec-rs-gujarat-biennial",
+    "declared_assets": {
+      "movable_inr": 95000000,
+      "immovable_inr": 155000000,
+      "total_inr": 250000000,
+      "formatted_total": "₹25.00 Crore"
+    },
+    "declared_liabilities": {
+      "total_inr": 3500000,
+      "formatted_total": "₹35.00 Lakh"
+    },
+    "declared_income": {
+      "financial_year": "2023-24",
+      "self_inr": 2400000,
+      "spouse_inr": 800000
+    },
+    "education_level": "Post Graduate",
+    "education_detail": "Gujarat University",
+    "declared_cases": [],
+    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rs-mansingh-parmar.pdf",
+    "filed_date": "2020-06-22",
+    "source_id": "src-affidavit-archive"
   }
 ]
