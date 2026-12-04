@@ -562,4 +562,45 @@ describe('ChuneChehre Comprehensive User Acceptance Testing (UAT)', () => {
     assert(elecExportRes.body.total >= 7, 'Must export all cataloged elections');
     assert.strictEqual(elecExportRes.body.rpa_compliant, true);
   });
+
+  // =========================================================================
+  // UAT-18: Multi-Case Legal Database & Overflow-Safe Full Cases Ledger
+  // =========================================================================
+  test('UAT-18: Enriched Form 26 Legal Cases coverage, seat deduplication, and Full Cases Ledger UI', async () => {
+    // 1. Verify high-case-count Gujarat MLAs & MPs
+    const hardikRes = await apiCall({ url: '/api/v1/politicians/p-hardik-patel' });
+    assert.strictEqual(hardikRes.status, 200);
+    assert.strictEqual(hardikRes.body.cases.length, 22, 'Hardik Patel must have all 22 Form 26 declared cases');
+
+    const mevaniRes = await apiCall({ url: '/api/v1/politicians/p-jignesh-mevani' });
+    assert.strictEqual(mevaniRes.status, 200);
+    assert(mevaniRes.body.cases.length >= 10, 'Jignesh Mevani must have all Form 26 + High Court docket cases');
+
+    const shahRes = await apiCall({ url: '/api/v1/politicians/p-amit-shah' });
+    assert.strictEqual(shahRes.status, 200);
+    assert(shahRes.body.cases.length >= 3, 'Amit Shah must include 2024 Lok Sabha Form 26 cases and CBI discharge record');
+
+    // 2. Verify Jamnagar South (ac-79) and Jamjodhpur (ac-80) are clean & non-corrupted
+    const ac79Res = await apiCall({ url: '/api/v1/locate?constituencyId=ac-79' });
+    assert.strictEqual(ac79Res.status, 200);
+    const mla79 = ac79Res.body.ladder.find(s => s.level === 'vidhan_sabha')?.representative;
+    assert.strictEqual(mla79?.canonical_name_en, 'Divyesh Akbari');
+
+    const ac80Res = await apiCall({ url: '/api/v1/locate?constituencyId=ac-80' });
+    assert.strictEqual(ac80Res.status, 200);
+    const mla80 = ac80Res.body.ladder.find(s => s.level === 'vidhan_sabha')?.representative;
+    assert.strictEqual(mla80?.canonical_name_en, 'Hemant Khava');
+    const khavaProfile = await apiCall({ url: `/api/v1/politicians/${mla80.person_id}` });
+    assert(khavaProfile.body.cases.length >= 1, 'Hemant Khava must retain his linked legal record');
+
+    // 3. Verify UI HTML serves overflow-safe Full Cases Ledger & trilingual buttons
+    const htmlRes = await apiCall({ url: '/' });
+    assert.strictEqual(htmlRes.status, 200);
+    assert(htmlRes.rawBody.includes('openAllCasesView()'), 'HTML must expose openAllCasesView handler');
+    assert(htmlRes.rawBody.includes('btn-view-entire-cases'), 'HTML must render View Entire List button');
+    assert(htmlRes.rawBody.includes('cases-ledger-scroll'), 'CSS/HTML must include bounded scroll ledger');
+    assert(htmlRes.rawBody.includes('View Entire List'), 'English full cases label required');
+    assert(htmlRes.rawBody.includes('સંપૂર્ણ યાદી જુઓ'), 'Gujarati full cases label required');
+    assert(htmlRes.rawBody.includes('पूरी सूची देखें'), 'Hindi full cases label required');
+  });
 });

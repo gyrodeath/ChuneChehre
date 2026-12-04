@@ -6,6 +6,9 @@ export function getProfileClientScript() {
   return `
     let activeCorrectionTarget = { table: 'person', id: 'general-feedback' };
     let lastFocusedBeforeModal = null;
+    let activeProfileCases = [];
+    let activeCasesFilter = 'all';
+    let activeCasesQuery = '';
 
     function openTargetCorrection(table, id) {
       activeCorrectionTarget = { table: table || 'person', id: id || 'general-feedback' };
@@ -56,9 +59,9 @@ export function getProfileClientScript() {
       return html;
     }
 
-    function renderSourcePopover(src, fallbackUrl, dict) {
+    function renderSourcePopover(src, overrideUrl, dict) {
       const sName = (src && (src.name || src.title)) || (dict.official_record || 'Official Record');
-      const sUrl = (src && src.url) || fallbackUrl || '#';
+      const sUrl = overrideUrl || (src && src.url) || '#';
       const sDate = (src && src.retrieval_date) || '2026-11-20';
       const sConf = (src && src.confidence_tag) || (dict.official_record || 'Official Record');
       return '<div class="source-pop-wrap">' +
@@ -129,11 +132,97 @@ export function getProfileClientScript() {
       });
     }
 
+    function renderSingleCaseCard(c, dict) {
+      const meta = getLegalStatusMeta(c.current_status);
+      const stLower = String(c.current_status || '').toLowerCase();
+      const isRes = ['acquitted', 'discharged', 'quashed', 'closed'].includes(stLower);
+      const statusLabel = isRes
+        ? dict.acquitted_closed
+        : (stLower === 'convicted' ? (dict.convicted_label || 'Convicted') : dict.pending_trial);
+      return '<div class="sub-card">' +
+        '<div class="sub-card-head">' +
+          '<strong>' + escapeHtml(dict.court_ref) + escapeHtml(c.case_ref) + '</strong>' +
+          '<span class="legal-chip ' + meta.cls + '">' + svgIcon(meta.icon, 14) + ' <span>' + escapeHtml(statusLabel) + ' (' + escapeHtml(c.current_status) + ')</span></span>' +
+        '</div>' +
+        renderLegalTaxonomyBar(c.current_status, dict) +
+        '<p style="font-size:0.875rem; margin:8px 0; color:var(--text-secondary);">' + escapeHtml(c.offence_description) + '</p>' +
+        '<div class="rep-meta">' + escapeHtml(dict.court_label) + escapeHtml(c.court) + ' · ' + escapeHtml(dict.court_review) + '</div>' +
+        '<div style="margin-top:8px;">' + renderSourcePopover(c.source, c.source_url || null, dict) + '</div>' +
+      '</div>';
+    }
+
+    function getCaseCategory(c) {
+      const st = String(c.current_status || '').toLowerCase();
+      if (['acquitted', 'discharged', 'quashed', 'closed'].includes(st)) return 'resolved';
+      if (st === 'convicted') return 'convicted';
+      return 'pending';
+    }
+
+    function renderAllCasesLedger() {
+      const listEl = document.getElementById('all-cases-ledger-list');
+      if (!listEl) return;
+      const dict = I18N[currentLang];
+      const q = activeCasesQuery.trim().toLowerCase();
+      const filtered = activeProfileCases.filter(c => {
+        if (activeCasesFilter !== 'all' && getCaseCategory(c) !== activeCasesFilter) return false;
+        if (q) {
+          const hay = (String(c.case_ref || '') + ' ' + String(c.court || '') + ' ' + String(c.offence_description || '') + ' ' + String(c.current_status || '')).toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      const countBadge = document.getElementById('cases-ledger-match-count');
+      if (countBadge) {
+        countBadge.textContent = filtered.length + ' / ' + activeProfileCases.length;
+      }
+      if (!filtered.length) {
+        listEl.innerHTML = '<div class="empty-state">' + escapeHtml(dict.no_results_found || 'No matching cases.') + '</div>';
+        return;
+      }
+      let html = '';
+      filtered.forEach(c => { html += renderSingleCaseCard(c, dict); });
+      listEl.innerHTML = html;
+    }
+
+    function setCasesFilter(filterType) {
+      activeCasesFilter = filterType || 'all';
+      const modal = document.getElementById('modal-profile');
+      if (modal) {
+        modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-cfilter') === activeCasesFilter);
+        });
+      }
+      renderAllCasesLedger();
+    }
+
+    function onCasesSearchInput(val) {
+      activeCasesQuery = val || '';
+      renderAllCasesLedger();
+    }
+
+    function openAllCasesView() {
+      activeCasesFilter = 'all';
+      activeCasesQuery = '';
+      const searchEl = document.getElementById('cases-ledger-search');
+      if (searchEl) searchEl.value = '';
+      const modal = document.getElementById('modal-profile');
+      if (modal) {
+        modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
+          btn.classList.toggle('active', btn.getAttribute('data-cfilter') === 'all');
+        });
+      }
+      switchProfileTab('all-cases');
+      renderAllCasesLedger();
+      const body = modal ? modal.querySelector('.dialog-body') : null;
+      if (body) body.scrollTop = 0;
+    }
+
     function switchProfileTab(tabName) {
       const modal = document.getElementById('modal-profile');
       if (!modal) return;
+      const highlightTab = tabName === 'all-cases' ? 'record' : tabName;
       modal.querySelectorAll('.profile-tab-btn').forEach(btn => {
-        const active = btn.getAttribute('data-ptab') === tabName;
+        const active = btn.getAttribute('data-ptab') === highlightTab;
         btn.classList.toggle('active', active);
         btn.setAttribute('aria-selected', active ? 'true' : 'false');
       });
@@ -268,26 +357,84 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
         affHtml = '<div class="empty-state">' + escapeHtml(dict.badge_pending) + '</div>';
       }
 
-      // 3. Cases & Achievements Equal-Weight Panels
+      // 3. Cases & Achievements Equal-Weight Panels (Overflow-Safe Summary + Full Ledger View)
+      const allCasesList = Array.isArray(data.cases) ? data.cases : [];
+      activeProfileCases = allCasesList;
+      activeCasesFilter = 'all';
+      activeCasesQuery = '';
+
+      let resCasesCount = 0;
+      let convCasesCount = 0;
+      let pendCasesCount = 0;
+      allCasesList.forEach(c => {
+        const cat = getCaseCategory(c);
+        if (cat === 'resolved') resCasesCount++;
+        else if (cat === 'convicted') convCasesCount++;
+        else pendCasesCount++;
+      });
+
       let casesHtml = '';
-      if (data.cases && data.cases.length) {
-        data.cases.forEach(c => {
-          const meta = getLegalStatusMeta(c.current_status);
-          const isRes = ['acquitted', 'discharged', 'quashed', 'closed'].includes(String(c.current_status || '').toLowerCase());
-          const statusLabel = isRes ? dict.acquitted_closed : (String(c.current_status).toLowerCase() === 'convicted' ? (dict.convicted_label || 'Convicted') : dict.pending_trial);
-          casesHtml += '<div class="sub-card">' +
-            '<div class="sub-card-head">' +
-              '<strong>' + escapeHtml(dict.court_ref) + escapeHtml(c.case_ref) + '</strong>' +
-              '<span class="legal-chip ' + meta.cls + '">' + svgIcon(meta.icon, 14) + ' <span>' + escapeHtml(statusLabel) + ' (' + escapeHtml(c.current_status) + ')</span></span>' +
-            '</div>' +
-            renderLegalTaxonomyBar(c.current_status, dict) +
-            '<p style="font-size:0.875rem; margin:8px 0; color:var(--text-secondary);">' + escapeHtml(c.offence_description) + '</p>' +
-            '<div class="rep-meta">' + escapeHtml(dict.court_label) + escapeHtml(c.court) + ' · ' + escapeHtml(dict.court_review) + '</div>' +
-            '<div style="margin-top:8px;">' + renderSourcePopover(c.source, null, dict) + '</div>' +
-          '</div>';
+      if (allCasesList.length) {
+        let statsHtml = '<div class="cases-summary-bar">' +
+          '<span class="case-stat-pill">' + escapeHtml(dict.cases_total_lbl || 'Total') + ': <strong>' + allCasesList.length + '</strong></span>' +
+          (pendCasesCount ? '<span class="case-stat-pill is-pending">' + escapeHtml(dict.cases_pending_lbl || 'Pending') + ': <strong>' + pendCasesCount + '</strong></span>' : '') +
+          (convCasesCount ? '<span class="case-stat-pill is-convicted">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted') + ': <strong>' + convCasesCount + '</strong></span>' : '') +
+          (resCasesCount ? '<span class="case-stat-pill is-resolved">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved') + ': <strong>' + resCasesCount + '</strong></span>' : '') +
+          (allCasesList.length > 2 ? '<button type="button" class="btn-view-all-inline" onclick="openAllCasesView()">' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ') &rarr;</button>' : '') +
+        '</div>';
+
+        const previewSlice = allCasesList.slice(0, 2);
+        let previewHtml = '<div class="cases-preview-wrap">';
+        previewSlice.forEach(c => {
+          previewHtml += renderSingleCaseCard(c, dict);
         });
+        previewHtml += '</div>';
+
+        let viewAllHtml = '';
+        if (allCasesList.length > 2) {
+          viewAllHtml = '<div class="cases-preview-footer">' +
+            '<p class="rep-meta" style="margin:0;">' + escapeHtml(dict.showing_preview_note || 'Showing the first 2 records inline. Open the entire list to view all records without overflow.') + '</p>' +
+            '<button type="button" class="btn-view-all-cases" id="btn-view-entire-cases" onclick="openAllCasesView()">' +
+              svgIcon('scales', 16) +
+              '<span>' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ')</span>' +
+              svgIcon('arrowRight', 15) +
+            '</button>' +
+          '</div>';
+        }
+        casesHtml = statsHtml + previewHtml + viewAllHtml;
       } else {
-        casesHtml = '<div class="sub-card"><p class="rep-meta">' + escapeHtml(dict.no_cases_declared) + '</p></div>';
+        const firstAff = (data.affidavits && data.affidavits[0]) || null;
+        const zeroSourceHtml = firstAff
+          ? '<div style="margin-top:8px;">' + renderSourcePopover(firstAff.source, firstAff.adr_url || firstAff.affidavit_url || null, dict) + '</div>'
+          : '';
+        casesHtml = '<div class="sub-card">' +
+          '<div class="sub-card-head"><strong>' + escapeHtml(dict.cases_total_lbl || 'Total') + ': 0</strong>' +
+          '<span class="tier-badge badge-verified">' + svgIcon('shieldCheck', 14) + ' <span>' + escapeHtml(dict.official_record) + '</span></span></div>' +
+          '<p class="rep-meta" style="margin-top:6px;">' + escapeHtml(firstAff ? (dict.zero_cases_verified_note || dict.no_cases_declared) : dict.no_cases_declared) + '</p>' +
+          zeroSourceHtml +
+        '</div>';
+      }
+
+      let allCasesPanelHtml = '';
+      if (allCasesList.length) {
+        allCasesPanelHtml =
+          '<div class="cases-ledger-header">' +
+            '<button type="button" class="btn-secondary" style="font-size:0.84rem;" onclick="switchProfileTab(\\'record\\')">&#8592; <span>' + escapeHtml(dict.back_to_summary || 'Back to Cases & Work') + '</span></button>' +
+            '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
+              '<h3 style="margin:0;font-size:1rem;">' + escapeHtml(dict.cases_title) + '</h3>' +
+              '<span class="case-stat-pill" id="cases-ledger-match-count">' + allCasesList.length + ' / ' + allCasesList.length + '</span>' +
+            '</div>' +
+          '</div>' +
+          '<div class="cases-ledger-toolbar">' +
+            '<div class="cases-filter-row" role="group" aria-label="Filter cases by status">' +
+              '<button type="button" class="cases-filter-chip active" data-cfilter="all" onclick="setCasesFilter(\\'all\\')">' + escapeHtml(dict.filter_all_cases || 'All') + ' (' + allCasesList.length + ')</button>' +
+              (pendCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="pending" onclick="setCasesFilter(\\'pending\\')">' + escapeHtml(dict.cases_pending_lbl || 'Pending / Trial') + ' (' + pendCasesCount + ')</button>' : '') +
+              (convCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="convicted" onclick="setCasesFilter(\\'convicted\\')">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted (Appeal)') + ' (' + convCasesCount + ')</button>' : '') +
+              (resCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="resolved" onclick="setCasesFilter(\\'resolved\\')">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved / Acquitted') + ' (' + resCasesCount + ')</button>' : '') +
+            '</div>' +
+            '<input type="search" id="cases-ledger-search" class="cases-search-input" placeholder="' + escapeHtml(dict.filter_cases_placeholder || 'Filter by case ref, court, or IPC section...') + '" oninput="onCasesSearchInput(this.value)" aria-label="Filter legal cases">' +
+          '</div>' +
+          '<div id="all-cases-ledger-list" class="cases-ledger-scroll"></div>';
       }
 
       let achHtml = '';
@@ -394,7 +541,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
               '<div class="rep-meta" style="margin-top:4px;font-weight:600;color:var(--text-secondary);">' + escapeHtml(officeStr) + ' · ' + escapeHtml(partyStr) + ' · ' + escapeHtml(constName) + '</div>' +
             '</div>' +
           '</div>' +
-          '<div style="display:flex;gap:8px;align-items:center;">' +
+          '<div class="dialog-header-actions">' +
             '<button type="button" class="btn-secondary" style="font-size:0.8rem;" onclick="openTargetCorrection(\\'person\\', \\'' + escapeHtml(p.person_id) + '\\')">' + svgIcon('alertCircle', 15) + ' <span>' + escapeHtml(dict.report_btn_short || 'Correction') + '</span></button>' +
             '<button type="button" class="icon-close-btn" onclick="closeProfileModal()" aria-label="' + escapeHtml(dict.close_btn) + '">' + svgIcon('xMark', 18) + '</button>' +
           '</div>' +
@@ -412,6 +559,9 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
               '<div class="record-col"><h3>' + svgIcon('scales', 17) + ' <span>' + escapeHtml(dict.cases_title) + '</span></h3>' + casesHtml + '</div>' +
               '<div class="record-col"><h3>' + svgIcon('award', 17) + ' <span>' + escapeHtml(dict.achievements_title) + '</span></h3>' + achHtml + '</div>' +
             '</div>' +
+          '</section>' +
+          '<section class="profile-panel" data-ppanel="all-cases" style="display:none;">' +
+            allCasesPanelHtml +
           '</section>' +
           '<section class="profile-panel" data-ppanel="affidavits" style="display:none;">' +
             '<h3 class="panel-heading">' + escapeHtml(dict.affidavits_title) + '</h3>' + affHtml +

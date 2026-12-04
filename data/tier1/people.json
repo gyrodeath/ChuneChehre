@@ -110,17 +110,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-mavji-desai",
-    "canonical_name_en": "Mavjibhai Desai",
-    "canonical_name_gu": "માવજીભાઈ દેસાઈ",
-    "canonical_name_hi": "मावजीभाई देसाई",
-    "gender": "M",
-    "dob_year": 1968,
-    "photo_url": "/photos/mavji_desai.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-amit-shah",
     "canonical_name_en": "Amit Shah",
     "canonical_name_gu": "અમિત શાહ",
@@ -260,17 +249,6 @@
     "gender": "M",
     "dob_year": 1986,
     "photo_url": "/photos/mla_21.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-mla-22",
-    "canonical_name_en": "Rushikesh Patel",
-    "canonical_name_gu": "ઋષિકેશ પટેલ",
-    "canonical_name_hi": "ऋषिकेश पटेल",
-    "gender": "M",
-    "dob_year": 1987,
-    "photo_url": "/photos/mla_22.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -583,17 +561,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-imran-khedawala",
-    "canonical_name_en": "Imran Khedavala",
-    "canonical_name_gu": "ઇમરાન ખેડાવાલા",
-    "canonical_name_hi": "इमरान खेड़ावाला",
-    "gender": "M",
-    "dob_year": 1968,
-    "photo_url": "/photos/imran_khedawala.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-mla-53",
     "canonical_name_en": "Amul Bhatt",
     "canonical_name_gu": "અમુલ ભટ્ટ",
@@ -601,17 +568,6 @@
     "gender": "M",
     "dob_year": 1968,
     "photo_url": "/photos/mla_53.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-shailesh-parmar",
-    "canonical_name_en": "Shailesh Parmar",
-    "canonical_name_gu": "શૈલેષ પરમાર",
-    "canonical_name_hi": "शैलेश परमार",
-    "gender": "M",
-    "dob_year": 1969,
-    "photo_url": "/photos/shailesh_parmar.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -722,17 +678,6 @@
     "gender": "M",
     "dob_year": 1979,
     "photo_url": "/photos/mla_64.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-kanti-amrutiya",
-    "canonical_name_en": "Kantilal Amrutiya",
-    "canonical_name_gu": "કાંતિલાલ અમૃતિયા",
-    "canonical_name_hi": "कांतिलाल अमृतिया",
-    "gender": "M",
-    "dob_year": 1962,
-    "photo_url": "/photos/kanti_amrutiya.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -881,23 +826,12 @@
   },
   {
     "person_id": "p-hemant-khava",
-    "canonical_name_en": "Divyesh Akbari",
-    "canonical_name_gu": "દિવ્યેશ અકબરી",
-    "canonical_name_hi": "दिव्येश अकबरी",
-    "gender": "M",
-    "dob_year": 1978,
-    "photo_url": "/photos/hemant_khava.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-mla-80",
     "canonical_name_en": "Hemant Khava",
     "canonical_name_gu": "હેમંત ખવા",
     "canonical_name_hi": "हेमंत खवा",
     "gender": "M",
-    "dob_year": 1970,
-    "photo_url": "/photos/mla_80.jpg",
+    "dob_year": 1978,
+    "photo_url": "/photos/hemant_khava.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -920,17 +854,6 @@
     "gender": "M",
     "dob_year": 1972,
     "photo_url": "/photos/mla_82.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-arjun-modhwadia",
-    "canonical_name_en": "Arjun Modhwadia",
-    "canonical_name_gu": "અર્જુન મોઢવાડિયા",
-    "canonical_name_hi": "अर्जुन मोढवाडिया",
-    "gender": "M",
-    "dob_year": 1957,
-    "photo_url": "/photos/arjun_modhwadia.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1111,17 +1034,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-sudhir-vaghani",
-    "canonical_name_en": "Sudhir Vaghani",
-    "canonical_name_gu": "સુધીર વાઘાણી",
-    "canonical_name_hi": "सुधीर वाघाणी",
-    "gender": "M",
-    "dob_year": 1979,
-    "photo_url": "/photos/sudhir_vaghani.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-mla-102",
     "canonical_name_en": "Bhikhabhai Baraiya",
     "canonical_name_gu": "ભીખાભાઈ બારૈયા",
@@ -1129,17 +1041,6 @@
     "gender": "M",
     "dob_year": 1967,
     "photo_url": "/photos/mla_102.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-purshottam-solanki",
-    "canonical_name_en": "Parshottambhai Solanki",
-    "canonical_name_gu": "પરષોત્તમભાઈ સોલંકી",
-    "canonical_name_hi": "पुरुषोत्तमभाई सोलंकी",
-    "gender": "M",
-    "dob_year": 1961,
-    "photo_url": "/photos/purshottam_solanki.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1173,17 +1074,6 @@
     "gender": "M",
     "dob_year": 1971,
     "photo_url": "/photos/mla_106.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-mla-107",
-    "canonical_name_en": "Umeshbhai Makwana",
-    "canonical_name_gu": "ઉમેશભાઈ મકવાણા",
-    "canonical_name_hi": "उमेशभाई मकवाणा",
-    "gender": "M",
-    "dob_year": 1972,
-    "photo_url": "/photos/mla_107.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -1793,17 +1683,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-mla-165",
-    "canonical_name_en": "Harsh Sanghavi",
-    "canonical_name_gu": "હર્ષ સંઘવી",
-    "canonical_name_hi": "हर्ष संघवी",
-    "gender": "M",
-    "dob_year": 1980,
-    "photo_url": "/photos/mla_165.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-mla-166",
     "canonical_name_en": "Vinod Moradiya",
     "canonical_name_gu": "વિનોદ મોરડિયા",
@@ -1925,17 +1804,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-anant-patel",
-    "canonical_name_en": "Anant Patel",
-    "canonical_name_gu": "અનંત પટેલ",
-    "canonical_name_hi": "अनंत पटेल",
-    "gender": "M",
-    "dob_year": 1980,
-    "photo_url": "/photos/anant_patel.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-mla-178",
     "canonical_name_en": "Arvind Patel",
     "canonical_name_gu": "અરવિંદ પટેલ",
@@ -1954,17 +1822,6 @@
     "gender": "M",
     "dob_year": 1969,
     "photo_url": "/photos/mla_179.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-mla-180",
-    "canonical_name_en": "Kanubhai Desai",
-    "canonical_name_gu": "કનુભાઈ દેસાઈ",
-    "canonical_name_hi": "कनुभाई देसाई",
-    "gender": "M",
-    "dob_year": 1970,
-    "photo_url": "/photos/mla_180.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },
@@ -3613,72 +3470,6 @@
     "is_active": true
   },
   {
-    "person_id": "p-pradhyumansinh-jadeja",
-    "canonical_name_en": "Pradhyumansinh Jadeja",
-    "canonical_name_gu": "પ્રદ્યુમનસિંહ જાડેજા",
-    "canonical_name_hi": "प्रद्युम्नसिंह जडेजा",
-    "gender": "M",
-    "dob_year": 1960,
-    "photo_url": "/photos/pradhyumansinh-jadeja.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-aniruddha-dave",
-    "canonical_name_en": "Aniruddha Dave",
-    "canonical_name_gu": "અનિરુદ્ધ દવે",
-    "canonical_name_hi": "अनिरुद्ध दवे",
-    "gender": "M",
-    "dob_year": 1968,
-    "photo_url": "/photos/aniruddha-dave.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-keshubhai-patel",
-    "canonical_name_en": "Keshubhai Patel",
-    "canonical_name_gu": "કેશુભાઈ શિવદાસ પટેલ",
-    "canonical_name_hi": "केशुभाई शिवदास पटेल",
-    "gender": "M",
-    "dob_year": 1962,
-    "photo_url": "/photos/keshubhai-patel.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-trikam-chhanga",
-    "canonical_name_en": "Trikam Chhanga",
-    "canonical_name_gu": "ત્રિકમ છાંગા",
-    "canonical_name_hi": "त्रिकम छांगा",
-    "gender": "M",
-    "dob_year": 1965,
-    "photo_url": "/photos/trikam-chhanga.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-malti-maheshwari",
-    "canonical_name_en": "Malti Maheshwari",
-    "canonical_name_gu": "માલતી મહેશ્વરી",
-    "canonical_name_hi": "मालती माहेश्वरी",
-    "gender": "F",
-    "dob_year": 1988,
-    "photo_url": "/photos/malti-maheshwari.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-virendrasinh-jadeja",
-    "canonical_name_en": "Virendrasinh Jadeja",
-    "canonical_name_gu": "વીરેન્દ્રસિંહ જાડેજા",
-    "canonical_name_hi": "वीरेन्द्रसिंह जडेजा",
-    "gender": "M",
-    "dob_year": 1966,
-    "photo_url": "/photos/virendrasinh-jadeja.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
     "person_id": "p-swarupji-thakor",
     "canonical_name_en": "Swarupji Thakor",
     "canonical_name_gu": "સ્વરૂપજી ઠાકોર",
@@ -3686,72 +3477,6 @@
     "gender": "M",
     "dob_year": 1974,
     "photo_url": "/photos/swarupji-thakor.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-shankarbhai-chaudhary",
-    "canonical_name_en": "Shankarbhai Chaudhary",
-    "canonical_name_gu": "શંકરભાઈ ચૌધરી",
-    "canonical_name_hi": "शंकरभाई चौधरी",
-    "gender": "M",
-    "dob_year": 1970,
-    "photo_url": "/photos/shankarbhai-chaudhary.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-kantibhai-kharadi",
-    "canonical_name_en": "Kantibhai Kharadi",
-    "canonical_name_gu": "કાંતિભાઈ ખરાડી",
-    "canonical_name_hi": "कांतिभाई खराड़ी",
-    "gender": "M",
-    "dob_year": 1969,
-    "photo_url": "/photos/kantibhai-kharadi.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-aniket-thaker",
-    "canonical_name_en": "Aniket Thakar",
-    "canonical_name_gu": "અનિકેત ઠાકર",
-    "canonical_name_hi": "अनिकेत ठाकर",
-    "gender": "M",
-    "dob_year": 1978,
-    "photo_url": "/photos/aniket-thaker.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-pravin-mali",
-    "canonical_name_en": "Pravin Mali",
-    "canonical_name_gu": "પ્રવીણ માળી",
-    "canonical_name_hi": "प्रवीण माली",
-    "gender": "M",
-    "dob_year": 1984,
-    "photo_url": "/photos/pravin-mali.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-keshaji-chauhan",
-    "canonical_name_en": "Keshaji Chauhan",
-    "canonical_name_gu": "કેશાજી ચૌહાણ",
-    "canonical_name_hi": "केशाजी चौहान",
-    "gender": "M",
-    "dob_year": 1961,
-    "photo_url": "/photos/keshaji-chauhan.jpg",
-    "photo_source_id": "src-gla-official",
-    "is_active": true
-  },
-  {
-    "person_id": "p-amrutji-thakor",
-    "canonical_name_en": "Amrutbhai Thakor",
-    "canonical_name_gu": "અમૃતભાઈ ઠાકોર",
-    "canonical_name_hi": "अमृतभाई ठाकोर",
-    "gender": "M",
-    "dob_year": 1972,
-    "photo_url": "/photos/amrutji-thakor.jpg",
     "photo_source_id": "src-gla-official",
     "is_active": true
   },

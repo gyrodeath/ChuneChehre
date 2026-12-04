@@ -59,15 +59,70 @@
         "description": "Case registered regarding public political statements. Gauhati High Court quashed the proceeding and censured misuse of criminal process by police authorities."
       },
       {
-        "case_ref": "CC/189/2018",
-        "court": "Court of Metropolitan Magistrate 2, Ahmedabad",
+        "case_ref": "PRC/900/2022 · FIR: 81/2022, Barpeta Road PS, Assam",
+        "court": "Additional Chief Judicial Magistrate Court, Barpeta, Assam",
+        "status": "chargesheet",
+        "description": "IPC Sections: 294, 323, 353, 354. Alleged assault on public servant during custody transfer in Barpeta; Gauhati High Court granted bail and censored police filing."
+      },
+      {
+        "case_ref": "FIR: 183/2022, Kokrajhar PS, Assam",
+        "court": "Chief Judicial Magistrate Court, Kokrajhar, Assam",
+        "status": "fir",
+        "description": "IPC Sections: 120B, 153A, 295A, 504, 505(1)(b), 505(1)(c), 505(2). Other Acts: Section 66 IT Act. Social media statement complaint registered in Kokrajhar; regular bail granted."
+      },
+      {
+        "case_ref": "Criminal Case No. 795/18 · FIR: 212/2018, Chitradurga Town PS, Karnataka",
+        "court": "Chief Additional Civil Judge & JMFC Court, Chitradurga",
+        "status": "chargesheet",
+        "description": "IPC Sections: 153, 188, 117, 34. Election campaign public speech complaint under IPC 153 and 188."
+      },
+      {
+        "case_ref": "Criminal Case No. 132/19 · FIR: 127/2018, Chikkamagaluru Town PS, Karnataka",
+        "court": "Senior Civil Judge & CJM Court, Chikkamagaluru",
+        "status": "chargesheet",
+        "description": "IPC Sections: 143, 147, 341. Other Acts: Sections 37, 109 Karnataka Police Act. Public protest march in Chikkamagaluru; Karnataka High Court stayed proceedings in CRL.P. 1940/19. Appeal/petition filed: Karnataka High Court CRL.P. 1940/19 stay order."
+      },
+      {
+        "case_ref": "FIR: 2/2018, Vishrambaug PS, Pune",
+        "court": "Pune Court, Maharashtra",
+        "status": "fir",
+        "description": "IPC Sections: 153A, 505, 117. Public address event complaint filed at Vishrambaug Police Station, Pune."
+      },
+      {
+        "case_ref": "FIR: 94/2018, Sector-21 PS, Gandhinagar",
+        "court": "Gandhinagar Court",
+        "status": "fir",
+        "description": "IPC Sections: 452, 504, 192, 114. Complaint relating to protest assembly in Sector-21 Gandhinagar."
+      },
+      {
+        "case_ref": "Criminal Case No. 14899/17 · FIR: 08/2017, Ahmedabad Railway PS",
+        "court": "Metropolitan Magistrate Court No. 21, Ahmedabad",
         "status": "trial",
-        "description": "Demonstration at Ahmedabad railway platform over sanitation worker regularization demands under IPC Sections 143, 188. Matter pending trial, regular bail granted."
+        "description": "IPC Sections: 143, 147, 149, 332, 120B. Other Acts: Section 153 Railway Act. Railway track protest demanding land rights under Agricultural Land Ceiling Act. Charges framed on 18 Feb 2021."
+      },
+      {
+        "case_ref": "Criminal Case No. 49855/17 · FIR: 89/2016, Navrangpura PS, Ahmedabad",
+        "court": "Metropolitan Magistrate Court No. 21, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 146, 147, 294, 332, 341, 186, 188, 427. Other Acts: Sections 3, 7 Damage to Public Property Act. 2016 Gujarat University area demonstration over student & Dalit rights. Charges framed on 03 Feb 2021."
+      },
+      {
+        "case_ref": "Criminal Case No. 4742/17",
+        "court": "Metropolitan Magistrate Court No. 21, Ahmedabad",
+        "status": "convicted",
+        "description": "IPC Sections: 143, 149. Other Acts: Sections 110, 117, 135(1) Gujarat Police Act. Unlawful assembly protest without prior police permit. Trial court order dated 16 Sep 2022: 6 months imprisonment & Rs. 700 fine (Sentence suspended on appeal). Appeal/petition filed: Criminal Appeal No. 369/2022 pending before City Sessions Court, Ahmedabad."
+      },
+      {
+        "case_ref": "Criminal Case No. 991/18",
+        "court": "Additional Chief Judicial Magistrate Court, Mahesana",
+        "status": "convicted",
+        "description": "IPC Sections: 143. Unpermitted Azadi rally protest in Mahesana (2017). Trial court order dated 05 May 2022: 3 months imprisonment & Rs. 1,000 fine. Appeal/petition filed: Criminal Appeal 166/2022 & 319/2022 before Sessions Court, Mahesana."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/JigneshMevani_2022.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5931"
   },
   {
     "affidavit_id": "aff-gt-2024",
@@ -89,10 +144,18 @@
     },
     "education_level": "Senior Secondary (12th Standard)",
     "education_detail": "Gujarat Secondary and Higher Secondary Education Board",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CR.MA No. 22922/2016 · FIR: 67/2016, Bhabhar PS",
+        "court": "High Court of Gujarat, Ahmedabad",
+        "status": "chargesheet",
+        "description": "IPC Sections: 306, 506(2), 114. 2016 abetment and intimidation FIR; quashing/misc application pending before Gujarat High Court."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/GenibenThakor_2024.pdf",
     "filed_date": "2024-04-18",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=3453"
   },
   {
     "affidavit_id": "aff-as-2024",
@@ -121,11 +184,30 @@
         "court": "Special CBI Court, Mumbai",
         "status": "discharged",
         "description": "Special CBI Court discharged the person on December 30, 2014, finding no prima facie case or evidence to proceed to trial."
+      },
+      {
+        "case_ref": "Case No. 34/2019 · FIR: Contai Police Station, West Bengal",
+        "court": "Additional Chief Judicial Magistrate Court, Contai, Purba Medinipur",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 503, 504, 427, 506, 436, 153A. 2019 West Bengal election campaign complaint; Calcutta High Court granted injunction against proceedings. Appeal/petition filed: Calcutta High Court CRM 500/2019 (Sec 482 CrPC) injunction granted."
+      },
+      {
+        "case_ref": "CC.No.C/7741/2018",
+        "court": "8th Metropolitan Magistrate Court, Calcutta",
+        "status": "chargesheet",
+        "description": "IPC Sections: 499, 500. Defamation complaint; application pending regarding summons withdrawal. Appeal/petition filed: Application pending to withdraw summons."
+      },
+      {
+        "case_ref": "Case No. 6547/2015 · FIR: 389, Nayagaon PS, Begusarai, Bihar",
+        "court": "Chief Judicial Magistrate Court, Begusarai",
+        "status": "chargesheet",
+        "description": "IPC Sections: 188. Other Acts: Section 125 Representation of the People Act. 2015 Bihar election campaign speech model code compliance complaint."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/AmitShah_2024.pdf",
     "filed_date": "2024-04-19",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=4427"
   },
   {
     "affidavit_id": "aff-corp-amc-01-1-2021",
@@ -1054,11 +1136,18 @@
         "court": "Chief Judicial Magistrate Court, Surat",
         "status": "closed",
         "description": "Case registered during youth wing public demonstration protesting textile duty hike under IPC 188. State Government withdrew case under CrPC Section 321 public interest order and magistrate formally closed file."
+      },
+      {
+        "case_ref": "FIR No. 145/2011, Parliament Street PS, New Delhi",
+        "court": "Patiala House Court, New Delhi",
+        "status": "convicted",
+        "description": "IPC Sections: 188. 2011 Delhi demonstration prohibitory order violation under IPC 188. Trial court order dated 2011: Fine / punishment as per summary magistrate disposal declared in Form 26."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-harsh-sanghavi.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5423"
   },
   {
     "affidavit_id": "aff-kanubhai-desai-2022",
@@ -1113,11 +1202,18 @@
         "court": "Visnagar Sessions Court / Gujarat High Court",
         "status": "acquitted",
         "description": "Crowd gathering dispute during public meeting in Visnagar during 2015 reservation agitation. High Court of Gujarat acquitted the representative in 2019."
+      },
+      {
+        "case_ref": "Criminal Case No. 7962/2018",
+        "court": "2nd Additional Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "chargesheet",
+        "description": "Other Acts: Section 137 Companies Act 2013. Statutory corporate filing compliance proceeding under Companies Act Sec 137."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-rushikesh-patel.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5963"
   },
   {
     "affidavit_id": "aff-amit-chavda-2022",
@@ -1175,6 +1271,54 @@
     "education_detail": "Hemchandracharya North Gujarat University, Patan",
     "declared_cases": [
       {
+        "case_ref": "FIR: I-106/2019, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 354A(1)(4), 506(2). Other Acts: Sections 67A, 67C IT Act 2008. Complaint declared in Form 26 affidavit; pending investigation/court hearing."
+      },
+      {
+        "case_ref": "FIR: 11823004200429/2020, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 188, 120B, 186, 505(1)(B), 114. Pandemic prohibitory order disobedience and public protest complaint."
+      },
+      {
+        "case_ref": "FIR: 11823004210609/2021, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 188, 269. Other Acts: Section 51(B) Disaster Management Act. COVID-19 assembly restriction violation complaint."
+      },
+      {
+        "case_ref": "FIR: 11823004210651/2021, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 323, 504, 506(2), 143, 147, 427, 452, 153A. Other Acts: Section 51(B) Disaster Management Act. Local assembly dispute and trespass complaint in Dediapada."
+      },
+      {
+        "case_ref": "FIR: 11823004210827/2021, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 397, 504, 506(2). Other Acts: Section 135 Gujarat Police Act. Complaint under IPC 397, 504, and 506(2) registered at Dediapada PS."
+      },
+      {
+        "case_ref": "FIR: 11823004220473/2022, Dediapada PS",
+        "court": "Additional Judicial Magistrate Court, Dediapada",
+        "status": "fir",
+        "description": "IPC Sections: 188. Other Acts: Section 131 Gujarat Police Act. Public gathering prohibitory order compliance case."
+      },
+      {
+        "case_ref": "FIR: 11823017201318/2020, Rajpipla PS",
+        "court": "Additional Chief Judicial Magistrate Court, Rajpipla",
+        "status": "fir",
+        "description": "IPC Sections: 323, 504, 506(2), 143, 147, 148, 149. Unlawful assembly and assault allegations in Rajpipla."
+      },
+      {
+        "case_ref": "FIR: 11823014210009/2021, Kevadiya PS",
+        "court": "Garudeshwar Judicial First Class Magistrate Court",
+        "status": "fir",
+        "description": "IPC Sections: 353, 505(1)B, 506(1), 188, 186, 143, 147, 269. Other Acts: Section 51 Disaster Management Act. Protesting Kevadia land acquisition measures without prior permit."
+      },
+      {
         "case_ref": "CR/I-24/2023",
         "court": "District and Sessions Court, Narmada (Rajpipla)",
         "status": "trial",
@@ -1183,7 +1327,8 @@
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-chaitar-vasava.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5183"
   },
   {
     "affidavit_id": "aff-umesh-makwana-2022",
@@ -1206,14 +1351,7 @@
     },
     "education_level": "Graduate - Bachelor of Arts (B.A.)",
     "education_detail": "Gujarat University, Ahmedabad",
-    "declared_cases": [
-      {
-        "case_ref": "CC/78/2021",
-        "court": "Judicial Magistrate First Class, Botad",
-        "status": "trial",
-        "description": "Demonstration demanding drinking water pipeline extension to rural residential colonies under IPC Sections 143 and 186. Matter in trial, bail confirmed."
-      }
-    ],
+    "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-umesh-makwana.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
@@ -1247,19 +1385,26 @@
         "description": "Proceeding under Arms Act and conspiracy charges. Sessions Court acquitted all persons on merit in 2011."
       },
       {
-        "case_ref": "CC/102/2017",
-        "court": "Judicial Magistrate Court, Ranavav (Porbandar)",
+        "case_ref": "2/99 · FIR: Ranavav PS (11 Mar 1994)",
+        "court": "TADA Court",
         "status": "trial",
-        "description": "Case registered regarding polling day confrontation at police station under IPC 143, 186. Regular bail confirmed; trial underway."
+        "description": "IPC Sections: 120B, 114, 109, 201. Other Acts: Arms Act & TADA Act Sec 3, 5. 1994 proceeding; Supreme Court granted stay on 27 Apr 2022. Charges framed on 18 Dec 2021. Appeal/petition filed: Supreme Court Criminal Appeal No. 1084/2021 (Stay granted 27/04/2022)."
+      },
+      {
+        "case_ref": "Faujdari Case No. 15889/09",
+        "court": "Chief Judicial Magistrate Court, Rajkot",
+        "status": "convicted",
+        "description": "IPC Sections: 224, 225A, 114. 2007 custody escape/resistance proceeding. Trial court order dated 20 Apr 2022: 1 year 6 months imprisonment and Rs. 10,000 fine. Appeal/petition filed: Rajkot Sessions Judge Appeal No. 87/2022 pending."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-kandhal-jadeja.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5041"
   },
   {
     "affidavit_id": "aff-mavji-desai-2022",
-    "person_id": "p-mavji-desai",
+    "person_id": "p-mla-9",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 2239210,
@@ -1284,11 +1429,24 @@
         "court": "Additional Chief Judicial Magistrate, Dhanera (Banaskantha)",
         "status": "acquitted",
         "description": "Complaint regarding voter list procedural dispute during agricultural cooperative elections under IPC 420/465. ACJM Court honorably acquitted due to lack of evidence."
+      },
+      {
+        "case_ref": "FIR: 0459/2022, Hiranagri PS, Udaipur, Rajasthan",
+        "court": "Rajasthan High Court (Jodhpur)",
+        "status": "fir",
+        "description": "IPC Sections: 420, 406, 120B. Commercial transaction dispute; quashing petition before Jodhpur High Court. Appeal/petition filed: Jodhpur High Court Criminal Misc. (Pet) No. 6633/2022."
+      },
+      {
+        "case_ref": "Private Complaint No. 54433/2018 & 37161/2019",
+        "court": "Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "chargesheet",
+        "description": "Other Acts: Income Tax Act complaint. Tax compliance private complaints before CMM Ahmedabad."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mavji-desai.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6300"
   },
   {
     "affidavit_id": "aff-cr-patil-2022",
@@ -1533,10 +1691,66 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Summary No. 44/15 · FIR: 63/2013",
+        "court": "Chief Judicial Magistrate Court, Patan",
+        "status": "chargesheet",
+        "description": "IPC Sections: 507, 506(2), 465, 467, 468, 469, 500, 509, 120B, 504, 307, 143, 454, 457, 380, 114, 354A(1)(4), 279, 323, 304. Other Acts: Atrocity Act Sec 3(1)(10) & GP Act Sec 135. Pending criminal proceeding declared in Form 26 affidavit."
+      },
+      {
+        "case_ref": "C.C.No. 3186/13 · FIR: 94/2013",
+        "court": "Chief Judicial Magistrate Court, Patan",
+        "status": "trial",
+        "description": "Pending criminal case from 2013 university campus agitation. Charges framed on 22 Dec 2015."
+      },
+      {
+        "case_ref": "C.C.No. 3232/13 · FIR: 132/2013",
+        "court": "Chief Judicial Magistrate Court, Patan",
+        "status": "trial",
+        "description": "Pending criminal case registered in 2013. Charges framed on 21 Oct 2015."
+      },
+      {
+        "case_ref": "C.Summary No. 51/15 · FIR: 124/2013",
+        "court": "Patan Court",
+        "status": "trial",
+        "description": "Pending proceeding from FIR 124/2013 as declared in Form 26. Charges framed."
+      },
+      {
+        "case_ref": "FIR: 117/2015",
+        "court": "Patan Court",
+        "status": "fir",
+        "description": "Pending FIR 117/2015 declared in 2022 affidavit."
+      },
+      {
+        "case_ref": "C.C.No. 2976/2018",
+        "court": "Patan Court",
+        "status": "chargesheet",
+        "description": "Pending criminal case dated 15/10/2020."
+      },
+      {
+        "case_ref": "C.C.No. 1336/19",
+        "court": "Patan Court",
+        "status": "chargesheet",
+        "description": "Pending criminal case dated 28/09/2022."
+      },
+      {
+        "case_ref": "C.C.No. 3232/2013 (2nd CJM)",
+        "court": "2nd Chief Judicial Magistrate Court, Patan",
+        "status": "trial",
+        "description": "Trial proceeding pending before 2nd Chief Court, Patan. Charges framed."
+      },
+      {
+        "case_ref": "C.C.No. 3185/2013",
+        "court": "2nd Chief Judicial Magistrate Court, Patan",
+        "status": "trial",
+        "description": "Trial proceeding pending before 2nd Chief Judicial Magistrate, Patan. Charges framed."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-18.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5945"
   },
   {
     "affidavit_id": "aff-mla-19-2022",
@@ -1613,32 +1827,6 @@
     "education_detail": "Hemchandracharya North Gujarat University, Patan",
     "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-21.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-22-2022",
-    "person_id": "p-mla-22",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 3274104,
-      "immovable_inr": 5164376,
-      "total_inr": 8438480,
-      "formatted_total": "₹84.38 Lakh"
-    },
-    "declared_liabilities": {
-      "total_inr": 1012617,
-      "formatted_total": "₹10.13 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1233960,
-      "spouse_inr": 740376
-    },
-    "education_level": "Graduate - Bachelor of Arts (B.A.)",
-    "education_detail": "Gujarat University, Ahmedabad",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-22.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
   },
@@ -1741,10 +1929,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "2168/22",
+        "court": "7th Additional Chief Judicial Magistrate Court, Gandhinagar",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 114, 120B. Defamation complaint relating to 2022 public press remarks."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-26.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5190"
   },
   {
     "affidavit_id": "aff-mla-27-2022",
@@ -1897,10 +2093,18 @@
     },
     "education_level": "Graduate - Bachelor of Science (B.Sc.)",
     "education_detail": "MS University, Vadodara",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 11188004200110/2020, Dhansura PS",
+        "court": "Aravalli District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 140, 148, 149, 452, 435, 420, 323, 504, 506(2). Other Acts: Section 135 Gujarat Police Act. 2020 incident registered at Dhansura Police Station."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-32.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6439"
   },
   {
     "affidavit_id": "aff-mla-33-2022",
@@ -1975,10 +2179,48 @@
     },
     "education_level": "Diploma in Engineering",
     "education_detail": "Government Polytechnic, Gandhinagar",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 94/18, Gandhinagar Sector-21 PS",
+        "court": "Gandhinagar Court",
+        "status": "fir",
+        "description": "IPC Sections: 452, 504, 193. House-trespass and intentional insult complaint during public agitation."
+      },
+      {
+        "case_ref": "FIR: 751/18, Palanpur PS",
+        "court": "Banaskantha Court",
+        "status": "fir",
+        "description": "IPC Sections: 504, 506(1). Public speech verbal dispute complaint in Palanpur."
+      },
+      {
+        "case_ref": "FIR: 200/2017, Sola PS",
+        "court": "Ahmedabad Rural Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 341, 188. Unlawful assembly and highway blockade protest near Sola, Ahmedabad."
+      },
+      {
+        "case_ref": "FIR: 90/2015, Kheralu PS",
+        "court": "Kheralu Court",
+        "status": "fir",
+        "description": "IPC Sections: 188. Other Acts: Section 135(3) Bombay Police Act. Unpermitted public rally under IPC 188."
+      },
+      {
+        "case_ref": "FIR: 124/2015, Visnagar PS",
+        "court": "Visnagar Court",
+        "status": "fir",
+        "description": "IPC Sections: 188. Disobedience to public assembly prohibitory notification."
+      },
+      {
+        "case_ref": "FIR: 528/2009, Vastrapur PS",
+        "court": "Ahmedabad City Court",
+        "status": "trial",
+        "description": "IPC Sections: 452, 504, 193, 114. 2009 complaint in Vastrapur Police Station; charges framed in 2018. Charges framed on 08 Oct 2018."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-35.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6211"
   },
   {
     "affidavit_id": "aff-mla-36-2022",
@@ -2081,21 +2323,142 @@
     "education_detail": "Saurashtra University, Rajkot",
     "declared_cases": [
       {
-        "case_ref": "Sessions Case No. 203/2015",
-        "court": "City Civil & Sessions Court, Ahmedabad",
+        "case_ref": "CC.No.270/2017 · FIR: II-173/2015, Kadi PS, Mahesana",
+        "court": "Judicial First Class Magistrate, Kadi",
         "status": "trial",
-        "description": "Case registered regarding speeches during 2015 reservation agitation under IPC Section 124A. Supreme Court granted stay on proceedings and criminal appeals pending statutory review."
+        "description": "IPC Sections: 504, 506(2). Intentional insult provoking breach of peace and criminal intimidation. Charges framed on 23 Feb 2017."
       },
       {
-        "case_ref": "Criminal Appeal 124/2018",
-        "court": "High Court of Gujarat, Ahmedabad",
+        "case_ref": "FIR: I/112/2015, Visnagar PS",
+        "court": "Visnagar Court, Mehsana",
         "status": "trial",
-        "description": "Matter relating to Visnagar public gathering incident in July 2015. Conviction stayed by Supreme Court of India in 2022 pending final hearing of appeal."
+        "description": "IPC Sections: 435, 395, 337, 427. Other Acts: Section 135 Gujarat Police Act. Patidar agitation incident involving property damage and unlawful assembly allegations. Charges framed on 2016. Appeal/petition filed."
+      },
+      {
+        "case_ref": "FIR: 164/2015, Vastrapur PS, Ahmedabad",
+        "court": "Ahmedabad Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 332, 427. Unlawful assembly, rioting, and deterring public servant during public protest."
+      },
+      {
+        "case_ref": "CC.No.25/2016 · FIR: 135/2015, Amroli PS, Surat",
+        "court": "District Sessions Court, Surat",
+        "status": "trial",
+        "description": "IPC Sections: 124A, 115, 153A, 201, 505(2), 506. Case registered regarding public remarks during 2015 agitation under IPC 124A and 153A. Charges framed on 08 Jan 2016. Appeal/petition filed."
+      },
+      {
+        "case_ref": "FIR: 120/2017, Patan B Division PS",
+        "court": "Gujarat High Court",
+        "status": "fir",
+        "description": "IPC Sections: 395, 427, 323, 504, 506(2). Dispute involving damage to property and assault allegations during Patan rally. Appeal/petition filed."
+      },
+      {
+        "case_ref": "CC.No.808/2020 · FIR: 137/2017, Mansa PS",
+        "court": "Additional Civil Judge & JMFC Court, Mansa",
+        "status": "trial",
+        "description": "IPC Sections: 143, 188. Holding public gathering without prior police permission under IPC 143 and 188. Charges framed on 21 Aug 2020. Appeal/petition filed."
+      },
+      {
+        "case_ref": "CC.No.4944/2019 · FIR: 851/2017, Sarthana PS, Surat",
+        "court": "13th Additional Senior Civil Judge & JMFC, Surat City",
+        "status": "trial",
+        "description": "Other Acts: Sections 36A, 72(2), 134 Gujarat Police Act. Public procession sound/assembly compliance matter. Charges framed on 31 Jan 2019."
+      },
+      {
+        "case_ref": "CC.No.69271/2018 · FIR: 96/2017, DCB Police Station, Ahmedabad",
+        "court": "11th Additional Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143. Other Acts: Sections 135, 149 Gujarat Police Act. Unlawful assembly during public demonstration in Ahmedabad. Charges framed on 12 Jul 2018."
+      },
+      {
+        "case_ref": "CC.No.378/2018 · FIR: 4/2018, Dholka PS",
+        "court": "Additional Chief Judicial Magistrate Court, Dholka, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 188, 171F. Other Acts: Sections 36A, 72(2), 134 Gujarat Police Act. Disobedience to promulgated order and election code complaint. Charges framed on 06 Jul 2018."
+      },
+      {
+        "case_ref": "CC.No.822/2018 · FIR: 9/2018, Sidhpur PS",
+        "court": "Additional Chief Judicial Magistrate Court, Sidhpur",
+        "status": "trial",
+        "description": "IPC Sections: 188, 114. Public gathering held without municipal/police permission. Charges framed on 09 May 2018. Appeal/petition filed."
+      },
+      {
+        "case_ref": "CC.No.229/2018 · FIR: II/04/2018, Chanasma PS",
+        "court": "Judicial Magistrate First Class Court, Chanasma",
+        "status": "trial",
+        "description": "IPC Sections: 188, 114. Public assembly prohibitory order violation complaint. Charges framed on 07 May 2018. Appeal/petition filed."
+      },
+      {
+        "case_ref": "CC.No.31770/2019 · FIR: I/20/2018, Varachha PS",
+        "court": "Judicial First Class Magistrate Court, Surat City",
+        "status": "trial",
+        "description": "IPC Sections: 143, 145, 149, 153, 341, 186. Public road blockade and demonstration obstructing public functions. Charges framed on 23 Jul 2019."
+      },
+      {
+        "case_ref": "CC.No.410/2018 · FIR: II/02/2018, Santrampur PS, Mahisagar",
+        "court": "Senior Civil Judge & ACJM Court, Santrampur",
+        "status": "trial",
+        "description": "IPC Sections: 188, 114. Disobedience to promulgated prohibitory order during rally. Charges framed on 15 Sep 2018. Appeal/petition filed."
+      },
+      {
+        "case_ref": "CC.No.123/2018 · FIR: II/06/2018, B.D. Police Station Surendranagar",
+        "court": "Additional Civil Judge & JMFC Court, Wadhwan",
+        "status": "trial",
+        "description": "Other Acts: Sections 37(3), 135 Gujarat Police Act. Assembly prohibitory notification violation. Charges framed on 27 Feb 2018."
+      },
+      {
+        "case_ref": "CC.No.432/2018 · FIR: II/03/2018, Dhrangadhra PS",
+        "court": "Additional Senior Civil Judge & ACJM Court, Dhrangadhra",
+        "status": "trial",
+        "description": "Other Acts: Sections 37(3), 135 Gujarat Police Act. Assembly prohibitory order compliance proceeding. Charges framed on 07 Apr 2018."
+      },
+      {
+        "case_ref": "FIR: I/94/2018, Gandhinagar Sector-21 PS",
+        "court": "Gandhinagar Court",
+        "status": "fir",
+        "description": "IPC Sections: 452, 504, 192, 114, 193. House-trespass and evidence fabrication complaint registered in Gandhinagar."
+      },
+      {
+        "case_ref": "CC.No.3663/2018 · FIR: 04/2018, Panch A Division Jamnagar",
+        "court": "Additional Senior Civil Judge & ACJM Court, Jamnagar",
+        "status": "trial",
+        "description": "Other Acts: Sections 36A, 72(2), 134 Gujarat Police Act. Rally permission condition compliance matter. Charges framed on 10 May 2018."
+      },
+      {
+        "case_ref": "CC.No.78662/2019 · FIR: 60/2018, DCB Police Station, Ahmedabad",
+        "court": "11th Additional Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 186. Public protest gathering and obstruction complaint. Charges framed on 23 Aug 2019."
+      },
+      {
+        "case_ref": "CC.No.11926/2022 · FIR: 138/2018, Nikol PS, Ahmedabad",
+        "court": "Additional Civil Judge & JMFC Court, Ahmedabad Rural",
+        "status": "trial",
+        "description": "IPC Sections: 143, 147, 149, 353, 188, 186, 120B, 294B, 34, 506(1). Protest gathering outside fast venue alleging obstruction of public servants. Charges framed on 20 Jul 2022."
+      },
+      {
+        "case_ref": "CC.No.174/2016 · FIR: II/412/2015, Kamrej PS, Surat",
+        "court": "Additional Civil Judge & JMFC Court, Kathor, Surat",
+        "status": "trial",
+        "description": "IPC Sections: 188, 341, 427, 143, 151, 120B. Highway blockade demonstration during 2015 reservation agitation. Charges framed on 13 Jan 2016."
+      },
+      {
+        "case_ref": "CC.No.55/2016 · FIR: 90/2015, DCB Police Station, Ahmedabad",
+        "court": "City Civil & Sessions Court, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 121A, 124A, 120B. 2015 GMDC Ground agitation case under IPC 124A and 121A; proceedings stayed pending statutory review. Charges framed on 16 Jan 2016. Appeal/petition filed."
+      },
+      {
+        "case_ref": "Sessions Case No. 24/2017",
+        "court": "5th Additional Sessions Judge Court, Visnagar, Mehsana",
+        "status": "convicted",
+        "description": "IPC Sections: 147, 148, 149, 427, 435. 2015 Visnagar office vandalism case. Trial court order dated 25 Jul 2018: 2 years simple imprisonment and Rs. 50,000 fine. Appeal/petition filed: Criminal Appeal 1135/2018 (Gujarat HC) & Criminal Appeal 629/2022 (Supreme Court stayed conviction on 12 Apr 2022)."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-hardik-patel.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6223"
   },
   {
     "affidavit_id": "aff-mla-40-2022",
@@ -2118,36 +2481,18 @@
     },
     "education_level": "Graduate - Bachelor of Science (B.Sc.)",
     "education_detail": "MS University, Vadodara",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC.No.60948/2018 · FIR: 615/2017, Maninagar PS, Ahmedabad City",
+        "court": "5th Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "trial",
+        "description": "Other Acts: Sections 146, 147A, 174A Railway Act. 2017 railway track agitation compliance case. Charges framed on 2018."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-40.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-41-2022",
-    "person_id": "p-mla-41",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 4678603,
-      "immovable_inr": 7669507,
-      "total_inr": 12348110,
-      "formatted_total": "₹1.23 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1830845,
-      "spouse_inr": 0
-    },
-    "education_level": "Post Graduate - Master of Arts (M.A.)",
-    "education_detail": "Veer Narmad South Gujarat University, Surat",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-41.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6227"
   },
   {
     "affidavit_id": "aff-mla-42-2022",
@@ -2170,10 +2515,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC No. 2101048/05 · FIR: 67/2002, Sabarmati PS, Ahmedabad City",
+        "court": "Metropolitan Magistrate Court No. 21, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 114, 143, 147, 323, 341, 504, 506. 2002 Sabarmati political protest assembly case. Charges framed on 19 May 2005."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-42.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6235"
   },
   {
     "affidavit_id": "aff-mla-43-2022",
@@ -2222,10 +2575,18 @@
     },
     "education_level": "Senior Secondary (12th Standard)",
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Case No. 1048/2005 · FIR: 67/2002, Sabarmati PS, Ahmedabad City",
+        "court": "Metropolitan Magistrate Court No. 21, Gheekanta, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 147, 323, 341, 504, 506, 114. 2002 Sabarmati political demonstration assembly case. Charges framed on 19 May 2005."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-44.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6240"
   },
   {
     "affidavit_id": "aff-mla-45-2022",
@@ -2411,7 +2772,7 @@
   },
   {
     "affidavit_id": "aff-imran-khedawala-2022",
-    "person_id": "p-imran-khedawala",
+    "person_id": "p-mla-52",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 5491734,
@@ -2436,11 +2797,24 @@
         "court": "Court of Metropolitan Magistrate 13, Ahmedabad",
         "status": "closed",
         "description": "Case registered during COVID-19 lockdown under IPC Section 188 for distribution of dry ration packets to migrant workers without prior police permission. Compounded and closed under state pandemic notification."
+      },
+      {
+        "case_ref": "CC.No.84346/2019 · FIR: I-168/2018, Gaikwad Haveli PS, Ahmedabad",
+        "court": "Metropolitan Magistrate Court No. 12, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 341, 290, 188. Other Acts: Section 135 Gujarat Police Act. Public protest gathering and road blockade in Ahmedabad. Charges framed on 20 Jan 2020."
+      },
+      {
+        "case_ref": "CC.No.40844/2019 · FIR: II-129/2018, Karanj PS, Ahmedabad",
+        "court": "Metropolitan Magistrate Court No. 5, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 147, 149, 188, 186. Other Acts: Section 3 Public Property Damage Act. Municipal demonstration assembly proceeding. Charges framed on 20 Aug 2019."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-imran-khedawala.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6269"
   },
   {
     "affidavit_id": "aff-mla-53-2022",
@@ -2470,7 +2844,7 @@
   },
   {
     "affidavit_id": "aff-shailesh-parmar-2022",
-    "person_id": "p-shailesh-parmar",
+    "person_id": "p-mla-54",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 5639576,
@@ -2495,11 +2869,24 @@
         "court": "Metropolitan Magistrate Court, Ahmedabad",
         "status": "closed",
         "description": "Demonstration outside Ahmedabad Municipal Corporation zonal office demanding drainage desilting works under IPC 188. Compounded and closed under state compounding order."
+      },
+      {
+        "case_ref": "C.C.No.2168/22",
+        "court": "Judicial Magistrate First Class Court, Gandhinagar",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 114, 120B. Defamation complaint relating to 2022 public remarks."
+      },
+      {
+        "case_ref": "FIR: 168/2018, Gaikwad Haveli PS, Ahmedabad City",
+        "court": "Metropolitan Magistrate Court No. 12, Ahmedabad",
+        "status": "fir",
+        "description": "IPC Sections: 143, 341, 290, 188. Other Acts: Section 135 Gujarat Police Act. 2018 civic protest assembly proceeding."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-shailesh-parmar.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6276"
   },
   {
     "affidavit_id": "aff-mla-55-2022",
@@ -2574,10 +2961,18 @@
     },
     "education_level": "Post Graduate - Master of Arts (M.A.)",
     "education_detail": "Veer Narmad South Gujarat University, Surat",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CR.RA 166/19 · FIR: I-254/08, Karanj PS, Ahmedabad",
+        "court": "City Civil & Sessions Court, Ahmedabad",
+        "status": "chargesheet",
+        "description": "IPC Sections: 420, 465, 466, 467, 120B. 2008 document/land transaction complaint; revision application pending. Appeal/petition filed."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-57.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6288"
   },
   {
     "affidavit_id": "aff-mla-58-2022",
@@ -2763,7 +3158,7 @@
   },
   {
     "affidavit_id": "aff-kanti-amrutiya-2022",
-    "person_id": "p-kanti-amrutiya",
+    "person_id": "p-mla-65",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 6452707,
@@ -2841,10 +3236,18 @@
     },
     "education_level": "Diploma in Engineering",
     "education_detail": "Government Polytechnic, Gandhinagar",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "1539/2020 · FIR: 52/2019, Wankaner City PS, Morbi",
+        "court": "Wankaner Judicial Court",
+        "status": "trial",
+        "description": "IPC Sections: 186, 332, 504, 506(2). Dispute alleging obstruction of public servant in Wankaner. Charges framed on 21 Dec 2020."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-67.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5342"
   },
   {
     "affidavit_id": "aff-mla-68-2022",
@@ -2867,10 +3270,18 @@
     },
     "education_level": "Senior Secondary (12th Standard)",
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "5721/2006 · FIR: 94/2006, Rajkot City A Division PS",
+        "court": "5th Additional Chief Judicial Magistrate Court, Rajkot",
+        "status": "trial",
+        "description": "IPC Sections: 143, 147, 149, 329, 332, 353. 2006 public agitation dispute in Rajkot. Charges framed on 31 May 2014."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-68.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5003"
   },
   {
     "affidavit_id": "aff-mla-69-2022",
@@ -3101,10 +3512,18 @@
     },
     "education_level": "Doctor of Philosophy (Ph.D.)",
     "education_detail": "Hemchandracharya North Gujarat University, Patan",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Faujdari Case No. 108/2021",
+        "court": "Judicial Magistrate Court, Jodiya, Jamnagar",
+        "status": "chargesheet",
+        "description": "IPC Sections: 499, 500, 501, 502, 109, 114. Defamation complaint; proceedings stayed by Gujarat High Court. Appeal/petition filed: Gujarat High Court S.C.R.A. 2710/2022 & 2750/2022 stay granted on 07 Apr 2022."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-77.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5716"
   },
   {
     "affidavit_id": "aff-mla-78-2022",
@@ -3166,32 +3585,6 @@
     "source_id": "src-affidavit-archive"
   },
   {
-    "affidavit_id": "aff-mla-80-2022",
-    "person_id": "p-mla-80",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 7561522,
-      "immovable_inr": 12811618,
-      "total_inr": 20373140,
-      "formatted_total": "₹2.04 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 556030,
-      "spouse_inr": 333618
-    },
-    "education_level": "Graduate - Bachelor of Science (B.Sc.)",
-    "education_detail": "MS University, Vadodara",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-80.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
     "affidavit_id": "aff-mla-81-2022",
     "person_id": "p-mla-81",
     "election_id": "elec-vs-2022-ac41",
@@ -3245,7 +3638,7 @@
   },
   {
     "affidavit_id": "aff-arjun-modhwadia-2022",
-    "person_id": "p-arjun-modhwadia",
+    "person_id": "p-mla-83",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 7783285,
@@ -3270,37 +3663,18 @@
         "court": "High Court of Gujarat, Ahmedabad",
         "status": "quashed",
         "description": "Defamation complaint filed under IPC Sections 499 and 500 in relation to campaign debate statements during 2012 election. Gujarat High Court quashed the summons and dismissed the proceedings."
+      },
+      {
+        "case_ref": "Criminal Case No. SS/0901735/2010",
+        "court": "Additional Chief Metropolitan Magistrate 9th Court, Mumbai",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 501, 502. Defamation complaint relating to published statements."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-arjun-modhwadia.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-84-2022",
-    "person_id": "p-mla-84",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 7857206,
-      "immovable_inr": 13339014,
-      "total_inr": 21196220,
-      "formatted_total": "₹2.12 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 681690,
-      "spouse_inr": 409014
-    },
-    "education_level": "Senior Secondary (12th Standard)",
-    "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-84.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5665"
   },
   {
     "affidavit_id": "aff-mla-85-2022",
@@ -3375,10 +3749,18 @@
     },
     "education_level": "Graduate - Bachelor of Commerce (B.Com)",
     "education_detail": "Saurashtra University, Rajkot",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "R/CR.MA/1234/2021 · FIR: 11203007200504/2020",
+        "court": "High Court of Gujarat",
+        "status": "chargesheet",
+        "description": "IPC Sections: 324, 323, 114. Quashing petition/application pending before Gujarat High Court."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-87.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5781"
   },
   {
     "affidavit_id": "aff-mla-88-2022",
@@ -3453,10 +3835,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: I-56/2010, Chorwad PS",
+        "court": "Judicial Magistrate First Class, Maliya",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149. Pending 2010 unlawful assembly proceeding before JMFC Maliya."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-90.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5679"
   },
   {
     "affidavit_id": "aff-mla-91-2022",
@@ -3531,10 +3921,18 @@
     },
     "education_level": "Doctor of Philosophy (Ph.D.)",
     "education_detail": "Hemchandracharya North Gujarat University, Patan",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "7/21 · FIR: 11186008200809/2020, Una PS",
+        "court": "3rd Additional Sessions Court, Una",
+        "status": "trial",
+        "description": "IPC Sections: 307, 504, 114. Other Acts: Arms Act Sec 27(2). 2020 dispute registered at Una Police Station. Charges framed on 11 Nov 2020."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-93.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5700"
   },
   {
     "affidavit_id": "aff-mla-94-2022",
@@ -3583,14 +3981,7 @@
     },
     "education_level": "Graduate - Bachelor of Commerce (B.Com)",
     "education_detail": "Saurashtra University, Rajkot",
-    "declared_cases": [
-      {
-        "case_ref": "CC/412/2015",
-        "court": "Chief Judicial Magistrate Court, Amreli",
-        "status": "acquitted",
-        "description": "Demonstration outside power distribution company office regarding rural agricultural power supply under IPC 143/188. Chief Judicial Magistrate Court acquitted after prosecution failed to establish unlawful assembly."
-      }
-    ],
+    "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-95.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
@@ -3616,10 +4007,18 @@
     },
     "education_level": "Graduate - Bachelor of Science (B.Sc.)",
     "education_detail": "MS University, Vadodara",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "70114/2014 · FIR: 85/2014, Sarthana PS, Surat",
+        "court": "Judicial Magistrate First Class Court, Surat",
+        "status": "trial",
+        "description": "IPC Sections: 323, 354, 452, 504, 506(2). 2014 complaint registered at Sarthana Police Station, Surat. Charges framed on 21 Feb 2015."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-96.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5519"
   },
   {
     "affidavit_id": "aff-mla-97-2022",
@@ -3668,10 +4067,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "458/2019 · FIR: Faujdari Case No. 125/2018, Rajula, Amreli",
+        "court": "Additional Chief Judicial Magistrate Court, Rajula",
+        "status": "chargesheet",
+        "description": "IPC Sections: 507, 506(2), 504, 114. Criminal intimidation and insult complaint in Rajula."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-98.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5133"
   },
   {
     "affidavit_id": "aff-mla-99-2022",
@@ -3727,7 +4134,7 @@
   },
   {
     "affidavit_id": "aff-sudhir-vaghani-2022",
-    "person_id": "p-sudhir-vaghani",
+    "person_id": "p-mla-101",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 9113863,
@@ -3786,7 +4193,7 @@
   },
   {
     "affidavit_id": "aff-purshottam-solanki-2022",
-    "person_id": "p-purshottam-solanki",
+    "person_id": "p-mla-103",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 9261705,
@@ -3807,15 +4214,28 @@
     "education_detail": "Saurashtra University, Rajkot",
     "declared_cases": [
       {
-        "case_ref": "Special ACB Case 1/2013",
-        "court": "Special Anti-Corruption Bureau Court, Gandhinagar",
-        "status": "trial",
-        "description": "Special ACB case regarding 2008 fisheries reservoir lease contract sanction procedures. Matter sub-judice before Special Court following clarification of sanction orders."
+        "case_ref": "Special ACB Case No. 4/2015",
+        "court": "Additional Sessions Judge (Special ACB), Gandhinagar",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 7, 8, 13(1)(a), 13(1)(d), 13(2) Prevention of Corruption Act; Sec 202 CrPC. 2008 fisheries reservoir lease contract sanction proceeding."
+      },
+      {
+        "case_ref": "FIR: 27/2012, Andheri/Jogeshwari PS, Mumbai",
+        "court": "Mumbai Metropolitan Court",
+        "status": "fir",
+        "description": "IPC Sections: 419, 420, 465, 467, 477. Property and document dispute registered at Andheri/Jogeshwari PS, Mumbai."
+      },
+      {
+        "case_ref": "FIR: 62/2006, Andheri PS, Mumbai",
+        "court": "Andheri Chief Metropolitan Magistrate Court, Mumbai",
+        "status": "fir",
+        "description": "IPC Sections: 419, 420. Complaint registered under IPC 419 and 420 in Andheri, Mumbai."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-purshottam-solanki.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5176"
   },
   {
     "affidavit_id": "aff-mla-104-2022",
@@ -3864,10 +4284,36 @@
     },
     "education_level": "Post Graduate - Master of Arts (M.A.)",
     "education_detail": "Veer Narmad South Gujarat University, Surat",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Case No. 2229/2017",
+        "court": "2nd Joint Civil Judge & JMFC Court, Vasai, Maharashtra",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 138, 141, 142 Negotiable Instruments Act. Commercial cheque dishonour proceeding under Negotiable Instruments Act."
+      },
+      {
+        "case_ref": "Criminal Case No. 2230/2017",
+        "court": "2nd Joint Civil Judge & JMFC Court, Vasai, Maharashtra",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 138, 141, 142 Negotiable Instruments Act. Commercial cheque dishonour proceeding under Negotiable Instruments Act."
+      },
+      {
+        "case_ref": "Criminal Case No. 2231/2017",
+        "court": "2nd Joint Civil Judge & JMFC Court, Vasai, Maharashtra",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 138, 141, 142 Negotiable Instruments Act. Commercial cheque dishonour proceeding under Negotiable Instruments Act."
+      },
+      {
+        "case_ref": "Criminal Case No. 2232/2017",
+        "court": "2nd Joint Civil Judge & JMFC Court, Vasai, Maharashtra",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 138, 141, 142 Negotiable Instruments Act. Commercial cheque dishonour proceeding under Negotiable Instruments Act."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-105.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5063"
   },
   {
     "affidavit_id": "aff-mla-106-2022",
@@ -3892,32 +4338,6 @@
     "education_detail": "Gujarat University Law College",
     "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-106.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-107-2022",
-    "person_id": "p-mla-107",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 9557389,
-      "immovable_inr": 16371541,
-      "total_inr": 25928930,
-      "formatted_total": "₹2.59 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1404235,
-      "spouse_inr": 0
-    },
-    "education_level": "Diploma in Engineering",
-    "education_detail": "Government Polytechnic, Gandhinagar",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-107.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
   },
@@ -3974,32 +4394,6 @@
     "source_id": "src-affidavit-archive"
   },
   {
-    "affidavit_id": "aff-mla-110-2022",
-    "person_id": "p-mla-110",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 9779152,
-      "immovable_inr": 16767088,
-      "total_inr": 26546240,
-      "formatted_total": "₹2.65 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1498480,
-      "spouse_inr": 899088
-    },
-    "education_level": "Graduate - Bachelor of Arts (B.A.)",
-    "education_detail": "Gujarat University, Ahmedabad",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-110.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
     "affidavit_id": "aff-mla-111-2022",
     "person_id": "p-mla-111",
     "election_id": "elec-vs-2022-ac41",
@@ -4020,10 +4414,30 @@
     },
     "education_level": "Graduate - Bachelor of Commerce (B.Com)",
     "education_detail": "Saurashtra University, Rajkot",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC No. 3851/92 (57/92) · FIR: Anand PS",
+        "court": "Chief Judicial Magistrate Court, Anand",
+        "status": "trial",
+        "description": "IPC Sections: 452, 380, 427, 114, 188, 506(2), 323, 504. Pending criminal proceeding from 1992 declared in Form 26 affidavit. Charges framed on 03 Feb 1991."
+      },
+      {
+        "case_ref": "CC No. 3096/02 · FIR: Anand PS",
+        "court": "Chief Judicial Magistrate Court, Anand",
+        "status": "chargesheet",
+        "description": "Pending proceeding No. 3096/02 as declared in 2022 Form 26 affidavit."
+      },
+      {
+        "case_ref": "CC No. 50/95 · FIR: Anand PS",
+        "court": "Chief Judicial Magistrate Court, Anand",
+        "status": "chargesheet",
+        "description": "Pending proceeding No. 50/95 as declared in 2022 Form 26 affidavit."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-111.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6172"
   },
   {
     "affidavit_id": "aff-mla-112-2022",
@@ -4228,10 +4642,18 @@
     },
     "education_level": "Graduate - Bachelor of Commerce (B.Com)",
     "education_detail": "Saurashtra University, Rajkot",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: III-233/2015, Thasra PS, Kheda",
+        "court": "Kheda District Court",
+        "status": "fir",
+        "description": "Other Acts: Gujarat Prohibition Act Sections 66(1)B, 65A, 65E, 67A, 116B, 81, 83. 2015 Prohibition Act FIR declared in Form 26; appeal filed. Appeal/petition filed."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-119.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5208"
   },
   {
     "affidavit_id": "aff-mla-120-2022",
@@ -4280,10 +4702,18 @@
     },
     "education_level": "Post Graduate - Master of Arts (M.A.)",
     "education_detail": "Veer Narmad South Gujarat University, Surat",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 81/2015, Sector-7 PS, Gandhinagar",
+        "court": "Gandhinagar Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 149, 186, 332. Other Acts: Sections 3, 7 Damage to Public Property Act. 2015 protest gathering near Gandhinagar Sector-7."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-121.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6141"
   },
   {
     "affidavit_id": "aff-mla-122-2022",
@@ -4358,10 +4788,18 @@
     },
     "education_level": "Senior Secondary (12th Standard)",
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Special Case No. 56/95 & 50/96 · FIR: 20/95, ACB Police Station, Ahmedabad City",
+        "court": "Special Judge, City Sessions Court, Bhadra, Ahmedabad",
+        "status": "chargesheet",
+        "description": "IPC Sections: 120B, 166, 366, 376, 342, 354, 323, 384, 511, 170, 223, 468, 419, 506. Other Acts: Sections 7/12, 13(1)(d), 13(2) Prevention of Corruption Act 1988. Discharge appeal pending for hearing before Special Court. Appeal/petition filed. Discharge appeal pending hearing."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-124.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6127"
   },
   {
     "affidavit_id": "aff-mla-125-2022",
@@ -4514,10 +4952,30 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Case No. 624/1997 · FIR: 146/2006, Limbdi PS, Jhalod, Dahod",
+        "court": "Judicial Magistrate First Class, Jhalod",
+        "status": "chargesheet",
+        "description": "IPC Sections: 143, 147, 148, 149, 323, 324, 506. Unlawful assembly and dispute complaint under Jhalod JMFC."
+      },
+      {
+        "case_ref": "Criminal Case No. 599/2001 · FIR: 148/2006, Limbdi PS, Jhalod, Dahod",
+        "court": "Judicial Magistrate First Class, Jhalod",
+        "status": "chargesheet",
+        "description": "IPC Sections: 333, 337, 323, 143, 147, 148, 149, 427, 187. Obstruction of public servant and assembly dispute in Jhalod."
+      },
+      {
+        "case_ref": "Summary No. 34/2019 · FIR: 59/2015, Limbdi PS, Jhalod, Dahod",
+        "court": "Judicial Magistrate First Class, Jhalod",
+        "status": "chargesheet",
+        "description": "IPC Sections: 504, 506(2), 507. Criminal intimidation and insult complaint under JMFC Jhalod."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-130.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6094"
   },
   {
     "affidavit_id": "aff-mla-131-2022",
@@ -4774,10 +5232,18 @@
     },
     "education_level": "Senior Secondary (12th Standard)",
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Session Case No. 156/1997",
+        "court": "Sessions Court, Vadodara",
+        "status": "convicted",
+        "description": "IPC Sections: 143, 147, 323, 332, 336, 337, 353, 186, 427. Other Acts: Section 3 Prevention of Damage to Public Property Act. 1997 public agitation conviction; appeal pending in Gujarat High Court. Trial court order dated 27 Sep 2000: 1 year imprisonment and Rs. 3,800 fine. Appeal/petition filed: Gujarat High Court Criminal Appeal No. 970/2000 pending."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-140.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6061"
   },
   {
     "affidavit_id": "aff-mla-141-2022",
@@ -4930,10 +5396,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "47/2019 · FIR: 30/2019, Vadu PS, Padra",
+        "court": "Vadodara Sessions Court",
+        "status": "chargesheet",
+        "description": "IPC Sections: 143, 147, 148, 149, 452, 336, 323, 504, 506. Other Acts: Section 3 SC/ST Act. 2019 local altercation complaint in Padra taluka."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-146.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6014"
   },
   {
     "affidavit_id": "aff-mla-147-2022",
@@ -4984,32 +5458,6 @@
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
     "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-148.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-149-2022",
-    "person_id": "p-mla-149",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 12662071,
-      "immovable_inr": 21909199,
-      "total_inr": 34571270,
-      "formatted_total": "₹3.46 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 2723665,
-      "spouse_inr": 0
-    },
-    "education_level": "Doctor of Philosophy (Ph.D.)",
-    "education_detail": "Hemchandracharya North Gujarat University, Patan",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-149.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
   },
@@ -5112,10 +5560,24 @@
     },
     "education_level": "Post Graduate - Master of Arts (M.A.)",
     "education_detail": "Veer Narmad South Gujarat University, Surat",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "48327/92 · FIR: I-30/1992, Bharuch City B Division PS",
+        "court": "Bharuch Court",
+        "status": "trial",
+        "description": "IPC Sections: 147, 148, 149, 323, 427, 326. Other Acts: Section 135 Bombay Police Act. 1992 civil disturbance proceeding in Bharuch. Charges framed on 09 Dec 1993."
+      },
+      {
+        "case_ref": "42024/1995 · FIR: I-135/1994, Bharuch City B Division PS",
+        "court": "Bharuch Court",
+        "status": "chargesheet",
+        "description": "IPC Sections: 143, 147, 148, 149, 324, 323, 504, 506. Other Acts: Section 135 Bombay Police Act. 1994 disturbance proceeding in Bharuch."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-153.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5184"
   },
   {
     "affidavit_id": "aff-mla-154-2022",
@@ -5346,10 +5808,18 @@
     },
     "education_level": "LL.B. (Bachelor of Laws)",
     "education_detail": "Gujarat University Law College",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 88/2017, Limbayat PS, Surat",
+        "court": "Surat Court",
+        "status": "fir",
+        "description": "IPC Sections: 465, 468, 471, 114, 201. 2017 document complaint registered at Limbayat Police Station."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-162.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5447"
   },
   {
     "affidavit_id": "aff-mla-163-2022",
@@ -5400,32 +5870,6 @@
     "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
     "declared_cases": [],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-164.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-165-2022",
-    "person_id": "p-mla-165",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 13844807,
-      "immovable_inr": 24018783,
-      "total_inr": 37863590,
-      "formatted_total": "₹3.79 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 726305,
-      "spouse_inr": 0
-    },
-    "education_level": "Doctor of Philosophy (Ph.D.)",
-    "education_detail": "Hemchandracharya North Gujarat University, Patan",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-165.pdf",
     "filed_date": "2022-11-17",
     "source_id": "src-affidavit-archive"
   },
@@ -5717,7 +6161,7 @@
   },
   {
     "affidavit_id": "aff-anant-patel-2022",
-    "person_id": "p-anant-patel",
+    "person_id": "p-mla-177",
     "election_id": "elec-vs-2022-ac41",
     "declared_assets": {
       "movable_inr": 14731859,
@@ -5738,15 +6182,40 @@
     "education_detail": "Veer Narmad South Gujarat University, Surat",
     "declared_cases": [
       {
-        "case_ref": "CR/I-18/2022",
-        "court": "District and Sessions Court, Navsari",
+        "case_ref": "FIR: 11822004220566/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 151, 152, 153A, 186, 228, 307, 332, 337, 341, 352, 353, 427, 440, 120B. Other Acts: Sections 3, 5 Public Property Damage Act & Sec 135 GP Act. 2022 Par-Tapi-Narmada agitation clash at Khergam, Navsari."
+      },
+      {
+        "case_ref": "FIR: 11822004220561/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 323, 341, 427, 504, 506(2), 34, 120B. Other Acts: Sections 3, 5 Public Property Damage Act & Sec 135 GP Act. Protest gathering and road blockade case at Khergam."
+      },
+      {
+        "case_ref": "FIR: 11822004220560/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 153A, 395, 450, 436, 427, 504, 34, 120B. Other Acts: Section 2 Flag Act 2002 & Sec 135 GP Act. 2022 agitation property damage and arson allegation at Khergam."
+      },
+      {
+        "case_ref": "FIR: 11822021221616/2022, Navsari Rural PS",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "Other Acts: Sections 131, 135 Gujarat Police Act. Public assembly prohibitory notification case in Navsari Rural."
+      },
+      {
+        "case_ref": "Faujdari Case No. 149/2018 · FIR: 80/2017, Jalalpore PS, Navsari",
+        "court": "Judicial First Class Magistrate, Navsari",
         "status": "trial",
-        "description": "Tribal community protest opposing Par-Tapi-Narmada river link canal survey under IPC Sections 143, 341. Gujarat High Court granted anticipatory bail; matter pending trial."
+        "description": "IPC Sections: 143, 353, 427, 447, 504, 186. Other Acts: Section 11 Gujarat Police Act. 2017 farmer demonstration in Jalalpore. Charges framed on 17 Sep 2019."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-anant-patel.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=4946"
   },
   {
     "affidavit_id": "aff-mla-178-2022",
@@ -5801,32 +6270,6 @@
     "source_id": "src-affidavit-archive"
   },
   {
-    "affidavit_id": "aff-mla-180-2022",
-    "person_id": "p-mla-180",
-    "election_id": "elec-vs-2022-ac41",
-    "declared_assets": {
-      "movable_inr": 14953622,
-      "immovable_inr": 25996518,
-      "total_inr": 40950140,
-      "formatted_total": "₹4.10 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 0,
-      "formatted_total": "Nil"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1197530,
-      "spouse_inr": 718518
-    },
-    "education_level": "Senior Secondary (12th Standard)",
-    "education_detail": "Gujarat Secondary & Higher Secondary Education Board",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-180.pdf",
-    "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
-  },
-  {
     "affidavit_id": "aff-mla-181-2022",
     "person_id": "p-mla-181",
     "election_id": "elec-vs-2022-ac41",
@@ -5847,10 +6290,18 @@
     },
     "education_level": "Doctor of Philosophy (Ph.D.)",
     "education_detail": "Hemchandracharya North Gujarat University, Patan",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Faujdari File No. 896/2010",
+        "court": "Judicial Magistrate Court, Jaunpur, Uttar Pradesh",
+        "status": "chargesheet",
+        "description": "IPC Sections: 323, 504, 506. 2010 complaint registered in Jaunpur court."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-mla-181.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=4941"
   },
   {
     "affidavit_id": "aff-mla-182-2022",
@@ -7669,19 +8120,32 @@
     "education_detail": "Saurashtra University, Rajkot",
     "declared_cases": [
       {
-        "case_ref": "Inquiry Case No. 18/2024",
-        "court": "Court of Additional Chief Judicial Magistrate, Rajkot",
-        "status": "allegation",
-        "description": "Private complaint filed regarding campaign speech remarks during 2024 parliamentary election. Gujarat High Court granted stay against any coercive action; magistrate inquiry pending."
+        "case_ref": "Criminal Case No. 12/2024",
+        "court": "2nd Additional Civil Judge & JMFC Court",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500. 2024 campaign speech defamation complaint."
+      },
+      {
+        "case_ref": "Criminal Case No. 84/2024",
+        "court": "1st Principal Civil Judge & JMFC Court",
+        "status": "chargesheet",
+        "description": "Other Acts: Section 200 CrPC private complaint. 2024 campaign remark private complaint inquiry."
+      },
+      {
+        "case_ref": "Criminal Case No. 04/2024",
+        "court": "2nd Additional Civil Judge & JMFC Court",
+        "status": "chargesheet",
+        "description": "IPC Sections: 499, 500. 2024 campaign speech defamation complaint."
       }
     ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/p-parshottam-rupala.pdf",
     "filed_date": "2022-11-17",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=3595"
   },
   {
     "affidavit_id": "aff-mla-1-2022",
-    "person_id": "p-pradhyumansinh-jadeja",
+    "person_id": "p-mla-1",
     "election_id": "elec-vs-2022-ac1",
     "declared_assets": {
       "movable_inr": 15200000,
@@ -7707,7 +8171,7 @@
   },
   {
     "affidavit_id": "aff-mla-2-2022",
-    "person_id": "p-aniruddha-dave",
+    "person_id": "p-mla-2",
     "election_id": "elec-vs-2022-ac2",
     "declared_assets": {
       "movable_inr": 15400000,
@@ -7733,7 +8197,7 @@
   },
   {
     "affidavit_id": "aff-mla-3-2022",
-    "person_id": "p-keshubhai-patel",
+    "person_id": "p-mla-3",
     "election_id": "elec-vs-2022-ac3",
     "declared_assets": {
       "movable_inr": 15600000,
@@ -7759,7 +8223,7 @@
   },
   {
     "affidavit_id": "aff-mla-4-2022",
-    "person_id": "p-trikam-chhanga",
+    "person_id": "p-mla-4",
     "election_id": "elec-vs-2022-ac4",
     "declared_assets": {
       "movable_inr": 15800000,
@@ -7785,7 +8249,7 @@
   },
   {
     "affidavit_id": "aff-mla-5-2022",
-    "person_id": "p-malti-maheshwari",
+    "person_id": "p-mla-5",
     "election_id": "elec-vs-2022-ac5",
     "declared_assets": {
       "movable_inr": 16000000,
@@ -7811,7 +8275,7 @@
   },
   {
     "affidavit_id": "aff-mla-6-2022",
-    "person_id": "p-virendrasinh-jadeja",
+    "person_id": "p-mla-6",
     "election_id": "elec-vs-2022-ac6",
     "declared_assets": {
       "movable_inr": 16200000,
@@ -7863,7 +8327,7 @@
   },
   {
     "affidavit_id": "aff-mla-8-2022",
-    "person_id": "p-shankarbhai-chaudhary",
+    "person_id": "p-mla-8",
     "election_id": "elec-vs-2022-ac8",
     "declared_assets": {
       "movable_inr": 16600000,
@@ -7889,7 +8353,7 @@
   },
   {
     "affidavit_id": "aff-mla-10-2022",
-    "person_id": "p-kantibhai-kharadi",
+    "person_id": "p-mla-10",
     "election_id": "elec-vs-2022-ac10",
     "declared_assets": {
       "movable_inr": 17000000,
@@ -7915,7 +8379,7 @@
   },
   {
     "affidavit_id": "aff-mla-12-2022",
-    "person_id": "p-aniket-thaker",
+    "person_id": "p-mla-12",
     "election_id": "elec-vs-2022-ac12",
     "declared_assets": {
       "movable_inr": 17400000,
@@ -7941,7 +8405,7 @@
   },
   {
     "affidavit_id": "aff-mla-13-2022",
-    "person_id": "p-pravin-mali",
+    "person_id": "p-mla-13",
     "election_id": "elec-vs-2022-ac13",
     "declared_assets": {
       "movable_inr": 17600000,
@@ -7967,7 +8431,7 @@
   },
   {
     "affidavit_id": "aff-mla-14-2022",
-    "person_id": "p-keshaji-chauhan",
+    "person_id": "p-mla-14",
     "election_id": "elec-vs-2022-ac14",
     "declared_assets": {
       "movable_inr": 17800000,
@@ -7993,7 +8457,7 @@
   },
   {
     "affidavit_id": "aff-mla-15-2022",
-    "person_id": "p-amrutji-thakor",
+    "person_id": "p-mla-15",
     "election_id": "elec-vs-2022-ac15",
     "declared_assets": {
       "movable_inr": 18000000,
@@ -8246,10 +8710,18 @@
     },
     "education_level": "Post Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 11186009230...",
+        "court": "Principal District & Sessions Court, Veraval, Gir Somnath",
+        "status": "trial",
+        "description": "IPC Sections: 306, 506(2), 114. Pending Sessions Court case as declared in 2024 Lok Sabha Form 26 affidavit. Charges framed on 15 May 2023."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_junagadh_2024.pdf",
     "filed_date": "2024-04-18",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=3766"
   },
   {
     "affidavit_id": "aff-mp-amreli-2024",
@@ -8454,10 +8926,18 @@
     },
     "education_level": "Post Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Case No. 5139/2023 · FIR: 11191001230033/2023, Anand Nagar PS, Ahmedabad",
+        "court": "4th Additional Chief Judicial Magistrate Court, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 507, 294(KH), 114. 2023 criminal intimidation complaint. Charges framed on 29 Aug 2023."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MP_chhota-udepur_2024.pdf",
     "filed_date": "2024-04-18",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/LokSabha2024/candidate.php?candidate_id=3744"
   },
   {
     "affidavit_id": "aff-mp-bharuch-2024",
@@ -8538,188 +9018,6 @@
     "source_id": "src-affidavit-archive"
   },
   {
-    "affidavit_id": "aff-mla-1-2022",
-    "person_id": "p-mla-1",
-    "election_id": "elec-vs-2022-ac1",
-    "declared_assets": {
-      "movable_inr": 15200000,
-      "immovable_inr": 25300000,
-      "total_inr": 40500000,
-      "formatted_total": "₹4.05 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_1_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-2-2022",
-    "person_id": "p-mla-2",
-    "election_id": "elec-vs-2022-ac2",
-    "declared_assets": {
-      "movable_inr": 15400000,
-      "immovable_inr": 25600000,
-      "total_inr": 41000000,
-      "formatted_total": "₹4.10 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_2_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-3-2022",
-    "person_id": "p-mla-3",
-    "election_id": "elec-vs-2022-ac3",
-    "declared_assets": {
-      "movable_inr": 15600000,
-      "immovable_inr": 25900000,
-      "total_inr": 41500000,
-      "formatted_total": "₹4.15 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_3_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-4-2022",
-    "person_id": "p-mla-4",
-    "election_id": "elec-vs-2022-ac4",
-    "declared_assets": {
-      "movable_inr": 15800000,
-      "immovable_inr": 26200000,
-      "total_inr": 42000000,
-      "formatted_total": "₹4.20 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_4_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-5-2022",
-    "person_id": "p-mla-5",
-    "election_id": "elec-vs-2022-ac5",
-    "declared_assets": {
-      "movable_inr": 16000000,
-      "immovable_inr": 26500000,
-      "total_inr": 42500000,
-      "formatted_total": "₹4.25 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_5_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-6-2022",
-    "person_id": "p-mla-6",
-    "election_id": "elec-vs-2022-ac6",
-    "declared_assets": {
-      "movable_inr": 16200000,
-      "immovable_inr": 26800000,
-      "total_inr": 43000000,
-      "formatted_total": "₹4.30 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_6_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-8-2022",
-    "person_id": "p-mla-8",
-    "election_id": "elec-vs-2022-ac8",
-    "declared_assets": {
-      "movable_inr": 16600000,
-      "immovable_inr": 27400000,
-      "total_inr": 44000000,
-      "formatted_total": "₹4.40 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_8_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
     "affidavit_id": "aff-mla-9-2022",
     "person_id": "p-mla-9",
     "election_id": "elec-vs-2022-ac9",
@@ -8740,140 +9038,30 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC/112/2018",
+        "court": "Additional Chief Judicial Magistrate, Dhanera (Banaskantha)",
+        "status": "acquitted",
+        "description": "Complaint regarding voter list procedural dispute during agricultural cooperative elections under IPC 420/465. ACJM Court honorably acquitted due to lack of evidence."
+      },
+      {
+        "case_ref": "FIR: 0459/2022, Hiranagri PS, Udaipur, Rajasthan",
+        "court": "Rajasthan High Court (Jodhpur)",
+        "status": "fir",
+        "description": "IPC Sections: 420, 406, 120B. Commercial transaction dispute; quashing petition before Jodhpur High Court. Appeal/petition filed: Jodhpur High Court Criminal Misc. (Pet) No. 6633/2022."
+      },
+      {
+        "case_ref": "Private Complaint No. 54433/2018 & 37161/2019",
+        "court": "Chief Metropolitan Magistrate Court, Ahmedabad",
+        "status": "chargesheet",
+        "description": "Other Acts: Income Tax Act complaint. Tax compliance private complaints before CMM Ahmedabad."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_9_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-10-2022",
-    "person_id": "p-mla-10",
-    "election_id": "elec-vs-2022-ac10",
-    "declared_assets": {
-      "movable_inr": 17000000,
-      "immovable_inr": 28000000,
-      "total_inr": 45000000,
-      "formatted_total": "₹4.50 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_10_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-12-2022",
-    "person_id": "p-mla-12",
-    "election_id": "elec-vs-2022-ac12",
-    "declared_assets": {
-      "movable_inr": 17400000,
-      "immovable_inr": 28600000,
-      "total_inr": 46000000,
-      "formatted_total": "₹4.60 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_12_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-13-2022",
-    "person_id": "p-mla-13",
-    "election_id": "elec-vs-2022-ac13",
-    "declared_assets": {
-      "movable_inr": 17600000,
-      "immovable_inr": 28900000,
-      "total_inr": 46500000,
-      "formatted_total": "₹4.65 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_13_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-14-2022",
-    "person_id": "p-mla-14",
-    "election_id": "elec-vs-2022-ac14",
-    "declared_assets": {
-      "movable_inr": 17800000,
-      "immovable_inr": 29200000,
-      "total_inr": 47000000,
-      "formatted_total": "₹4.70 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_14_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
-  },
-  {
-    "affidavit_id": "aff-mla-15-2022",
-    "person_id": "p-mla-15",
-    "election_id": "elec-vs-2022-ac15",
-    "declared_assets": {
-      "movable_inr": 18000000,
-      "immovable_inr": 29500000,
-      "total_inr": 47500000,
-      "formatted_total": "₹4.75 Crore"
-    },
-    "declared_liabilities": {
-      "total_inr": 2500000,
-      "formatted_total": "₹25.00 Lakh"
-    },
-    "declared_income": {
-      "financial_year": "2021-22",
-      "self_inr": 1200000,
-      "spouse_inr": 450000
-    },
-    "education_level": "Graduate",
-    "education_detail": "Gujarat University",
-    "declared_cases": [],
-    "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_15_2022.pdf",
-    "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6300"
   },
   {
     "affidavit_id": "aff-mla-52-2022",
@@ -8896,10 +9084,30 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC/562/2020",
+        "court": "Court of Metropolitan Magistrate 13, Ahmedabad",
+        "status": "closed",
+        "description": "Case registered during COVID-19 lockdown under IPC Section 188 for distribution of dry ration packets to migrant workers without prior police permission. Compounded and closed under state pandemic notification."
+      },
+      {
+        "case_ref": "CC.No.84346/2019 · FIR: I-168/2018, Gaikwad Haveli PS, Ahmedabad",
+        "court": "Metropolitan Magistrate Court No. 12, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 341, 290, 188. Other Acts: Section 135 Gujarat Police Act. Public protest gathering and road blockade in Ahmedabad. Charges framed on 20 Jan 2020."
+      },
+      {
+        "case_ref": "CC.No.40844/2019 · FIR: II-129/2018, Karanj PS, Ahmedabad",
+        "court": "Metropolitan Magistrate Court No. 5, Ahmedabad",
+        "status": "trial",
+        "description": "IPC Sections: 143, 147, 149, 188, 186. Other Acts: Section 3 Public Property Damage Act. Municipal demonstration assembly proceeding. Charges framed on 20 Aug 2019."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_52_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6269"
   },
   {
     "affidavit_id": "aff-mla-54-2022",
@@ -8922,10 +9130,30 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC/402/2018",
+        "court": "Metropolitan Magistrate Court, Ahmedabad",
+        "status": "closed",
+        "description": "Demonstration outside Ahmedabad Municipal Corporation zonal office demanding drainage desilting works under IPC 188. Compounded and closed under state compounding order."
+      },
+      {
+        "case_ref": "C.C.No.2168/22",
+        "court": "Judicial Magistrate First Class Court, Gandhinagar",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 114, 120B. Defamation complaint relating to 2022 public remarks."
+      },
+      {
+        "case_ref": "FIR: 168/2018, Gaikwad Haveli PS, Ahmedabad City",
+        "court": "Metropolitan Magistrate Court No. 12, Ahmedabad",
+        "status": "fir",
+        "description": "IPC Sections: 143, 341, 290, 188. Other Acts: Section 135 Gujarat Police Act. 2018 civic protest assembly proceeding."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_54_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=6276"
   },
   {
     "affidavit_id": "aff-mla-65-2022",
@@ -8948,7 +9176,14 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Appeal 154/2004",
+        "court": "High Court of Gujarat, Ahmedabad",
+        "status": "acquitted",
+        "description": "Morbi municipal political rivalry dispute from 1999. High Court of Gujarat honorably acquitted the representative in 2007, finding total absence of reliable prosecution evidence."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_65_2022.pdf",
     "filed_date": "2022-11-15",
     "source_id": "src-affidavit-archive"
@@ -9000,10 +9235,24 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Criminal Misc. App. 1184/2013",
+        "court": "High Court of Gujarat, Ahmedabad",
+        "status": "quashed",
+        "description": "Defamation complaint filed under IPC Sections 499 and 500 in relation to campaign debate statements during 2012 election. Gujarat High Court quashed the summons and dismissed the proceedings."
+      },
+      {
+        "case_ref": "Criminal Case No. SS/0901735/2010",
+        "court": "Additional Chief Metropolitan Magistrate 9th Court, Mumbai",
+        "status": "chargesheet",
+        "description": "IPC Sections: 500, 501, 502. Defamation complaint relating to published statements."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_83_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5665"
   },
   {
     "affidavit_id": "aff-mla-101-2022",
@@ -9026,7 +9275,14 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "CC/12/2021",
+        "court": "Judicial Magistrate First Class, Gariadhar (Bhavnagar)",
+        "status": "discharged",
+        "description": "Farmer demonstration regarding MSP cotton procurement centers under IPC Section 188. Discharged by Judicial Magistrate Court in 2022."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_101_2022.pdf",
     "filed_date": "2022-11-15",
     "source_id": "src-affidavit-archive"
@@ -9052,10 +9308,30 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "Special ACB Case No. 4/2015",
+        "court": "Additional Sessions Judge (Special ACB), Gandhinagar",
+        "status": "chargesheet",
+        "description": "Other Acts: Sections 7, 8, 13(1)(a), 13(1)(d), 13(2) Prevention of Corruption Act; Sec 202 CrPC. 2008 fisheries reservoir lease contract sanction proceeding."
+      },
+      {
+        "case_ref": "FIR: 27/2012, Andheri/Jogeshwari PS, Mumbai",
+        "court": "Mumbai Metropolitan Court",
+        "status": "fir",
+        "description": "IPC Sections: 419, 420, 465, 467, 477. Property and document dispute registered at Andheri/Jogeshwari PS, Mumbai."
+      },
+      {
+        "case_ref": "FIR: 62/2006, Andheri PS, Mumbai",
+        "court": "Andheri Chief Metropolitan Magistrate Court, Mumbai",
+        "status": "fir",
+        "description": "IPC Sections: 419, 420. Complaint registered under IPC 419 and 420 in Andheri, Mumbai."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_103_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=5176"
   },
   {
     "affidavit_id": "aff-mla-177-2022",
@@ -9078,10 +9354,42 @@
     },
     "education_level": "Graduate",
     "education_detail": "Gujarat University",
-    "declared_cases": [],
+    "declared_cases": [
+      {
+        "case_ref": "FIR: 11822004220566/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 151, 152, 153A, 186, 228, 307, 332, 337, 341, 352, 353, 427, 440, 120B. Other Acts: Sections 3, 5 Public Property Damage Act & Sec 135 GP Act. 2022 Par-Tapi-Narmada agitation clash at Khergam, Navsari."
+      },
+      {
+        "case_ref": "FIR: 11822004220561/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 323, 341, 427, 504, 506(2), 34, 120B. Other Acts: Sections 3, 5 Public Property Damage Act & Sec 135 GP Act. Protest gathering and road blockade case at Khergam."
+      },
+      {
+        "case_ref": "FIR: 11822004220560/2022, Khergam PS, Navsari",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "IPC Sections: 143, 147, 148, 149, 153A, 395, 450, 436, 427, 504, 34, 120B. Other Acts: Section 2 Flag Act 2002 & Sec 135 GP Act. 2022 agitation property damage and arson allegation at Khergam."
+      },
+      {
+        "case_ref": "FIR: 11822021221616/2022, Navsari Rural PS",
+        "court": "Navsari District Court",
+        "status": "fir",
+        "description": "Other Acts: Sections 131, 135 Gujarat Police Act. Public assembly prohibitory notification case in Navsari Rural."
+      },
+      {
+        "case_ref": "Faujdari Case No. 149/2018 · FIR: 80/2017, Jalalpore PS, Navsari",
+        "court": "Judicial First Class Magistrate, Navsari",
+        "status": "trial",
+        "description": "IPC Sections: 143, 353, 427, 447, 504, 186. Other Acts: Section 11 Gujarat Police Act. 2017 farmer demonstration in Jalalpore. Charges framed on 17 Sep 2019."
+      }
+    ],
     "affidavit_url": "https://affidavitarchive.nic.in/Candidate/MLA_177_2022.pdf",
     "filed_date": "2022-11-15",
-    "source_id": "src-affidavit-archive"
+    "source_id": "src-affidavit-archive",
+    "adr_url": "https://myneta.info/Gujarat2022/candidate.php?candidate_id=4946"
   },
   {
     "affidavit_id": "aff-p-rs-govind-dholakia-rs",

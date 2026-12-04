@@ -504,20 +504,6 @@
     "source_id": "src-gla-official"
   },
   {
-    "office_id": "off-mla-41",
-    "person_id": "p-mla-41",
-    "office_name_en": "MLA for Constituency 41",
-    "office_name_gu": "બેઠક 41 ના ધારાસભ્ય",
-    "office_name_hi": "सीट 41 के विधायक",
-    "level": "vidhan_sabha",
-    "term_start": "2022-12-08",
-    "term_end": null,
-    "is_current": true,
-    "constituency_id": "ac-41",
-    "portfolio": null,
-    "source_id": "src-gla-official"
-  },
-  {
     "office_id": "off-mla-42",
     "person_id": "p-mla-42",
     "office_name_en": "Member of Legislative Assembly",
@@ -995,7 +981,7 @@
   },
   {
     "office_id": "off-mla-80",
-    "person_id": "p-mla-80",
+    "person_id": "p-hemant-khava",
     "office_name_en": "Member of Legislative Assembly",
     "office_name_gu": "ધારાસભ્ય",
     "office_name_hi": "विधायक",
