@@ -452,6 +452,12 @@ export function renderStyles() {
       transition: background-color var(--dur-fast) var(--ease-out);
     }
     .theme-btn:hover { background: var(--accent-soft); color: var(--accent-text); }
+    #theme-icon-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 0;
+    }
 
     /* Hamburger Button (mobile/tablet only, animated 2-bar to X morph) */
     .hamburger-btn {
