@@ -162,6 +162,30 @@
           "200": { "description": "List of recent public changes." }
         }
       }
+    },
+    "/api/v1/insights": {
+      "get": {
+        "summary": "Gujarat Statewide & 34-District Insights Explorer",
+        "description": "Factual non-partisan seat, reservation, party, Form 26 legal declaration, and constituency-level aggregates across all 34 Gujarat districts and 182 Assembly Constituencies.",
+        "responses": {
+          "200": { "description": "Statewide summary and per-district constituency breakdown." }
+        }
+      }
+    },
+    "/api/v1/compare": {
+      "get": {
+        "summary": "Side-by-Side Representative Comparison",
+        "description": "Equal-treatment side-by-side comparison of two elected representatives using identical Form 26, legal status, election, and legislative schema.",
+        "parameters": [
+          { "name": "a", "in": "query", "required": true, "schema": { "type": "string" }, "description": "First representative person_id" },
+          { "name": "b", "in": "query", "required": true, "schema": { "type": "string" }, "description": "Second representative person_id" }
+        ],
+        "responses": {
+          "200": { "description": "Normalized side-by-side comparison payload for both representatives." },
+          "400": { "description": "Missing or identical representative IDs." },
+          "404": { "description": "Representative not found." }
+        }
+      }
     }
   }
 }

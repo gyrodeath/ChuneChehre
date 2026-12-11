@@ -17,6 +17,7 @@ import { renderHeroSection } from './ui/hero.js';
 import { renderDirectorySection } from './ui/directory.js';
 import { getProfileClientScript } from './ui/profileClient.js';
 import { renderElectionsSection, getElectionsClientScript } from './ui/elections.js';
+import { renderInsightsSection, renderCompareSection, renderCompareDock, getInsightsAndCompareClientScript } from './ui/insightsAndCompare.js';
 import { renderMethodologySection, renderCorrectionModal, renderChangeLogModal } from './ui/methodologyAndModals.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -237,6 +238,28 @@ export function requestHandler(req, res) {
       return sendJSON(200, { total: list.length, items: list, boundaries_last_updated: GUJARAT_METRICS.BOUNDARIES_LAST_UPDATED });
     }
 
+    // 6b. GUJARAT CONSTITUENCY & DISTRICT INSIGHTS EXPLORER
+    if (pathname === '/api/v1/insights' && method === 'GET') {
+      const insights = db.getGujaratInsights();
+      return sendJSON(200, { status: 'success', delimitation_info: GUJARAT_METRICS, ...insights });
+    }
+
+    // 6c. SIDE-BY-SIDE REPRESENTATIVE COMPARISON
+    if (pathname === '/api/v1/compare' && method === 'GET') {
+      const { a, b } = query;
+      if (!a || !b) {
+        return sendJSON(400, { error: 'Both representative IDs (a and b) are required for comparison.' });
+      }
+      if (a === b) {
+        return sendJSON(400, { error: 'Please select two distinct representatives to compare.' });
+      }
+      const comparison = db.comparePoliticians(a, b);
+      if (!comparison) {
+        return sendJSON(404, { error: 'One or both representatives not found.', a, b });
+      }
+      return sendJSON(200, { status: 'success', comparison });
+    }
+
     // 7. ELECTIONS IN REGION (F5)
     if (pathname === '/api/v1/elections' && method === 'GET') {
       const { constituencyId } = query;
@@ -373,6 +396,10 @@ ${renderHeroSection()}
 
 ${renderElectionsSection()}
 
+${renderInsightsSection()}
+
+${renderCompareSection()}
+
 ${renderDirectorySection()}
 
 ${renderMethodologySection()}
@@ -381,6 +408,8 @@ ${renderMethodologySection()}
 ${renderCorrectionModal()}
 
 ${renderChangeLogModal()}
+
+${renderCompareDock()}
 
 ${renderFooter()}
 
@@ -486,7 +515,36 @@ ${renderFooter()}
         no_data_level: 'આ સ્તર માટે સત્તાવાર રેકોર્ડ્સ ટૂંક સમયમાં ઉપલબ્ધ થશે.',
         select_ward_prompt: 'વોર્ડ પસંદ કરો...',
         nav_locate: 'સેવક શોધો',
+        nav_insights: 'ગુજરાત નકશો',
+        nav_compare: 'સરખામણી',
         nav_elections: 'ચૂંટણીઓ',
+        insights_title: 'ગુજરાત જિલ્લા અને બેઠક વિશ્લેષણ (Gujarat Insights Explorer)',
+        insights_subtitle: 'તમામ ૩૪ જિલ્લાઓ અને ૧૮૨ વિધાનસભા બેઠકોના સત્તાવાર આંકડા — પક્ષવાર, અનામત અને ફોર્મ ૨૬ વિગતો.',
+        insights_badge: 'ECI + Form 26 પ્રમાણિત',
+        insights_map_heading: '૩૪ જિલ્લા નકશો (Interactive 34-District Grid)',
+        reg_all: 'બધા (34)', reg_kachchh: 'કચ્છ', reg_north: 'ઉત્તર ગુજરાત', reg_saurashtra: 'સૌરાષ્ટ્ર', reg_central: 'મધ્ય ગુજરાત', reg_south: 'દક્ષિણ ગુજરાત',
+        kpi_districts: 'ગુજરાતના જિલ્લાઓ', kpi_vav_note: 'વાવ-થરાદ (ઓક્ટો. ૨૦૨૫) સહિત',
+        kpi_vs_seats: 'વિધાનસભા બેઠકો', kpi_parliament: 'સંસદ સભ્યો (ગુજરાત)',
+        kpi_form26: 'ફોર્મ ૨૬ કેસ જાહેરાત', kpi_cases_tracked: 'કુલ કેસ · ', kpi_women_mlas: 'મહિલા ધારાસભ્યો',
+        insights_party_chart: '૧૫મી ગુજરાત વિધાનસભા — પક્ષવાર બેઠકો (૧૮૨)',
+        insights_res_chart: 'અનામત બેઠકો અને ફોર્મ ૨૬ પારદર્શિતા',
+        kpi_zero_cases: '૦ કેસ જાહેર કરનાર ધારાસભ્યો (ફોર્મ ૨૬)', kpi_with_cases: '>=૧ કેસ જાહેર કરનાર ધારાસભ્યો (ફોર્મ ૨૬)',
+        seats_short: 'બેઠકો', seat_singular: 'બેઠક', cases_word: 'કેસ', case_singular: 'કેસ', btn_ladder_jump: 'લેડર જુઓ', local_bodies_lbl: 'સ્થાનિક સંસ્થાઓ',
+        ls_label: 'લોકસભા', rs_label: 'રાજ્યસભા', res_gen_short: 'સામાન્ય', res_sc_short: 'SC', res_st_short: 'ST',
+        res_gen_lbl: 'સામાન્ય (GEN)', res_st_lbl: 'અનુસૂચિત જનજાતિ (ST)', res_sc_lbl: 'અનુસૂચિત જાતિ (SC)',
+        votes_word: 'મત', attendance_word: 'હાજરી', questions_word: 'પ્રશ્નો', mplads_word: 'MPLADS વપરાશ',
+        compare_title: 'બે પ્રતિનિધિઓની તટસ્થ સરખામણી (Compare Two Sevaks)',
+        compare_subtitle: 'સમાન માપદંડો પર આધારિત તટસ્થ સરખામણી — સંપત્તિ, શિક્ષણ, કેસ વિગતો અને ચૂંટણી પરિણામ.',
+        compare_equal_badge: 'સમાન માપદંડ (Equal Treatment)',
+        compare_label_a: 'પ્રથમ પ્રતિનિધિ (Representative A)',
+        compare_label_b: 'બીજા પ્રતિનિધિ (Representative B)',
+        compare_swap_btn: 'અદલાબદલી', compare_run_btn: 'સરખામણી કરો', compare_clear_btn: 'રીસેટ',
+        compare_dock_go: 'સરખામણી જુઓ', compare_pick_prompt: 'પ્રતિનિધિ પસંદ કરો...',
+        compare_same_err: 'કૃપા કરીને સરખામણી માટે બે અલગ-અલગ પ્રતિનિધિઓ પસંદ કરો.',
+        compare_empty_hint: 'તટસ્થ સરખામણી જોવા માટે ઉપરથી બે પ્રતિનિધિઓ પસંદ કરો અથવા કોઈ પણ કાર્ડ પર "+ સરખાવો" ક્લિક કરો.',
+        compare_pick_second: 'સરખામણી માટે વધુ ૧ પ્રતિનિધિ પસંદ કરો',
+        compare_short: 'સરખાવો', compared_added: 'ઉમેરાયા',
+        no_achievements_short: 'સત્તાવાર ઓડિટ પેન્ડિંગ', verified_lbl: 'ચકાસાયેલ',
         nav_directory: 'ડિરેક્ટરી',
         nav_methodology: 'પદ્ધતિ અને તટસ્થતા',
         nav_changelog: 'ફેરફાર લોગ',
@@ -660,7 +718,36 @@ ${renderFooter()}
         no_data_level: 'इस स्तर के आधिकारिक रिकॉर्ड जल्द उपलब्ध होंगे।',
         select_ward_prompt: 'वार्ड चुनें...',
         nav_locate: 'सेवक खोजें',
+        nav_insights: 'गुजरात मानचित्र',
+        nav_compare: 'तुलना करें',
         nav_elections: 'चुनाव',
+        insights_title: 'गुजरात ज़िला एवं सीट विश्लेषण (Gujarat Insights Explorer)',
+        insights_subtitle: 'सभी 34 ज़िलों और 182 विधानसभा सीटों का आधिकारिक विश्लेषण — दलगत सीटें, आरक्षण और फॉर्म 26 विवरण।',
+        insights_badge: 'ECI + Form 26 सत्यापित',
+        insights_map_heading: '34 ज़िलों का इंटरैक्टिव मानचित्र (34-District Grid)',
+        reg_all: 'सभी (34)', reg_kachchh: 'कच्छ', reg_north: 'उत्तर गुजरात', reg_saurashtra: 'सौराष्ट्र', reg_central: 'मध्य गुजरात', reg_south: 'दक्षिण गुजरात',
+        kpi_districts: 'गुजरात के ज़िले', kpi_vav_note: 'वाव-थराद (अक्टू. 2025) सहित',
+        kpi_vs_seats: 'विधानसभा सीटें', kpi_parliament: 'संसद सदस्य (गुजरात)',
+        kpi_form26: 'फॉर्म 26 मामला घोषणा', kpi_cases_tracked: 'कुल मामले · ', kpi_women_mlas: 'महिला विधायक',
+        insights_party_chart: '15वीं गुजरात विधानसभा — दलगत सीट वितरण (182)',
+        insights_res_chart: 'आरक्षण और फॉर्म 26 पारदर्शिता',
+        kpi_zero_cases: '0 मामले घोषित करने वाले विधायक (फॉर्म 26)', kpi_with_cases: '>=1 मामला घोषित करने वाले विधायक (फॉर्म 26)',
+        seats_short: 'सीटें', seat_singular: 'सीट', cases_word: 'मामले', case_singular: 'मामला', btn_ladder_jump: 'लैडर देखें', local_bodies_lbl: 'स्थानीय निकाय',
+        ls_label: 'लोकसभा', rs_label: 'राज्यसभा', res_gen_short: 'सामान्य', res_sc_short: 'SC', res_st_short: 'ST',
+        res_gen_lbl: 'सामान्य (GEN)', res_st_lbl: 'अनुसूचित जनजाति (ST)', res_sc_lbl: 'अनुसूचित जाति (SC)',
+        votes_word: 'वोट', attendance_word: 'उपस्थिति', questions_word: 'प्रश्न', mplads_word: 'MPLADS उपयोग',
+        compare_title: 'दो जनप्रतिनिधियों की निष्पक्ष तुलना (Compare Two Sevaks)',
+        compare_subtitle: 'समान मापदंडों पर आधारित निष्पक्ष तुलना — संपत्ति, शिक्षा, मामले और चुनावी प्रदर्शन।',
+        compare_equal_badge: 'समान मापदंड (Equal Treatment)',
+        compare_label_a: 'प्रथम प्रतिनिधि (Representative A)',
+        compare_label_b: 'द्वितीय प्रतिनिधि (Representative B)',
+        compare_swap_btn: 'अदला-बदली', compare_run_btn: 'तुलना करें', compare_clear_btn: 'रीसेट',
+        compare_dock_go: 'तुलना देखें', compare_pick_prompt: 'प्रतिनिधि चुनें...',
+        compare_same_err: 'कृपया तुलना करने के लिए दो अलग-अलग प्रतिनिधि चुनें।',
+        compare_empty_hint: 'तुलना देखने के लिए ऊपर से दो प्रतिनिधि चुनें या किसी भी कार्ड पर "+ तुलना" क्लिक करें।',
+        compare_pick_second: 'तुलना के लिए 1 और प्रतिनिधि चुनें',
+        compare_short: 'तुलना', compared_added: 'जोड़ा गया',
+        no_achievements_short: 'आधिकारिक ऑडिट लंबित', verified_lbl: 'सत्यापित',
         nav_directory: 'निर्देशिका',
         nav_methodology: 'कार्यप्रणाली एवं तटस्थता',
         nav_changelog: 'परिवर्तन लॉग',
@@ -834,12 +921,40 @@ ${renderFooter()}
         no_data_level: 'Official records for this level will be available soon.',
         select_ward_prompt: 'Select Ward...',
         nav_locate: 'Locate',
+        nav_insights: 'Insights',
+        nav_compare: 'Compare',
         nav_elections: 'Elections',
         nav_directory: 'Directory',
         nav_methodology: 'Methodology',
         nav_changelog: 'Change Log',
         nav_export: 'Open Data',
-        nav_export: 'Open Data',
+        insights_title: 'Gujarat District & Constituency Insights Explorer',
+        insights_subtitle: 'Factual, non-partisan breakdown across all 34 Gujarat districts and 182 Assembly seats — party split, reservations, and Form 26 disclosures.',
+        insights_badge: 'ECI + Form 26 Verified',
+        insights_map_heading: 'Interactive 34-District Gujarat Grid',
+        reg_all: 'All (34)', reg_kachchh: 'Kachchh', reg_north: 'North Gujarat', reg_saurashtra: 'Saurashtra', reg_central: 'Central Gujarat', reg_south: 'South Gujarat',
+        kpi_districts: 'Gujarat Districts', kpi_vav_note: 'Includes Vav-Tharad (Oct 2025)',
+        kpi_vs_seats: 'Vidhan Sabha Seats', kpi_parliament: 'Parliament MPs (GJ)',
+        kpi_form26: 'Form 26 Case Disclosures', kpi_cases_tracked: 'tracked cases · ', kpi_women_mlas: 'women MLAs',
+        insights_party_chart: '15th Gujarat Assembly — Party Seat Split (182 Seats)',
+        insights_res_chart: 'Reservation & Form 26 Transparency Overview',
+        kpi_zero_cases: 'MLAs Declaring 0 Cases (Form 26)', kpi_with_cases: 'MLAs Declaring >=1 Case (Form 26)',
+        seats_short: 'Seats', seat_singular: 'Seat', cases_word: 'Cases', case_singular: 'Case', btn_ladder_jump: 'Ladder', local_bodies_lbl: 'Local Bodies',
+        ls_label: 'Lok Sabha', rs_label: 'Rajya Sabha', res_gen_short: 'GEN', res_sc_short: 'SC', res_st_short: 'ST',
+        res_gen_lbl: 'General (GEN)', res_st_lbl: 'Scheduled Tribe (ST)', res_sc_lbl: 'Scheduled Caste (SC)',
+        votes_word: 'votes', attendance_word: 'Attendance', questions_word: 'Questions', mplads_word: 'MPLADS Utilized',
+        compare_title: 'Compare Two Representatives (Equal-Treatment Matrix)',
+        compare_subtitle: 'Neutral side-by-side comparison using identical official fields — assets, education, Form 26 cases, and election outcomes.',
+        compare_equal_badge: 'Equal Treatment Schema',
+        compare_label_a: 'Representative A',
+        compare_label_b: 'Representative B',
+        compare_swap_btn: 'Swap', compare_run_btn: 'Compare', compare_clear_btn: 'Reset',
+        compare_dock_go: 'Compare Now', compare_pick_prompt: 'Select representative...',
+        compare_same_err: 'Please select two distinct representatives to compare.',
+        compare_empty_hint: 'Select any two representatives above (or click + Compare on any card) for a side-by-side comparison.',
+        compare_pick_second: 'Pick 1 more representative to compare',
+        compare_short: 'Compare', compared_added: 'Added',
+        no_achievements_short: 'Official audit pending', verified_lbl: 'Verified',
         skip_to_main: 'Skip to main content',
         elections_title: 'Elections in My Region',
         elections_desc: 'View past and upcoming elections for your region, official schedules, candidate affidavits, and certified results.',
@@ -968,6 +1083,11 @@ ${renderFooter()}
       populateACDropdown(allConstituencies);
       populateMCDropdown();
       populateElectionsACDropdown();
+      if (typeof renderInsightsUI === 'function') renderInsightsUI();
+      if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
+      if (typeof renderCompareDockUI === 'function') renderCompareDockUI();
+      if (typeof renderComparisonMatrix === 'function') renderComparisonMatrix();
+      if (typeof refreshDirectoryCompareButtons === 'function') refreshDirectoryCompareButtons();
     }
 
     async function init() {
@@ -995,6 +1115,8 @@ ${renderFooter()}
       loadLadder('ac-41');
       loadDirectory();
       loadElections('ac-41');
+      if (typeof loadInsightsData === 'function') loadInsightsData();
+      if (typeof loadCompareCandidatesPool === 'function') loadCompareCandidatesPool();
     }
 
     function populateDistrictDropdown() {
@@ -1520,6 +1642,7 @@ ${renderFooter()}
           constName = p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en;
         }
 
+        const inCmp = typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id);
         card.innerHTML = \`
           <div class="rep-row">
             \${renderMonogramAvatar(p, 56)}
@@ -1530,7 +1653,7 @@ ${renderFooter()}
             </div>
           </div>
           <div class="card-footer-bar">
-            <span class="rep-meta" style="font-size: 0.78rem;">\${dict.equal_rank_label}</span>
+            <button type="button" class="btn-compare-toggle\${inCmp ? ' is-added' : ''}" data-cmp-id="\${p.person_id}" onclick="toggleCompareCandidate('\${p.person_id}')">\${inCmp ? ('✓ ' + (dict.compared_added || 'Added')) : ('+ ' + (dict.compare_short || 'Compare'))}</button>
             <button type="button" class="btn-link-action" onclick="viewProfile('\${p.person_id}')">
               <span>\${dict.all_details}</span>
               \${svgIcon('arrowRight', 15)}
@@ -1559,7 +1682,19 @@ ${renderFooter()}
       searchTimer = setTimeout(() => loadDirectory(true), 250);
     }
 
+    function refreshDirectoryCompareButtons() {
+      const dict = I18N[currentLang];
+      document.querySelectorAll('.btn-compare-toggle[data-cmp-id]').forEach(btn => {
+        const pid = btn.getAttribute('data-cmp-id');
+        const added = typeof compareQueue !== 'undefined' && compareQueue.includes(pid);
+        btn.classList.toggle('is-added', added);
+        btn.textContent = added ? ('✓ ' + (dict.compared_added || 'Added')) : ('+ ' + (dict.compare_short || 'Compare'));
+      });
+    }
+
     ${getProfileClientScript()}
+
+    ${getInsightsAndCompareClientScript()}
 
     function openCorrectionModal() {
       const m = document.getElementById('modal-correction');

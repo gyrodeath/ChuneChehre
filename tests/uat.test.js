@@ -603,4 +603,57 @@ describe('ChuneChehre Comprehensive User Acceptance Testing (UAT)', () => {
     assert(htmlRes.rawBody.includes('સંપૂર્ણ યાદી જુઓ'), 'Gujarati full cases label required');
     assert(htmlRes.rawBody.includes('पूरी सूची देखें'), 'Hindi full cases label required');
   });
+
+  // =========================================================================
+  // UAT-19: Interactive Gujarat 34-District & 182-Seat Insights Explorer
+  // =========================================================================
+  test('UAT-19: /api/v1/insights returns complete 34-district & 182-AC factual aggregates and UI renders explorer', async () => {
+    const res = await apiCall({ url: '/api/v1/insights' });
+    assert.strictEqual(res.status, 200);
+    assert.strictEqual(res.body.status, 'success');
+
+    const s = res.body.statewide_summary;
+    assert.strictEqual(s.total_districts, 34, 'Must report all 34 districts');
+    assert.strictEqual(s.total_vidhan_sabha_seats, 182, 'Must report all 182 Vidhan Sabha seats');
+    assert.strictEqual(s.total_lok_sabha_seats, 26, 'Must report all 26 Lok Sabha seats');
+    assert.strictEqual(s.total_rajya_sabha_seats, 11, 'Must report all 11 Rajya Sabha seats');
+    assert.strictEqual(s.reservation_split.GEN + s.reservation_split.SC + s.reservation_split.ST, 182);
+    assert.strictEqual(s.mlas_with_declared_cases + s.mlas_zero_cases, 182);
+
+    assert.strictEqual(res.body.districts.length, 34, 'Must list all 34 districts');
+    const vav = res.body.districts.find(d => d.unit_id === 'dist-vav-tharad');
+    assert(vav && vav.is_new_2025 === true && vav.ac_count === 3, 'Vav-Tharad 34th district must list 3 ACs');
+
+    const ahmedabad = res.body.districts.find(d => d.unit_id === 'dist-ahmedabad');
+    assert.strictEqual(ahmedabad.ac_count, 21, 'Ahmedabad must contain 21 ACs');
+
+    const htmlRes = await apiCall({ url: '/' });
+    assert.strictEqual(htmlRes.status, 200);
+    assert(htmlRes.rawBody.includes('section-insights'), 'HTML must include Insights Explorer section');
+    assert(htmlRes.rawBody.includes('gujarat-district-cartogram'), 'HTML must include 34-district cartogram');
+  });
+
+  // =========================================================================
+  // UAT-20: Side-by-Side Representative Comparison (Principle 2 Equal Treatment)
+  // =========================================================================
+  test('UAT-20: /api/v1/compare enforces validation and equal-treatment schema across opposing parties', async () => {
+    const badRes = await apiCall({ url: '/api/v1/compare?a=p-bhupendra-patel&b=p-bhupendra-patel' });
+    assert.strictEqual(badRes.status, 400, 'Comparing identical person must fail with 400');
+
+    const cmpRes = await apiCall({ url: '/api/v1/compare?a=p-bhupendra-patel&b=p-jignesh-mevani' });
+    assert.strictEqual(cmpRes.status, 200);
+    assert.strictEqual(cmpRes.body.status, 'success');
+    assert.strictEqual(cmpRes.body.comparison.length, 2);
+
+    const [a, b] = cmpRes.body.comparison;
+    assert.deepStrictEqual(Object.keys(a).sort(), Object.keys(b).sort(), 'Comparison items must use identical schema');
+    assert.strictEqual(a.person.canonical_name_en, 'Bhupendra Patel');
+    assert.strictEqual(b.person.canonical_name_en, 'Jignesh Mevani');
+    assert.strictEqual(a.case_stats.total, 0);
+    assert(b.case_stats.total >= 10);
+
+    const htmlRes = await apiCall({ url: '/' });
+    assert(htmlRes.rawBody.includes('section-compare'), 'HTML must include Compare Representatives section');
+    assert(htmlRes.rawBody.includes('compare-dock'), 'HTML must include floating Compare dock');
+  });
 });

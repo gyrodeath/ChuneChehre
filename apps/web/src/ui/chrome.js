@@ -39,6 +39,14 @@ export function renderHeader() {
             ${getSvgIcon('mapPin', 15)}
             <span data-i18n="nav_locate">સેવક શોધો</span>
           </a>
+          <a href="#section-insights" class="nav-item" data-nav="insights" onclick="navigateSection('insights', 'insights-title', event)">
+            ${getSvgIcon('barChart', 15)}
+            <span data-i18n="nav_insights">ગુજરાત નકશો</span>
+          </a>
+          <a href="#section-compare" class="nav-item" data-nav="compare" onclick="navigateSection('compare', 'compare-title', event)">
+            ${getSvgIcon('compare', 15)}
+            <span data-i18n="nav_compare">સરખામણી</span>
+          </a>
           <a href="#section-elections" class="nav-item" data-nav="elections" onclick="navigateSection('elections', 'section-elections', event)">
             ${getSvgIcon('clock', 15)}
             <span data-i18n="nav_elections">ચૂંટણીઓ</span>
@@ -66,6 +74,14 @@ export function renderHeader() {
         <a href="#hero-title" class="mobile-nav-item" data-nav="locate" onclick="navigateSection('locate', 'hero-title', event); toggleMobileMenu();" aria-current="page">
           ${getSvgIcon('mapPin', 18)}
           <span data-i18n="nav_locate">સેવક શોધો</span>
+        </a>
+        <a href="#section-insights" class="mobile-nav-item" data-nav="insights" onclick="navigateSection('insights', 'insights-title', event); toggleMobileMenu();">
+          ${getSvgIcon('barChart', 18)}
+          <span data-i18n="nav_insights">ગુજરાત નકશો</span>
+        </a>
+        <a href="#section-compare" class="mobile-nav-item" data-nav="compare" onclick="navigateSection('compare', 'compare-title', event); toggleMobileMenu();">
+          ${getSvgIcon('compare', 18)}
+          <span data-i18n="nav_compare">સરખામણી</span>
         </a>
         <a href="#section-elections" class="mobile-nav-item" data-nav="elections" onclick="navigateSection('elections', 'section-elections', event); toggleMobileMenu();">
           ${getSvgIcon('clock', 18)}
@@ -127,6 +143,8 @@ export function renderFooter() {
         <h3 data-i18n="footer_nav_title">ઝડપી લિંક્સ (Navigation)</h3>
         <ul class="footer-links">
           <li><a href="#hero-title" data-i18n="footer_nav_locate">સેવક શોધો</a></li>
+          <li><a href="#section-insights" data-i18n="nav_insights">ગુજરાત નકશો</a></li>
+          <li><a href="#section-compare" data-i18n="nav_compare">સરખામણી</a></li>
           <li><a href="#section-elections" data-i18n="nav_elections">ચૂંટણીઓ (Elections)</a></li>
           <li><a href="#dir-title" data-i18n="footer_nav_dir">પ્રતિનિધિ ડિરેક્ટરી</a></li>
           <li><a href="#section-methodology" data-i18n="nav_methodology">તટસ્થતા અને પદ્ધતિ (Methodology)</a></li>

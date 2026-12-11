@@ -840,6 +840,218 @@ class DatabaseStore {
     this.load();
     return this.sources.get(sourceId) || null;
   }
+
+  // Statewide & District-Level Insights (Interactive Explorer)
+  getGujaratInsights() {
+    this.load();
+    const DISTRICT_REGIONS = {
+      'dist-kutch': 'kachchh',
+      'dist-vav-tharad': 'north',
+      'dist-banaskantha': 'north',
+      'dist-patan': 'north',
+      'dist-mehsana': 'north',
+      'dist-sabarkantha': 'north',
+      'dist-aravalli': 'north',
+      'dist-gandhinagar': 'north',
+      'dist-ahmedabad': 'central',
+      'dist-anand': 'central',
+      'dist-kheda': 'central',
+      'dist-mahisagar': 'central',
+      'dist-panchmahal': 'central',
+      'dist-dahod': 'central',
+      'dist-vadodara': 'central',
+      'dist-chhota-udepur': 'central',
+      'dist-surendranagar': 'saurashtra',
+      'dist-morbi': 'saurashtra',
+      'dist-rajkot': 'saurashtra',
+      'dist-jamnagar': 'saurashtra',
+      'dist-devbhumi-dwarka': 'saurashtra',
+      'dist-porbandar': 'saurashtra',
+      'dist-junagadh': 'saurashtra',
+      'dist-gir-somnath': 'saurashtra',
+      'dist-amreli': 'saurashtra',
+      'dist-bhavnagar': 'saurashtra',
+      'dist-botad': 'saurashtra',
+      'dist-narmada': 'south',
+      'dist-bharuch': 'south',
+      'dist-surat': 'south',
+      'dist-tapi': 'south',
+      'dist-dang': 'south',
+      'dist-navsari': 'south',
+      'dist-valsad': 'south'
+    };
+
+    const vsConstituencies = Array.from(this.constituencies.values())
+      .filter(c => c.level === 'vidhan_sabha')
+      .sort((a, b) => (a.number || 0) - (b.number || 0));
+    const lsCount = Array.from(this.constituencies.values()).filter(c => c.level === 'lok_sabha').length;
+    const rsCount = Array.from(this.officesHeld.values()).filter(o => o.level === 'rajya_sabha' && o.is_current).length;
+
+    const mlaOfficeByAc = new Map();
+    for (const o of this.officesHeld.values()) {
+      if (o.level === 'vidhan_sabha' && o.is_current && o.constituency_id) {
+        mlaOfficeByAc.set(o.constituency_id, o);
+      }
+    }
+
+    const casesByPerson = new Map();
+    for (const lc of this.legalCases.values()) {
+      if (!casesByPerson.has(lc.person_id)) casesByPerson.set(lc.person_id, []);
+      casesByPerson.get(lc.person_id).push(lc);
+    }
+
+    const affByPerson = new Map();
+    for (const aff of this.affidavits.values()) {
+      if (!affByPerson.has(aff.person_id)) affByPerson.set(aff.person_id, aff);
+    }
+
+    const reservationSplit = { GEN: 0, SC: 0, ST: 0 };
+    const partyCountsMap = new Map();
+    let womenMlas = 0;
+    let mlasWithCases = 0;
+    let mlasZeroCases = 0;
+    const seenMlaPersons = new Set();
+
+    const acRowsByDist = new Map();
+    for (const ac of vsConstituencies) {
+      const res = ac.reservation_type || 'GEN';
+      if (reservationSplit[res] !== undefined) reservationSplit[res]++;
+
+      const off = mlaOfficeByAc.get(ac.constituency_id);
+      const rep = off ? this.getPersonById(off.person_id) : null;
+      const party = rep?.party || null;
+      const pKey = party?.party_id || 'party-ind';
+      if (!partyCountsMap.has(pKey)) {
+        partyCountsMap.set(pKey, {
+          party_id: pKey,
+          abbreviation: party?.abbreviation || 'IND',
+          name_en: party?.name_en || 'Independent',
+          name_gu: party?.name_gu || 'અપક્ષ',
+          name_hi: party?.name_hi || 'निर्दलीय',
+          count: 0
+        });
+      }
+      partyCountsMap.get(pKey).count++;
+
+      const repCases = rep ? (casesByPerson.get(rep.person_id) || []) : [];
+      const resolvedCases = repCases.filter(c => c.is_resolved).length;
+      const repAff = rep ? affByPerson.get(rep.person_id) : null;
+
+      if (rep && !seenMlaPersons.has(rep.person_id)) {
+        seenMlaPersons.add(rep.person_id);
+        if (rep.gender === 'F') womenMlas++;
+        if (repCases.length > 0) mlasWithCases++;
+        else mlasZeroCases++;
+      }
+
+      if (!acRowsByDist.has(ac.admin_unit_id)) acRowsByDist.set(ac.admin_unit_id, []);
+      acRowsByDist.get(ac.admin_unit_id).push({
+        constituency_id: ac.constituency_id,
+        number: ac.number,
+        name_en: ac.name_en,
+        name_gu: ac.name_gu,
+        name_hi: ac.name_hi,
+        reservation_type: res,
+        mla: rep ? {
+          person_id: rep.person_id,
+          canonical_name_en: rep.canonical_name_en,
+          canonical_name_gu: rep.canonical_name_gu,
+          canonical_name_hi: rep.canonical_name_hi,
+          gender: rep.gender,
+          party_id: pKey,
+          party_abbr: party?.abbreviation || 'IND',
+          cases_count: repCases.length,
+          resolved_cases_count: resolvedCases,
+          formatted_assets: repAff?.declared_assets?.formatted_total || null
+        } : null
+      });
+    }
+
+    const districtsList = Array.from(this.adminUnits.values())
+      .filter(u => u.unit_type === 'district')
+      .map(d => {
+        const acs = acRowsByDist.get(d.unit_id) || [];
+        const dRes = { GEN: 0, SC: 0, ST: 0 };
+        const dParties = {};
+        let dCasesMlas = 0;
+        for (const ac of acs) {
+          if (dRes[ac.reservation_type] !== undefined) dRes[ac.reservation_type]++;
+          const abbr = ac.mla?.party_abbr || 'IND';
+          dParties[abbr] = (dParties[abbr] || 0) + 1;
+          if (ac.mla && ac.mla.cases_count > 0) dCasesMlas++;
+        }
+        const lbs = Array.from(this.localBodies.values()).filter(b => b.admin_unit_id === d.unit_id);
+        return {
+          unit_id: d.unit_id,
+          name_en: d.name_en,
+          name_gu: d.name_gu,
+          name_hi: d.name_hi,
+          region: DISTRICT_REGIONS[d.unit_id] || 'central',
+          is_new_2025: d.unit_id === 'dist-vav-tharad',
+          ac_count: acs.length,
+          reservation_counts: dRes,
+          party_counts: dParties,
+          cases_mla_count: dCasesMlas,
+          local_bodies_count: lbs.length,
+          constituencies: acs
+        };
+      })
+      .sort((a, b) => a.name_en.localeCompare(b.name_en));
+
+    const partyBreakdown = Array.from(partyCountsMap.values()).sort((a, b) => b.count - a.count);
+
+    return {
+      statewide_summary: {
+        total_districts: districtsList.length,
+        total_vidhan_sabha_seats: vsConstituencies.length,
+        total_lok_sabha_seats: lsCount,
+        total_rajya_sabha_seats: rsCount,
+        total_politicians_indexed: this.people.size,
+        reservation_split: reservationSplit,
+        women_mlas_count: womenMlas,
+        mlas_with_declared_cases: mlasWithCases,
+        mlas_zero_cases: mlasZeroCases,
+        total_legal_cases_tracked: this.legalCases.size,
+        party_breakdown_mlas: partyBreakdown
+      },
+      districts: districtsList
+    };
+  }
+
+  // Side-by-Side Representative Comparison (Principle 2: Equal Treatment)
+  comparePoliticians(personIdA, personIdB) {
+    this.load();
+    const profA = this.getPoliticianProfile(personIdA);
+    const profB = this.getPoliticianProfile(personIdB);
+    if (!profA || !profB) return null;
+
+    const normalizeForCompare = (prof) => {
+      const aff = prof.affidavits?.[0] || null;
+      const cases = prof.cases || [];
+      const resolvedCount = cases.filter(c => c.is_resolved).length;
+      const convictedCount = cases.filter(c => c.current_status === 'convicted').length;
+      const pendingCount = cases.length - resolvedCount - convictedCount;
+      const latestContest = prof.contests?.[0] || null;
+      const latestLeg = prof.legislativeActivities?.[0] || null;
+
+      return {
+        person: prof.person,
+        latest_affidavit: aff,
+        case_stats: {
+          total: cases.length,
+          pending: pendingCount,
+          convicted: convictedCount,
+          resolved: resolvedCount
+        },
+        achievements_count: (prof.achievements || []).length,
+        achievements: (prof.achievements || []).slice(0, 3),
+        latest_contest: latestContest,
+        legislative_summary: latestLeg
+      };
+    };
+
+    return [normalizeForCompare(profA), normalizeForCompare(profB)];
+  }
 }
 
 export const db = new DatabaseStore();

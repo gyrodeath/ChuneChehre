@@ -39,7 +39,8 @@ const ICON_PATHS = {
   menu: '<path d="M4 6h16M4 12h16M4 18h16"/>',
   sprout: '<path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8ZM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z"/>',
   barChart: '<path d="M3 3v18h18M9 17V9M14 17V5M19 17v-4"/>',
-  chevronDown: '<path d="m6 9 6 6 6-6"/>'
+  chevronDown: '<path d="m6 9 6 6 6-6"/>',
+  compare: '<path d="M7 16V4m0 0-3 3m3-3 3 3M17 8v12m0 0-3-3m3 3 3-3"/>'
 };
 
 export function getSvgIcon(name, size = 16, cls = 'ui-icon') {

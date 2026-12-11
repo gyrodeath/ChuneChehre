@@ -15,6 +15,20 @@ export function getProfileClientScript() {
       openCorrectionModal();
     }
 
+    function toggleProfileModalCompare(personId, btn) {
+      if (typeof toggleCompareCandidate === 'function') {
+        toggleCompareCandidate(personId);
+      }
+      if (!btn) return;
+      const dict = (typeof I18N !== 'undefined' && I18N[currentLang]) || {};
+      const added = typeof compareQueue !== 'undefined' && compareQueue.includes(personId);
+      btn.classList.toggle('is-added', added);
+      const sp = btn.querySelector('span');
+      if (sp) {
+        sp.textContent = added ? ('✓ ' + (dict.compared_added || 'Added')) : ('+ ' + (dict.compare_short || 'Compare'));
+      }
+    }
+
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -542,6 +556,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
             '</div>' +
           '</div>' +
           '<div class="dialog-header-actions">' +
+            '<button type="button" class="btn-compare-toggle' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ' is-added' : '') + '" onclick="toggleProfileModalCompare(\\'' + escapeHtml(p.person_id) + '\\', this)">' + svgIcon('compare', 14) + ' <span>' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ('✓ ' + escapeHtml(dict.compared_added || 'Added')) : ('+ ' + escapeHtml(dict.compare_short || 'Compare'))) + '</span></button>' +
             '<button type="button" class="btn-secondary" style="font-size:0.8rem;" onclick="openTargetCorrection(\\'person\\', \\'' + escapeHtml(p.person_id) + '\\')">' + svgIcon('alertCircle', 15) + ' <span>' + escapeHtml(dict.report_btn_short || 'Correction') + '</span></button>' +
             '<button type="button" class="icon-close-btn" onclick="closeProfileModal()" aria-label="' + escapeHtml(dict.close_btn) + '">' + svgIcon('xMark', 18) + '</button>' +
           '</div>' +
