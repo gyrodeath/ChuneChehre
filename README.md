@@ -18,6 +18,8 @@ Every fact displayed on the platform—from election margins and Form 26 asset a
   - Balanced record: **Legal Cases** (following the presumption-of-innocence taxonomy `allegation → fir → chargesheet → trial → convicted / acquitted / discharged / quashed / closed` and dual-reviewer gate) alongside **Work & Achievements**
   - Legislative attendance and performance metrics
 - **Elections in My Region (`/api/v1/elections`)**: Historical and scheduled election views with candidate vote shares, margins, NOTA counts, and party-switch context.
+- **Gujarat 34-District & 182-Seat Insights Explorer (`/api/v1/insights`)**: Interactive 34-district grid (including Vav-Tharad) with regional filters (Kachchh, North, Saurashtra, Central, South), statewide party/reservation/Form 26 summaries, and per-district constituency drill-downs.
+- **Side-by-Side Representative Comparison (`/api/v1/compare`)**: Equal-treatment comparison matrix and floating Compare Dock to compare any two representatives across assets, liabilities, education, income, Form 26 legal case counts, election results, achievements, and legislative activity.
 - **Corrections, Right of Reply & Public Change Log (`/api/v1/corrections`, `/api/v1/changelog`)**: Public channel for citizens to submit source-backed error reports and for representatives to submit verified responses, backed by an immutable public change log.
 - **Open Data & OpenAPI 3.1 (`/api/openapi.json`, `/api/v1/export/*`)**: Machine-readable JSON exports and OpenAPI specification.
 - **Privacy & Security by Design**: Zero third-party analytics/tracking cookies, self-hosted `.woff2` fonts, OWASP ASVS L2 HTTP security headers (CSP, HSTS, `X-Frame-Options: DENY`), and automated DPDP Act data-minimization checks blocking private fields (Aadhaar, PAN, personal phone/email, home address).
@@ -93,6 +95,8 @@ Full specification available at `/api/openapi.json` (`apps/web/src/openapi.json`
 | `GET` | `/api/v1/local-bodies` | List Municipal Corporations (17), District Panchayats (34), Municipalities, Taluka & Gram Panchayats |
 | `GET` | `/api/v1/local-bodies/:id/wards` | List wards and corporators for a municipal corporation |
 | `GET` | `/api/v1/districts` | List Gujarat districts (34, including Vav-Tharad) |
+| `GET` | `/api/v1/insights` | Statewide and per-district (34 districts, 182 ACs) factual insights explorer |
+| `GET` | `/api/v1/compare` | Equal-treatment side-by-side comparison of two representatives (`?a=&b=`) |
 | `GET` | `/api/v1/elections` | Regional election results and schedules |
 | `POST` | `/api/v1/corrections` | Submit an error report, source citation, or representative right-of-reply |
 | `GET` | `/api/v1/changelog` | Immutable public log of data modifications |
