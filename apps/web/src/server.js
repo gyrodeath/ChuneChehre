@@ -6,6 +6,7 @@ import http from 'node:http';
 import url from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
+import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { db } from '@chunechehre/database';
 import { MultiScriptSearchEngine } from '@chunechehre/search';
@@ -62,6 +63,38 @@ function setSecurityHeaders(res) {
   res.setHeader('Cache-Control', 'public, max-age=60, s-maxage=300, stale-while-revalidate=600');
 }
 
+// Per-IP sliding-window in-memory rate limiter (only enforced on real HTTP sockets)
+const rateBuckets = new Map();
+function checkRateLimit(req, bucketKey, maxReqs, windowMs) {
+  const ip = req.socket?.remoteAddress;
+  if (!ip) return { allowed: true };
+  const key = `${ip}:${bucketKey}`;
+  const now = Date.now();
+  let hits = rateBuckets.get(key) || [];
+  hits = hits.filter(t => now - t < windowMs);
+  if (hits.length >= maxReqs) {
+    rateBuckets.set(key, hits);
+    return { allowed: false, retryAfterSec: Math.ceil((windowMs - (now - hits[0])) / 1000) || 1 };
+  }
+  hits.push(now);
+  rateBuckets.set(key, hits);
+  if (rateBuckets.size > 5000) {
+    // Bounded memory guard
+    const firstKey = rateBuckets.keys().next().value;
+    rateBuckets.delete(firstKey);
+  }
+  return { allowed: true };
+}
+
+function escapeServerHtml(s) {
+  return String(s ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 export function requestHandler(req, res) {
   setSecurityHeaders(res);
 
@@ -69,6 +102,7 @@ export function requestHandler(req, res) {
   const pathname = parsedUrl.pathname;
   const query = parsedUrl.query;
   const method = req.method;
+  const acceptsGzip = String(req.headers?.['accept-encoding'] || '').includes('gzip');
 
   // CORS for API (restricted to self in production)
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -81,12 +115,32 @@ export function requestHandler(req, res) {
     return;
   }
 
-  const sendJSON = (statusCode, data, extraHeaders = {}) => {
+  const sendCompressed = (statusCode, contentType, bodyStr, extraHeaders = {}) => {
+    const rawBuf = Buffer.isBuffer(bodyStr) ? bodyStr : Buffer.from(String(bodyStr), 'utf8');
+    if (acceptsGzip && rawBuf.length > 1024) {
+      const gz = zlib.gzipSync(rawBuf, { level: 6 });
+      res.writeHead(statusCode, {
+        'Content-Type': contentType,
+        'Content-Encoding': 'gzip',
+        'Vary': 'Accept-Encoding',
+        ...extraHeaders
+      });
+      res.end(gz);
+      return;
+    }
     res.writeHead(statusCode, {
-      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Type': contentType,
       ...extraHeaders
     });
-    res.end(JSON.stringify(data, null, 2));
+    res.end(bodyStr);
+  };
+
+  const sendJSON = (statusCode, data, extraHeaders = {}) => {
+    sendCompressed(statusCode, 'application/json; charset=utf-8', JSON.stringify(data, null, 2), extraHeaders);
+  };
+
+  const sendHTML = (statusCode, html, extraHeaders = {}) => {
+    sendCompressed(statusCode, 'text/html; charset=utf-8', html, extraHeaders);
   };
 
   try {
@@ -97,7 +151,19 @@ export function requestHandler(req, res) {
 
     // 2. LOCATE YOUR SEVAK (F1)
     if (pathname === '/api/v1/locate' && method === 'GET') {
+      const rl = checkRateLimit(req, 'locate', 40, 30000);
+      if (!rl.allowed) {
+        return sendJSON(429, { error: 'Rate limit exceeded. Please wait before retrying.', retry_after_seconds: rl.retryAfterSec }, { 'Retry-After': String(rl.retryAfterSec) });
+      }
       const { constituencyId, districtId, talukaId, pincode, lat, lon, localBodyId, wardId, gramPanchayatId } = query;
+      db.load();
+
+      if (constituencyId && !db.constituencies.get(constituencyId)) {
+        return sendJSON(404, { error: 'Constituency not found', constituencyId });
+      }
+      if (districtId && !db.adminUnits.get(districtId)) {
+        return sendJSON(404, { error: 'District not found', districtId });
+      }
 
       let resolvedConstituencyId = constituencyId;
       let resolvedLocalBodyId = localBodyId;
@@ -105,8 +171,18 @@ export function requestHandler(req, res) {
       let resolvedGramPanchayatId = gramPanchayatId;
 
       // Check PIN code
-      if (pincode) {
-        const pinMatch = pincodes.find(p => p.pincode === pincode.trim());
+      if (pincode !== undefined) {
+        const cleanPin = String(pincode).trim();
+        if (!/^\d{6}$/.test(cleanPin)) {
+          return sendJSON(400, {
+            status: 'invalid_pincode',
+            pincode: cleanPin,
+            message_en: 'PIN code must be exactly 6 numeric digits.',
+            message_gu: 'પિન કોડ બરાબર ૬ અંકનો હોવો જોઈએ.',
+            message_hi: 'पिन कोड ठीक 6 अंकों का होना चाहिए।'
+          });
+        }
+        const pinMatch = pincodes.find(p => p.pincode === cleanPin);
         if (pinMatch) {
           if (pinMatch.requires_disambiguation && !constituencyId) {
             return sendJSON(200, {
@@ -124,17 +200,25 @@ export function requestHandler(req, res) {
         } else {
           return sendJSON(200, {
             status: 'pincode_not_found',
-            pincode,
+            pincode: cleanPin,
             message_en: 'PIN code not found in current directory. Please use district dropdown.',
+            message_gu: 'આ પિન કોડ હાલની ડિરેક્ટરીમાં મળ્યો નથી. કૃપા કરીને જિલ્લા ડ્રોપડાઉનનો ઉપયોગ કરો.',
+            message_hi: 'यह पिन कोड वर्तमान निर्देशिका में नहीं मिला। कृपया जिला ड्रॉपडाउन का उपयोग करें।',
             delimitation_info: GUJARAT_METRICS
           });
         }
       }
 
       // Point-in-polygon resolution (Stateless, client-side or rounded)
-      if (lat && lon && !resolvedConstituencyId) {
+      if ((lat !== undefined || lon !== undefined) && !resolvedConstituencyId) {
         const rLat = parseFloat(lat);
         const rLon = parseFloat(lon);
+        if (!Number.isFinite(rLat) || !Number.isFinite(rLon) || rLat < -90 || rLat > 90 || rLon < -180 || rLon > 180) {
+          return sendJSON(400, {
+            status: 'invalid_coordinates',
+            message_en: 'Valid numeric latitude and longitude coordinates are required.'
+          });
+        }
         // Match against sample boundaries
         if (boundariesGeoJSON?.features) {
           for (const f of boundariesGeoJSON.features) {
@@ -145,6 +229,16 @@ export function requestHandler(req, res) {
               break;
             }
           }
+        }
+        if (!resolvedConstituencyId) {
+          return sendJSON(200, {
+            status: 'outside_mapped_polygons',
+            message_en: 'Coordinates could not be matched to a digitized polygon in Gujarat. Please select your District and Constituency manually.',
+            message_gu: 'લોકેશન ગુજરાતના ડિજિટાઇઝ્ડ મતવિસ્તારમાં મેપ થઈ શક્યું નથી. કૃપા કરીને જિલ્લો અને બેઠક પસંદ કરો.',
+            message_hi: 'निर्देशांक गुजरात के किसी डिजिटाइज़्ड क्षेत्र से मेल नहीं खाए। कृपया जिला और निर्वाचन क्षेत्र चुनें।',
+            delimitation_info: GUJARAT_METRICS,
+            ladder: []
+          });
         }
       }
 
@@ -167,19 +261,32 @@ export function requestHandler(req, res) {
 
     // 3. POLITICIANS DIRECTORY (F2)
     if (pathname === '/api/v1/politicians' && method === 'GET') {
-      const { q, level, partyId, limit = 50, offset = 0 } = query;
+      const rl = checkRateLimit(req, 'politicians', 35, 30000);
+      if (!rl.allowed) {
+        return sendJSON(429, { error: 'Rate limit exceeded for directory search. Please retry shortly.', retry_after_seconds: rl.retryAfterSec }, { 'Retry-After': String(rl.retryAfterSec) });
+      }
+      const { q, level, partyId, limit = 50, offset = 0, fields } = query;
+      if (query.limit !== undefined && (!/^\d+$/.test(String(query.limit)) || parseInt(query.limit, 10) < 1)) {
+        return sendJSON(400, { error: 'Invalid limit parameter. Must be a positive integer.' });
+      }
+      if (query.offset !== undefined && !/^\d+$/.test(String(query.offset))) {
+        return sendJSON(400, { error: 'Invalid offset parameter. Must be a non-negative integer.' });
+      }
+
+      const parsedLimit = Math.min(1000, Math.max(1, parseInt(limit, 10) || 50));
+      const parsedOffset = Math.max(0, parseInt(offset, 10) || 0);
 
       let resultsList;
       if (q && q.trim()) {
         resultsList = searchEngine.search(q.trim(), {
-          limit: parseInt(limit, 10),
+          limit: parsedLimit,
           level,
           partyId
         });
         return sendJSON(200, {
           total: resultsList.length,
-          limit: parseInt(limit, 10),
-          offset: parseInt(offset, 10),
+          limit: parsedLimit,
+          offset: parsedOffset,
           items: resultsList
         });
       }
@@ -188,8 +295,9 @@ export function requestHandler(req, res) {
         level,
         partyId,
         query: q,
-        limit: parseInt(limit, 10),
-        offset: parseInt(offset, 10)
+        limit: parsedLimit,
+        offset: parsedOffset,
+        fields
       });
       return sendJSON(200, paginated);
     }
@@ -263,6 +371,10 @@ export function requestHandler(req, res) {
     // 7. ELECTIONS IN REGION (F5)
     if (pathname === '/api/v1/elections' && method === 'GET') {
       const { constituencyId } = query;
+      db.load();
+      if (constituencyId && !db.constituencies.get(constituencyId)) {
+        return sendJSON(404, { error: 'Constituency not found', constituencyId });
+      }
       const elections = db.getElectionsInRegion(constituencyId);
       return sendJSON(200, {
         total: elections.length,
@@ -273,16 +385,28 @@ export function requestHandler(req, res) {
 
     // 8. SUBMIT CORRECTION / RIGHT OF REPLY (F6)
     if (pathname === '/api/v1/corrections' && method === 'POST') {
+      const rl = checkRateLimit(req, 'corrections_post', 10, 60000);
+      if (!rl.allowed) {
+        return sendJSON(429, { error: 'Too many submissions from this IP. Please wait before trying again.', retry_after_seconds: rl.retryAfterSec }, { 'Retry-After': String(rl.retryAfterSec) });
+      }
       let body = '';
-      req.on('data', chunk => { body += chunk; });
+      let tooLarge = false;
+      req.on('data', chunk => {
+        body += chunk;
+        if (body.length > 32768 && !tooLarge) {
+          tooLarge = true;
+          sendJSON(413, { error: 'Request payload exceeds 32 KB maximum.' });
+        }
+      });
       req.on('end', () => {
+        if (tooLarge) return;
         try {
-          const payload = JSON.parse(body);
+          const payload = JSON.parse(body || '{}');
           auditDataMinimization(payload);
 
-          if (!payload.target_table || !payload.target_id || !payload.submission_type || !payload.message) {
+          if (!payload.target_table || !payload.target_id || !payload.submission_type || !payload.message || !String(payload.message).trim()) {
             return sendJSON(400, {
-              error: 'Validation failed: target_table, target_id, submission_type, and message are required.'
+              error: 'Validation failed: target_table, target_id, submission_type, and non-empty message are required.'
             });
           }
 
@@ -351,19 +475,55 @@ export function requestHandler(req, res) {
       return;
     }
 
-    // 11. STATIC HTML CLIENT (PWA & Full Interactive Web UI)
-    if (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/gu/') || pathname.startsWith('/hi/') || pathname.startsWith('/en/')) {
-      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
-      const html = renderClientHTML();
-      res.end(html);
+    // 11. SEO INFRASTRUCTURE (/robots.txt, /sitemap.xml, /methodology, /politicians/:id)
+    if (pathname === '/robots.txt' && method === 'GET') {
+      const protoHost = req.headers?.host ? `http://${req.headers.host}` : 'http://localhost:3000';
+      sendCompressed(200, 'text/plain; charset=utf-8', `User-agent: *\nAllow: /\nSitemap: ${protoHost}/sitemap.xml\n`);
       return;
+    }
+
+    if (pathname === '/sitemap.xml' && method === 'GET') {
+      const protoHost = req.headers?.host ? `http://${req.headers.host}` : 'http://localhost:3000';
+      const peopleList = db.listPeople({ limit: 1000 }).items;
+      const staticUrls = ['/', '/gu/', '/hi/', '/en/', '/methodology'];
+      const xmlEntries = [
+        ...staticUrls.map(u => `<url><loc>${escapeServerHtml(protoHost + u)}</loc></url>`),
+        ...peopleList.map(p => `<url><loc>${escapeServerHtml(protoHost + '/politicians/' + p.person_id)}</loc></url>`)
+      ].join('\n  ');
+      sendCompressed(
+        200,
+        'application/xml; charset=utf-8',
+        `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${xmlEntries}\n</urlset>\n`
+      );
+      return;
+    }
+
+    if ((pathname === '/methodology' || pathname === '/methodology/') && method === 'GET') {
+      return sendHTML(200, renderMethodologyPageHTML());
+    }
+
+    if (pathname.startsWith('/politicians/') && method === 'GET') {
+      const id = decodeURIComponent(pathname.replace('/politicians/', '').replace(/\/$/, ''));
+      const profile = db.getPoliticianProfile(id);
+      if (!profile) {
+        return sendHTML(404, `<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>Representative Not Found | ChuneChehre</title><style>${renderStyles()}</style></head><body><main class="container" style="padding:48px 16px;"><h1>Representative not found</h1><p>No record exists for ID <code>${escapeServerHtml(id)}</code>.</p><p><a href="/">Return to ChuneChehre Home</a></p></main></body></html>`);
+      }
+      const protoHost = req.headers?.host ? `http://${req.headers.host}` : 'http://localhost:3000';
+      return sendHTML(200, renderPoliticianProfilePageHTML(profile, protoHost));
+    }
+
+    // 12. STATIC HTML CLIENT (PWA & Full Interactive Web UI)
+    if (pathname === '/' || pathname === '/index.html' || pathname.startsWith('/gu/') || pathname.startsWith('/hi/') || pathname.startsWith('/en/')) {
+      const routeLang = pathname.startsWith('/en/') ? 'en' : pathname.startsWith('/hi/') ? 'hi' : 'gu';
+      const protoHost = req.headers?.host ? `http://${req.headers.host}` : 'http://localhost:3000';
+      return sendHTML(200, renderClientHTML(routeLang, protoHost, pathname));
     }
 
     // Default 404
     sendJSON(404, { error: 'Endpoint not found', path: pathname });
   } catch (err) {
     console.error('Server error:', err);
-    sendJSON(500, { error: 'Internal Server Error', message: err.message });
+    sendJSON(500, { error: 'Internal Server Error' });
   }
 }
 
@@ -371,15 +531,130 @@ export function createServer() {
   return http.createServer(requestHandler);
 }
 
-function renderClientHTML() {
+function renderPoliticianProfilePageHTML(profile, origin) {
+  const p = profile.person || {};
+  const office = (p.offices || [])[0] || {};
+  const party = p.party || {};
+  const con = p.constituency || {};
+  const aff = (profile.affidavits || [])[0] || {};
+  const cases = profile.cases || [];
+  const achs = profile.achievements || [];
+  const canonicalUrl = `${origin}/politicians/${encodeURIComponent(p.person_id)}`;
+  const desc = `${p.canonical_name_en} (${party.abbreviation || 'IND'}) — ${office.office_name_en || 'Public Representative'}${con.name_en ? ', ' + con.name_en : ''}, Gujarat. Verified official source dossier on ChuneChehre.`;
+  const jsonLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: p.canonical_name_en,
+    alternateName: [p.canonical_name_gu, p.canonical_name_hi].filter(Boolean),
+    jobTitle: office.office_name_en || 'Elected Representative',
+    affiliation: party.name_en ? { '@type': 'Organization', name: party.name_en } : undefined,
+    url: canonicalUrl
+  }).replace(/</g, '\\u003c');
+
+  const casesHtml = cases.length === 0
+    ? '<p>No criminal cases declared / tracked from official Form 26 or eCourts records.</p>'
+    : `<ul>${cases.map(c => `<li><strong>[${escapeServerHtml((c.current_status || 'allegation').toUpperCase())}]</strong> ${escapeServerHtml(c.summary_en || c.sections_invoked || 'Court matter')}${c.source?.url ? ` — <a href="${escapeServerHtml(c.source.url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</li>`).join('')}</ul>`;
+
+  const achHtml = achs.length === 0
+    ? '<p>Data not yet available from legislative/official records.</p>'
+    : `<ul>${achs.map(a => `<li><strong>${escapeServerHtml(a.title_en || 'Official Record')}</strong>: ${escapeServerHtml(a.description_en || '')}${a.source?.url ? ` — <a href="${escapeServerHtml(a.source.url)}" target="_blank" rel="noopener noreferrer">Source</a>` : ''}</li>`).join('')}</ul>`;
+
   return `<!DOCTYPE html>
-<html lang="gu" dir="ltr">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे) - ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ</title>
-  <meta name="description" content="ગુજરાતના તમામ જનપ્રતિનિધિઓ વિશે સત્તાવાર, તટસ્થ અને પુરાવા-આધારિત જાહેર માહિતી પ્લેટફોર્મ.">
+  <title>${escapeServerHtml(p.canonical_name_en)} (${escapeServerHtml(party.abbreviation || 'IND')}) | ChuneChehre Gujarat</title>
+  <meta name="description" content="${escapeServerHtml(desc)}">
+  <link rel="canonical" href="${escapeServerHtml(canonicalUrl)}">
+  <script type="application/ld+json">${jsonLd}</script>
+  <style>${renderStyles()}</style>
+</head>
+<body>
+  <main class="container" style="padding:32px 16px; max-width:920px;">
+    <p><a href="/">← Back to ChuneChehre Gujarat Directory</a></p>
+    <article class="ladder-card" style="padding:24px;">
+      <h1>${escapeServerHtml(p.canonical_name_en)} <small>(${escapeServerHtml(p.canonical_name_gu || '')} / ${escapeServerHtml(p.canonical_name_hi || '')})</small></h1>
+      <p><strong>Office:</strong> ${escapeServerHtml(office.office_name_en || 'Data not yet available')} | <strong>Party:</strong> ${escapeServerHtml(party.name_en || 'Independent')} | <strong>Constituency:</strong> ${escapeServerHtml(con.name_en || 'N/A')}</p>
+      <p><strong>Declared Assets (Form 26):</strong> ${escapeServerHtml(aff.declared_assets?.formatted_total || aff.declared_assets?.label_en || 'Data not yet available')} ${aff.source?.url ? `(<a href="${escapeServerHtml(aff.source.url)}" target="_blank" rel="noopener noreferrer">Official Source</a>)` : ''}</p>
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(280px,1fr)); gap:16px; margin-top:20px;">
+        <section aria-labelledby="ssr-cases">
+          <h2 id="ssr-cases">Cases &amp; Controversies</h2>
+          ${casesHtml}
+        </section>
+        <section aria-labelledby="ssr-work">
+          <h2 id="ssr-work">Work &amp; Achievements</h2>
+          ${achHtml}
+        </section>
+      </div>
+    </article>
+  </main>
+</body>
+</html>`;
+}
+
+function renderMethodologyPageHTML() {
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Methodology &amp; Neutrality Standards | ChuneChehre</title>
+  <meta name="description" content="Editorial neutrality charter, official source standards, 9-stage legal status taxonomy, and DPDP compliance policy of ChuneChehre Gujarat.">
+  <style>${renderStyles()}</style>
+</head>
+<body>
+  <main class="container" style="padding:32px 16px; max-width:920px;">
+    <p><a href="/">← Back to ChuneChehre Home</a></p>
+    ${renderMethodologySection()}
+  </main>
+</body>
+</html>`;
+}
+
+function renderClientHTML(routeLang = 'gu', origin = 'http://localhost:3000', pathname = '/') {
+  const metaByLang = {
+    gu: {
+      title: 'ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे) - ગુજરાતના ચૂંટાયેલા પ્રતિનિધિઓ',
+      desc: 'ગુજરાતના તમામ જનપ્રતિનિધિઓ વિશે સત્તાવાર, તટસ્થ અને પુરાવા-આધારિત જાહેર માહિતી પ્લેટફોર્મ.'
+    },
+    hi: {
+      title: 'ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા) - गुजरात के निर्वाचित जनप्रतिनिधि',
+      desc: 'गुजरात के सभी जनप्रतिनिधियों के लिए आधिकारिक, निष्पक्ष और प्रमाण-आधारित नागरिक सूचना मंच।'
+    },
+    en: {
+      title: 'ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे) - Gujarat Elected Representatives',
+      desc: 'Non-partisan, source-verified civic registry of Gujarat MPs, MLAs, Corporators, District & Gram Panchayats.'
+    }
+  };
+  const m = metaByLang[routeLang] || metaByLang.gu;
+  const canonicalUrl = `${origin}${pathname === '/index.html' ? '/' : pathname}`;
+  const siteLd = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'ChuneChehre',
+    url: origin,
+    inLanguage: ['gu', 'hi', 'en'],
+    description: m.desc
+  }).replace(/</g, '\\u003c');
+
+  return `<!DOCTYPE html>
+<html lang="${routeLang}" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeServerHtml(m.title)}</title>
+  <meta name="description" content="${escapeServerHtml(m.desc)}">
+  <meta property="og:title" content="${escapeServerHtml(m.title)}">
+  <meta property="og:description" content="${escapeServerHtml(m.desc)}">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="${escapeServerHtml(canonicalUrl)}">
+  <link rel="alternate" hreflang="gu" href="${escapeServerHtml(origin)}/gu/">
+  <link rel="alternate" hreflang="hi" href="${escapeServerHtml(origin)}/hi/">
+  <link rel="alternate" hreflang="en" href="${escapeServerHtml(origin)}/en/">
+  <link rel="alternate" hreflang="x-default" href="${escapeServerHtml(origin)}/">
   <meta name="theme-color" content="#1e293b">
+  <script type="application/ld+json">${siteLd}</script>
   <style>${renderStyles()}</style>
 </head>
 <body>
@@ -415,12 +690,14 @@ ${renderFooter()}
 
   <script>
     ${getClientIconScript()}
-    let currentLang = 'gu';
+    let currentLang = (document.documentElement.lang === 'hi' || document.documentElement.lang === 'en') ? document.documentElement.lang : 'gu';
     let lastLadderData = null;
     let lastDisambigData = null;
     let allDistricts = [];
     let allConstituencies = [];
     let allLocalBodies = [];
+    let allTalukas = [];
+    let allGps = [];
 
     const I18N = {
       gu: {
@@ -435,6 +712,10 @@ ${renderFooter()}
         opt_select_district: 'બધા જિલ્લાઓ...',
         label_ac: 'વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)',
         opt_select_ac: 'બેઠક પસંદ કરો...',
+        label_taluka: 'તાલુકો / તાલુકા પંચાયત (Taluka)',
+        opt_select_taluka: 'તાલુકો પસંદ કરો (વૈકલ્પિક)...',
+        label_gp: 'ગામ / ગ્રામ પંચાયત (Village / Gram Panchayat)',
+        opt_select_gp: 'ગ્રામ પંચાયત પસંદ કરો (વૈકલ્પિક)...',
         label_mc: 'મહાનગરપાલિકા (Municipal Corporation - 17 Corps)',
         opt_select_mc: 'મહાનગરપાલિકા પસંદ કરો...',
         label_ward: 'વોર્ડ (Ward)',
@@ -463,6 +744,7 @@ ${renderFooter()}
         opt_muni: 'નગરપાલિકા પ્રમુખ (Municipality Presidents)',
         opt_tp: 'તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)',
         opt_gp: 'સરપંચ (Gram Panchayat Sarpanch)',
+        opt_former: 'પૂર્વ જનપ્રતિનિધિઓ (Former Office-Holders)',
         principles_title: 'સિદ્ધાંતો અને તટસ્થતા (Non-Partisan Methodology)',
         method_kicker: 'જાહેર ડેટા નિયમો',
         p_source: '<strong>પુરાવા આધારિત (Source-Backed):</strong> દરેક હકીકત સાથે સત્તાવાર સરકારી દસ્તાવેજ, કોર્ટ આદેશ અથવા ચૂંટણી પંચની લિંક હોય છે. કોઈ પણ પુરાવા વગર માહિતી પ્રકાશિત થતી નથી.',
@@ -477,6 +759,7 @@ ${renderFooter()}
         corr_opt_source: 'નવો સત્તાવાર સ્રોત (Submit Verified Source)',
         corr_opt_reply: 'પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)',
         corr_lbl_name: 'તમારું નામ (Name - Optional)',
+        corr_name_placeholder: 'તમારું નામ...',
         corr_lbl_email: 'સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)',
         corr_lbl_msg: 'વિગત / પુરાવા લિંક (Details & Evidence URL)',
         corr_btn_submit: 'સબમિટ કરો (Submit)',
@@ -624,7 +907,13 @@ ${renderFooter()}
         trust_eci: 'ECI પ્રમાણિત',
         trust_gla: 'GLA સત્તાવાર',
         trust_privacy: 'ઝીરો ટ્રેકર્સ (DPDP સુરક્ષિત)',
-        trust_open: 'ઓપન સોર્સ (AGPL-3.0)'
+        trust_open: 'ઓપન સોર્સ (AGPL-3.0)',
+        net_err: 'નેટવર્ક ખામી: ડેટા લોડ કરી શકાયો નથી.',
+        retry_btn: 'ફરી પ્રયાસ કરો',
+        corr_err_empty: 'કૃપા કરીને ઓછામાં ઓછા ૫ અક્ષરોમાં વિગતો દાખલ કરો.',
+        corr_err_long: 'સંદેશ ૪૦૦૦ અક્ષરોથી વધુ ન હોવો જોઈએ.',
+        corr_err_email: 'કૃપા કરીને માન્ય ઈમેલ સરનામું દાખલ કરો અથવા ખાલી રાખો.',
+        corr_submitting: 'મોકલાઈ રહ્યું છે...'
       },
       hi: {
         site_subtitle: 'गुजरात के निर्वाचित प्रतिनिधियों के बारे में आधिकारिक सार्वजनिक जानकारी',
@@ -638,6 +927,10 @@ ${renderFooter()}
         opt_select_district: 'सभी ज़िले...',
         label_ac: 'विधानसभा सीट (Assembly Constituency - 182 Seats)',
         opt_select_ac: 'सीट चुनें...',
+        label_taluka: 'तालुका / तालुका पंचायत (Taluka)',
+        opt_select_taluka: 'तालुका चुनें (वैकल्पिक)...',
+        label_gp: 'ग्राम / ग्राम पंचायत (Village / Gram Panchayat)',
+        opt_select_gp: 'ग्राम पंचायत चुनें (वैकल्पिक)...',
         label_mc: 'नगर निगम (Municipal Corporation - 17 Corps)',
         opt_select_mc: 'नगर निगम चुनें...',
         label_ward: 'वार्ड (Ward)',
@@ -666,6 +959,7 @@ ${renderFooter()}
         opt_muni: 'नगरपालिका अध्यक्ष (Municipality Presidents)',
         opt_tp: 'तालुका पंचायत अध्यक्ष (Taluka Panchayat Presidents)',
         opt_gp: 'सरपंच (Gram Panchayat Sarpanch)',
+        opt_former: 'पूर्व जनप्रतिनिधि (Former Office-Holders)',
         principles_title: 'सिद्धांत और तटस्थता (Non-Partisan Methodology)',
         method_kicker: 'सार्वजनिक डेटा नियम',
         p_source: '<strong>प्रमाण आधारित (Source-Backed):</strong> प्रत्येक तथ्य के साथ आधिकारिक सरकारी दस्तावेज, अदालत के आदेश या चुनाव आयोग का लिंक होता है। बिना स्रोत के कोई जानकारी प्रकाशित नहीं होती।',
@@ -680,6 +974,7 @@ ${renderFooter()}
         corr_opt_source: 'नया आधिकारिक स्रोत (Submit Verified Source)',
         corr_opt_reply: 'प्रतिनिधि की ओर से आधिकारिक उत्तर (Official Right of Reply)',
         corr_lbl_name: 'आपका नाम (Name - Optional)',
+        corr_name_placeholder: 'आपका नाम...',
         corr_lbl_email: 'संपर्क ईमेल (Email - DPDP सुरक्षित / Encrypted Hash)',
         corr_lbl_msg: 'विवरण / साक्ष्य लिंक (Details & Evidence URL)',
         corr_btn_submit: 'सबमिट करें (Submit)',
@@ -827,7 +1122,13 @@ ${renderFooter()}
         trust_eci: 'ECI सत्यापित',
         trust_gla: 'GLA आधिकारिक',
         trust_privacy: 'ज़ीरो ट्रैकर्स (DPDP सुरक्षित)',
-        trust_open: 'ओपन सोर्स (AGPL-3.0)'
+        trust_open: 'ओपन सोर्स (AGPL-3.0)',
+        net_err: 'नेटवर्क त्रुटि: डेटा लोड नहीं हो सका।',
+        retry_btn: 'पुनः प्रयास करें',
+        corr_err_empty: 'कृपया कम से कम 5 अक्षरों का विवरण दर्ज करें।',
+        corr_err_long: 'संदेश 4000 अक्षरों से अधिक नहीं हो सकता।',
+        corr_err_email: 'कृपया एक मान्य ईमेल पता दर्ज करें या खाली छोड़ दें।',
+        corr_submitting: 'भेजा जा रहा है...'
       },
       en: {
         site_subtitle: "Official public information on Gujarat's elected representatives",
@@ -841,6 +1142,10 @@ ${renderFooter()}
         opt_select_district: 'All Districts...',
         label_ac: 'Assembly Constituency (182 Seats)',
         opt_select_ac: 'Select Constituency...',
+        label_taluka: 'Taluka / Taluka Panchayat',
+        opt_select_taluka: 'Select Taluka (optional)...',
+        label_gp: 'Village / Gram Panchayat',
+        opt_select_gp: 'Select Gram Panchayat (optional)...',
         label_mc: 'Municipal Corporation (17 Corps)',
         opt_select_mc: 'Select Municipal Corporation...',
         label_ward: 'Ward',
@@ -869,6 +1174,7 @@ ${renderFooter()}
         opt_muni: 'Municipality Presidents',
         opt_tp: 'Taluka Panchayat Presidents',
         opt_gp: 'Gram Panchayat Sarpanch',
+        opt_former: 'Former Office-Holders',
         principles_title: 'Principles & Non-Partisan Methodology',
         method_kicker: 'Public Data Governance Charter',
         p_source: '<strong>Source-Backed:</strong> Every fact displays an official government document, court order, or ECI verification link. No source, no publication.',
@@ -883,6 +1189,7 @@ ${renderFooter()}
         corr_opt_source: 'Submit Verified Source',
         corr_opt_reply: 'Official Right of Reply (from Representative\\'s Office)',
         corr_lbl_name: 'Your Name (Optional)',
+        corr_name_placeholder: 'Your name (optional)...',
         corr_lbl_email: 'Contact Email (DPDP Protected / Encrypted Hash)',
         corr_lbl_msg: 'Details & Primary Evidence URL',
         corr_btn_submit: 'Submit Request',
@@ -1030,7 +1337,13 @@ ${renderFooter()}
         trust_eci: 'ECI Verified',
         trust_gla: 'GLA Official',
         trust_privacy: 'Zero Trackers (DPDP Compliant)',
-        trust_open: 'Open Source (AGPL-3.0)'
+        trust_open: 'Open Source (AGPL-3.0)',
+        net_err: 'Network error: Unable to load data.',
+        retry_btn: 'Retry',
+        corr_err_empty: 'Please enter at least 5 non-whitespace characters.',
+        corr_err_long: 'Details must not exceed 4000 characters.',
+        corr_err_email: 'Please enter a valid email address or leave blank.',
+        corr_submitting: 'Submitting...'
       }
     };
 
@@ -1079,8 +1392,14 @@ ${renderFooter()}
       if (searchInput && dict.search_placeholder) {
         searchInput.placeholder = dict.search_placeholder;
       }
+      const corrNameInput = document.getElementById('corr-name');
+      if (corrNameInput && dict.corr_name_placeholder) {
+        corrNameInput.placeholder = dict.corr_name_placeholder;
+      }
       populateDistrictDropdown();
       populateACDropdown(allConstituencies);
+      populateTalukaDropdown();
+      populateGPDropdown();
       populateMCDropdown();
       populateElectionsACDropdown();
       if (typeof renderInsightsUI === 'function') renderInsightsUI();
@@ -1090,33 +1409,62 @@ ${renderFooter()}
       if (typeof refreshDirectoryCompareButtons === 'function') refreshDirectoryCompareButtons();
     }
 
+    async function fetchJsonSafe(url, opts) {
+      const res = await fetch(url, opts);
+      let data = null;
+      try { data = await res.json(); } catch {}
+      if (!res.ok) {
+        throw new Error((data && (data.error || data.message_en)) || ('HTTP ' + res.status));
+      }
+      return data;
+    }
+
     async function init() {
-      // 1. Fetch districts
-      const distRes = await fetch('/api/v1/districts');
-      const distData = await distRes.json();
-      allDistricts = distData.items || [];
-      populateDistrictDropdown();
+      const dict = I18N[currentLang] || I18N.gu;
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        const active = b.getAttribute('data-lang') === currentLang;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      if (currentLang !== 'gu') applyTranslations();
 
-      // 2. Fetch constituencies
-      const acRes = await fetch('/api/v1/constituencies?level=vidhan_sabha');
-      const acData = await acRes.json();
-      allConstituencies = acData.items || [];
-      populateACDropdown(allConstituencies);
-      populateElectionsACDropdown();
+      try {
+        const [distData, acData, mcData, tpData, gpData] = await Promise.all([
+          fetchJsonSafe('/api/v1/districts'),
+          fetchJsonSafe('/api/v1/constituencies?level=vidhan_sabha'),
+          fetchJsonSafe('/api/v1/local-bodies?bodyType=municipal_corp'),
+          fetchJsonSafe('/api/v1/local-bodies?bodyType=taluka_panchayat'),
+          fetchJsonSafe('/api/v1/local-bodies?bodyType=gram_panchayat')
+        ]);
+        allDistricts = distData.items || [];
+        allConstituencies = acData.items || [];
+        allLocalBodies = mcData.items || [];
+        allTalukas = tpData.items || [];
+        allGps = gpData.items || [];
 
-      // 3. Fetch Municipal Corporations (17 Corps)
-      const mcRes = await fetch('/api/v1/local-bodies');
-      const mcData = await mcRes.json();
-      allLocalBodies = mcData.items || [];
-      populateMCDropdown();
+        populateDistrictDropdown();
+        populateACDropdown(allConstituencies);
+        populateTalukaDropdown();
+        populateGPDropdown();
+        populateElectionsACDropdown();
+        populateMCDropdown();
 
-      // Default load Ghatlodia (AC 41 - CM seat)
-      document.getElementById('sel-ac').value = 'ac-41';
-      loadLadder('ac-41');
-      loadDirectory();
-      loadElections('ac-41');
-      if (typeof loadInsightsData === 'function') loadInsightsData();
-      if (typeof loadCompareCandidatesPool === 'function') loadCompareCandidatesPool();
+        document.getElementById('sel-ac').value = 'ac-41';
+        loadLadder('ac-41');
+        loadDirectory();
+        if (typeof loadInsightsData === 'function') loadInsightsData();
+        if (typeof loadCompareCandidatesPool === 'function') loadCompareCandidatesPool();
+        const urlPol = new URLSearchParams(location.search).get('politician');
+        if (urlPol) setTimeout(() => viewProfile(urlPol), 200);
+      } catch (err) {
+        const lCont = document.getElementById('ladder-container');
+        if (lCont) {
+          lCont.removeAttribute('aria-busy');
+          lCont.innerHTML = '<div class="ladder-card" role="alert" style="border-color:var(--error-border);background:var(--error-bg);color:var(--error-text);">' +
+            escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) +
+            ' <div style="margin-top:8px;"><button type="button" class="btn-secondary" onclick="init()">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
+        }
+      }
     }
 
     function populateDistrictDropdown() {
@@ -1180,9 +1528,53 @@ ${renderFooter()}
       mcSelect.value = prevVal;
     }
 
+    function populateTalukaDropdown(districtId) {
+      const talSelect = document.getElementById('sel-taluka');
+      if (!talSelect) return;
+      const dict = I18N[currentLang] || I18N.gu;
+      const prevVal = talSelect.value;
+      const list = districtId ? allTalukas.filter(t => t.admin_unit_id === districtId) : allTalukas;
+      talSelect.innerHTML = '<option value="">' + escapeHtml(dict.opt_select_taluka || 'Select Taluka...') + '</option>';
+      list.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.local_body_id;
+        let tName = (t.name_gu || t.name_en) + ' (' + t.name_en + ')';
+        if (currentLang === 'en') tName = t.name_en;
+        else if (currentLang === 'hi') tName = (t.name_hi || t.name_gu || t.name_en) + ' (' + t.name_en + ')';
+        opt.textContent = tName;
+        talSelect.appendChild(opt);
+      });
+      if (Array.from(talSelect.options).some(o => o.value === prevVal)) talSelect.value = prevVal;
+    }
+
+    function populateGPDropdown(districtId) {
+      const gpSelect = document.getElementById('sel-gp');
+      if (!gpSelect) return;
+      const dict = I18N[currentLang] || I18N.gu;
+      const prevVal = gpSelect.value;
+      const list = districtId ? allGps.filter(g => g.admin_unit_id === districtId) : allGps;
+      gpSelect.innerHTML = '<option value="">' + escapeHtml(dict.opt_select_gp || 'Select Gram Panchayat...') + '</option>';
+      list.forEach(g => {
+        const opt = document.createElement('option');
+        opt.value = g.local_body_id;
+        let gName = (g.name_gu || g.name_en) + ' (' + g.name_en + ')';
+        if (currentLang === 'en') gName = g.name_en;
+        else if (currentLang === 'hi') gName = (g.name_hi || g.name_gu || g.name_en) + ' (' + g.name_en + ')';
+        opt.textContent = gName;
+        gpSelect.appendChild(opt);
+      });
+      if (Array.from(gpSelect.options).some(o => o.value === prevVal)) gpSelect.value = prevVal;
+    }
+
     function onDistrictChange() {
       const dId = document.getElementById('sel-district').value;
       const acSelect = document.getElementById('sel-ac');
+      populateTalukaDropdown(dId);
+      populateGPDropdown(dId);
+      const talEl = document.getElementById('sel-taluka');
+      const gpEl = document.getElementById('sel-gp');
+      if (talEl) talEl.value = '';
+      if (gpEl) gpEl.value = '';
       if (!dId) {
         populateACDropdown(allConstituencies);
       } else {
@@ -1193,6 +1585,10 @@ ${renderFooter()}
           loadLadder();
         }
       }
+    }
+
+    function onTalukaOrGPChange() {
+      loadLadder();
     }
 
     function onLocateClick() {
@@ -1228,29 +1624,32 @@ ${renderFooter()}
       const dict = I18N[currentLang];
       const mcId = document.getElementById('sel-mc').value;
       const wardSelect = document.getElementById('sel-ward');
-      wardSelect.innerHTML = \`<option value="">\${dict.select_ward_prompt}</option>\`;
+      wardSelect.innerHTML = '<option value="">' + escapeHtml(dict.select_ward_prompt) + '</option>';
       if (!mcId) return;
 
-      const res = await fetch('/api/v1/local-bodies/' + mcId + '/wards');
-      const data = await res.json();
-      const wards = data.items || [];
-      if (wards.length === 0) {
-        wardSelect.innerHTML = \`<option value="">\${dict.wards_pending}</option>\`;
-      } else {
-        wards.forEach(w => {
-          const opt = document.createElement('option');
-          opt.value = w.ward_id;
-          let wName = w.name_gu + ' (' + w.name_en + ')';
-          if (currentLang === 'en') wName = w.name_en;
-          else if (currentLang === 'hi') wName = (w.name_hi || w.name_gu) + ' (' + w.name_en + ')';
-          opt.textContent = dict.ward_prefix + w.ward_number + ': ' + wName;
-          wardSelect.appendChild(opt);
-        });
-        if (wards.length > 0) {
-          wardSelect.value = wards[0].ward_id;
+      try {
+        const data = await fetchJsonSafe('/api/v1/local-bodies/' + encodeURIComponent(mcId) + '/wards');
+        const wards = data.items || [];
+        if (wards.length === 0) {
+          wardSelect.innerHTML = '<option value="">' + escapeHtml(dict.wards_pending) + '</option>';
+        } else {
+          wards.forEach(w => {
+            const opt = document.createElement('option');
+            opt.value = w.ward_id;
+            let wName = w.name_gu + ' (' + w.name_en + ')';
+            if (currentLang === 'en') wName = w.name_en;
+            else if (currentLang === 'hi') wName = (w.name_hi || w.name_gu) + ' (' + w.name_en + ')';
+            opt.textContent = dict.ward_prefix + w.ward_number + ': ' + wName;
+            wardSelect.appendChild(opt);
+          });
+          if (wards.length > 0) {
+            wardSelect.value = wards[0].ward_id;
+          }
         }
+        loadLadderMC();
+      } catch (err) {
+        showLocateFeedback((dict.net_err || 'Network error:') + ' ' + err.message);
       }
-      loadLadderMC();
     }
 
     function showLadderSkeleton() {
@@ -1260,24 +1659,40 @@ ${renderFooter()}
       cont.innerHTML = '<div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card"></div>';
     }
 
+    function showLadderError(err, retryCall) {
+      const dict = I18N[currentLang] || I18N.gu;
+      const cont = document.getElementById('ladder-container');
+      if (!cont) return;
+      cont.removeAttribute('aria-busy');
+      cont.innerHTML = '<div class="ladder-card" role="alert" style="border-color:var(--error-border);background:var(--error-bg);color:var(--error-text);">' +
+        escapeHtml((dict.net_err || 'Network error:') + ' ' + (err?.message || 'Request failed')) +
+        '<div style="margin-top:10px;"><button type="button" class="btn-secondary" onclick="' + retryCall + '">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
+    }
+
     async function loadLadderMC() {
       showLadderSkeleton();
       const mcId = document.getElementById('sel-mc').value;
       const wardId = document.getElementById('sel-ward').value;
       let url = '/api/v1/locate?';
-      if (mcId) url += 'localBodyId=' + mcId;
-      if (wardId) url += '&wardId=' + wardId;
+      if (mcId) url += 'localBodyId=' + encodeURIComponent(mcId);
+      if (wardId) url += '&wardId=' + encodeURIComponent(wardId);
 
-      const res = await fetch(url);
-      const data = await res.json();
-      renderLadder(data.ladder);
+      try {
+        const data = await fetchJsonSafe(url);
+        renderLadder(data.ladder);
+      } catch (err) {
+        showLadderError(err, 'loadLadderMC()');
+      }
     }
 
     async function loadLadderGP(gpId) {
       showLadderSkeleton();
-      const res = await fetch('/api/v1/locate?gramPanchayatId=' + gpId);
-      const data = await res.json();
-      renderLadder(data.ladder);
+      try {
+        const data = await fetchJsonSafe('/api/v1/locate?gramPanchayatId=' + encodeURIComponent(gpId));
+        renderLadder(data.ladder);
+      } catch (err) {
+        showLadderError(err, "loadLadderGP('" + escapeHtml(gpId) + "')");
+      }
     }
 
     function showLocateFeedback(msg) {
@@ -1362,21 +1777,23 @@ ${renderFooter()}
       const dict = I18N[currentLang];
       showLocateFeedback('');
       const pin = document.getElementById('input-pin').value.trim();
-      if (!pin || pin.length !== 6) {
+      if (!/^[0-9]{6}$/.test(pin)) {
         showLocateFeedback(dict.pin_invalid);
         return;
       }
-      const res = await fetch('/api/v1/locate?pincode=' + encodeURIComponent(pin));
-      const data = await res.json();
-
-      if (data.status === 'disambiguation_required') {
-        renderDisambigBox(data);
-      } else if (data.status === 'success') {
-        renderDisambigBox(null);
-        renderLadder(data.ladder);
-      } else {
-        renderDisambigBox(null);
-        showLocateFeedback(data['message_' + currentLang] || data.message_en || 'PIN code not found.');
+      try {
+        const data = await fetchJsonSafe('/api/v1/locate?pincode=' + encodeURIComponent(pin));
+        if (data.status === 'disambiguation_required') {
+          renderDisambigBox(data);
+        } else if (data.status === 'success') {
+          renderDisambigBox(null);
+          renderLadder(data.ladder);
+        } else {
+          renderDisambigBox(null);
+          showLocateFeedback(data['message_' + currentLang] || data.message_en || 'PIN code not found.');
+        }
+      } catch (err) {
+        showLocateFeedback((dict.net_err || 'Network error:') + ' ' + err.message);
       }
     }
 
@@ -1388,11 +1805,18 @@ ${renderFooter()}
         return;
       }
       navigator.geolocation.getCurrentPosition(async (pos) => {
-        const lat = pos.coords.latitude.toFixed(2);
-        const lon = pos.coords.longitude.toFixed(2);
-        const res = await fetch('/api/v1/locate?lat=' + lat + '&lon=' + lon);
-        const data = await res.json();
-        renderLadder(data.ladder);
+        try {
+          const lat = pos.coords.latitude.toFixed(2);
+          const lon = pos.coords.longitude.toFixed(2);
+          const data = await fetchJsonSafe('/api/v1/locate?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon));
+          if (data.status === 'outside_mapped_polygons') {
+            showLocateFeedback(data['message_' + currentLang] || data.message_en);
+          } else {
+            renderLadder(data.ladder);
+          }
+        } catch (err) {
+          showLocateFeedback((dict.net_err || 'Network error:') + ' ' + err.message);
+        }
       }, (err) => {
         showLocateFeedback(dict.geo_error + err.message);
       });
@@ -1402,19 +1826,26 @@ ${renderFooter()}
       showLadderSkeleton();
       const acId = explicitAcId || document.getElementById('sel-ac').value;
       const dId = document.getElementById('sel-district').value;
-      let url = '/api/v1/locate?';
-      if (acId) url += 'constituencyId=' + acId;
-      if (dId) url += '&districtId=' + dId;
+      const talId = document.getElementById('sel-taluka')?.value || '';
+      const gpId = document.getElementById('sel-gp')?.value || '';
+      const params = new URLSearchParams();
+      if (acId) params.set('constituencyId', acId);
+      if (dId) params.set('districtId', dId);
+      if (talId) params.set('talukaId', talId);
+      if (gpId) params.set('gramPanchayatId', gpId);
 
-      const res = await fetch(url);
-      const data = await res.json();
-      renderLadder(data.ladder);
+      try {
+        const data = await fetchJsonSafe('/api/v1/locate?' + params.toString());
+        renderLadder(data.ladder);
 
-      // Auto-sync elections section
-      if (acId) {
-        const elecAcSelect = document.getElementById('sel-elections-ac');
-        if (elecAcSelect) elecAcSelect.value = acId;
-        loadElections(acId);
+        // Auto-sync elections section
+        if (acId) {
+          const elecAcSelect = document.getElementById('sel-elections-ac');
+          if (elecAcSelect) elecAcSelect.value = acId;
+          loadElections(acId);
+        }
+      } catch (err) {
+        showLadderError(err, 'loadLadder()');
       }
     }
 
@@ -1607,10 +2038,21 @@ ${renderFooter()}
 
       let url = '/api/v1/politicians?limit=' + DIR_LIMIT + '&offset=' + dirOffset;
       if (q) url += '&q=' + encodeURIComponent(q);
-      if (level) url += '&level=' + level;
+      if (level) url += '&level=' + encodeURIComponent(level);
 
-      const res = await fetch(url);
-      const data = await res.json();
+      let data;
+      try {
+        data = await fetchJsonSafe(url);
+      } catch (err) {
+        grid.removeAttribute('aria-busy');
+        if (dirOffset === 0) {
+          grid.innerHTML = '<div class="empty-state" role="alert" style="border-color:var(--error-border);background:var(--error-bg);color:var(--error-text);">' +
+            escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) +
+            ' <div style="margin-top:8px;"><button type="button" class="btn-secondary" onclick="loadDirectory(true)">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
+        }
+        if (pagBox) pagBox.style.display = 'none';
+        return;
+      }
       grid.removeAttribute('aria-busy');
       if (dirOffset === 0) grid.innerHTML = '';
 
@@ -1697,6 +2139,7 @@ ${renderFooter()}
     ${getInsightsAndCompareClientScript()}
 
     function openCorrectionModal() {
+      lastFocusedBeforeModal = document.activeElement;
       const m = document.getElementById('modal-correction');
       const fb = document.getElementById('corr-feedback');
       if (fb) { fb.style.display = 'none'; fb.textContent = ''; }
@@ -1707,40 +2150,74 @@ ${renderFooter()}
     function closeCorrectionModal() {
       document.getElementById('modal-correction').style.display = 'none';
       activeCorrectionTarget = { table: 'person', id: 'general-feedback' };
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
+      }
     }
+    let corrSubmitting = false;
     async function submitCorrection() {
+      if (corrSubmitting) return;
+      const dict = I18N[currentLang] || I18N.gu;
       const type = document.getElementById('corr-type').value;
-      const name = document.getElementById('corr-name').value;
-      const email = document.getElementById('corr-email').value;
-      const msg = document.getElementById('corr-msg').value;
+      const name = document.getElementById('corr-name').value.trim();
+      const email = document.getElementById('corr-email').value.trim();
+      const rawMsg = document.getElementById('corr-msg').value;
+      const msg = rawMsg.trim();
       const fb = document.getElementById('corr-feedback');
+      const submitBtn = document.querySelector('#modal-correction .btn-primary');
 
-      if (!msg.trim()) {
-        if (fb) { fb.textContent = 'કૃપા કરીને વિગતો દાખલ કરો / Please enter details.'; fb.style.display = 'block'; }
+      const showCorrAlert = (text, isErr) => {
+        if (!fb) return;
+        fb.textContent = text;
+        fb.style.display = 'block';
+        fb.style.borderColor = isErr ? 'var(--error-border)' : 'var(--verified-border)';
+        fb.style.background = isErr ? 'var(--error-bg)' : 'var(--verified-bg)';
+        fb.style.color = isErr ? 'var(--error-text)' : 'var(--verified-text)';
+      };
+
+      if (msg.length < 5) {
+        showCorrAlert(dict.corr_err_empty || 'Please enter at least 5 characters.', true);
+        return;
+      }
+      if (msg.length > 4000) {
+        showCorrAlert(dict.corr_err_long || 'Message must not exceed 4000 characters.', true);
+        return;
+      }
+      if (email && !/^[^ @]+@[^ @]+[.][^ @]{2,}$/.test(email)) {
+        showCorrAlert(dict.corr_err_email || 'Invalid email format.', true);
         return;
       }
 
-      const res = await fetch('/api/v1/corrections', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          target_table: activeCorrectionTarget.table,
-          target_id: activeCorrectionTarget.id,
-          submission_type: type,
-          message: msg,
-          submitted_by: name,
-          contact_email: email
-        })
-      });
-      const data = await res.json();
-      if (fb) {
-        fb.textContent = data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.';
-        fb.style.display = 'block';
-        fb.style.borderColor = 'var(--verified-border)';
-        fb.style.background = 'var(--verified-bg)';
-        fb.style.color = 'var(--verified-text)';
+      corrSubmitting = true;
+      if (submitBtn) submitBtn.disabled = true;
+      try {
+        const res = await fetch('/api/v1/corrections', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            target_table: activeCorrectionTarget.table,
+            target_id: activeCorrectionTarget.id,
+            submission_type: type,
+            message: msg,
+            submitted_by: name,
+            contact_email: email
+          })
+        });
+        let data = {};
+        try { data = await res.json(); } catch {}
+        if (!res.ok) {
+          showCorrAlert(data.error || ('Submission rejected (HTTP ' + res.status + ')'), true);
+          return;
+        }
+        showCorrAlert(data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.', false);
+        document.getElementById('corr-msg').value = '';
+      } catch (err) {
+        showCorrAlert((dict.net_err || 'Network error:') + ' ' + err.message, true);
+      } finally {
+        corrSubmitting = false;
+        if (submitBtn) submitBtn.disabled = false;
       }
-      document.getElementById('corr-msg').value = '';
     }
 
     function populateElectionsACDropdown() {
@@ -1769,6 +2246,8 @@ ${renderFooter()}
     ${getElectionsClientScript()}
 
     async function openChangeLogModal() {
+      lastFocusedBeforeModal = document.activeElement;
+      const dict = I18N[currentLang] || I18N.gu;
       const modal = document.getElementById('modal-changelog');
       modal.style.display = 'flex';
       const cont = document.getElementById('changelog-list');
@@ -1776,34 +2255,41 @@ ${renderFooter()}
       const closeBtn = modal.querySelector('.icon-close-btn');
       if (closeBtn) closeBtn.focus();
 
-      const res = await fetch('/api/v1/changelog');
-      const data = await res.json();
-      const logs = data.items || [];
-      cont.innerHTML = '';
-      if (logs.length === 0) {
-        cont.innerHTML = '<div class="empty-state">કોઈ ફેરફાર રેકોર્ડ નથી.</div>';
-        return;
+      try {
+        const data = await fetchJsonSafe('/api/v1/changelog');
+        const logs = data.items || [];
+        cont.innerHTML = '';
+        if (logs.length === 0) {
+          cont.innerHTML = '<div class="empty-state">કોઈ ફેરફાર રેકોર્ડ નથી.</div>';
+          return;
+        }
+        logs.forEach(l => {
+          const row = document.createElement('div');
+          row.className = 'sub-card';
+          row.style.marginBottom = '0';
+          const dateStr = new Date(l.changed_at).toLocaleString('en-IN');
+          row.innerHTML = '<div class="sub-card-head" style="margin-bottom:4px;">' +
+            '<span class="tier-label" style="color:var(--accent-text);">' + escapeHtml(l.change_type + ' · ' + l.target_table + ' (' + l.target_id + ')') + '</span>' +
+            '<span class="rep-meta">' + escapeHtml(dateStr) + '</span>' +
+          '</div>' +
+          '<div style="font-weight:600;color:var(--text-primary);margin-bottom:6px;">' + escapeHtml(l.reason) + '</div>' +
+          '<div class="card-footer-bar" style="padding-top:6px;">' +
+            '<span class="tier-badge badge-verified">' + svgIcon('shieldCheck', 13) + ' <span>2-Reviewer Verified</span></span>' +
+            '<span class="rep-meta">DPDP Compliant Audit</span>' +
+          '</div>';
+          cont.appendChild(row);
+        });
+      } catch (err) {
+        cont.innerHTML = '<div class="empty-state" role="alert" style="color:var(--error-text);">' + escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) + '</div>';
       }
-      logs.forEach(l => {
-        const row = document.createElement('div');
-        row.className = 'sub-card';
-        row.style.marginBottom = '0';
-        const dateStr = new Date(l.changed_at).toLocaleString('en-IN');
-        row.innerHTML = '<div class="sub-card-head" style="margin-bottom:4px;">' +
-          '<span class="tier-label" style="color:var(--accent-text);">' + escapeHtml(l.change_type + ' · ' + l.target_table + ' (' + l.target_id + ')') + '</span>' +
-          '<span class="rep-meta">' + escapeHtml(dateStr) + '</span>' +
-        '</div>' +
-        '<div style="font-weight:600;color:var(--text-primary);margin-bottom:6px;">' + escapeHtml(l.reason) + '</div>' +
-        '<div class="card-footer-bar" style="padding-top:6px;">' +
-          '<span class="tier-badge badge-verified">' + svgIcon('shieldCheck', 13) + ' <span>2-Reviewer Verified</span></span>' +
-          '<span class="rep-meta">DPDP Compliant Audit</span>' +
-        '</div>';
-        cont.appendChild(row);
-      });
     }
 
     function closeChangeLogModal() {
       document.getElementById('modal-changelog').style.display = 'none';
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
+      }
     }
 
     let currentTheme = 'light';
@@ -1885,6 +2371,8 @@ ${renderFooter()}
       const dId = document.getElementById('sel-district').value;
       const filtered = dId ? allConstituencies.filter(c => c.admin_unit_id === dId) : allConstituencies;
       populateACDropdown(filtered);
+      populateTalukaDropdown(dId);
+      populateGPDropdown(dId);
       populateMCDropdown();
       populateElectionsACDropdown();
       if (lastLadderData) {
@@ -1908,6 +2396,21 @@ ${renderFooter()}
       }
     });
     window.addEventListener('keydown', (e) => {
+      if (e.key === 'Tab') {
+        const openModal = ['modal-correction', 'modal-changelog', 'modal-profile']
+          .map(id => document.getElementById(id))
+          .find(m => m && m.style.display !== 'none' && getComputedStyle(m).display !== 'none');
+        if (openModal) {
+          const focusables = Array.from(openModal.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'))
+            .filter(el => el.offsetParent !== null);
+          if (focusables.length > 0) {
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+            if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+            else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+          }
+        }
+      }
       if (e.key === 'Escape') {
         const openPops = document.querySelectorAll('.source-popover:not([hidden])');
         if (openPops.length) {

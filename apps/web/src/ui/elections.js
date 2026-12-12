@@ -14,7 +14,7 @@ export function renderElectionsSection() {
         </div>
         <div class="elections-filter-wrap">
           <label for="sel-elections-ac" class="sr-only" data-i18n="label_ac">વિધાનસભા બેઠક</label>
-          <select id="sel-elections-ac" onchange="onElectionRegionChange()">
+          <select id="sel-elections-ac" aria-label="Filter elections by Assembly Constituency" onchange="onElectionRegionChange()">
             <option value="" data-i18n="all_elections_opt">બધી ચૂંટણીઓ (All Gujarat Elections)...</option>
           </select>
         </div>
@@ -59,8 +59,18 @@ export function getElectionsClientScript() {
       let url = '/api/v1/elections';
       if (constituencyId) url += '?constituencyId=' + encodeURIComponent(constituencyId);
 
-      const res = await fetch(url);
-      const data = await res.json();
+      let data;
+      try {
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        data = await res.json();
+      } catch (err) {
+        cont.removeAttribute('aria-busy');
+        cont.innerHTML = '<div class="empty-state" role="alert" style="border-color:var(--error-border);background:var(--error-bg);color:var(--error-text);">' +
+          escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) +
+          ' <div style="margin-top:8px;"><button type="button" class="btn-secondary" onclick="onElectionRegionChange()">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
+        return;
+      }
       const items = data.items || [];
       cont.removeAttribute('aria-busy');
       cont.innerHTML = '';
@@ -162,14 +172,14 @@ export function getElectionsClientScript() {
             : '';
 
           tableHtml = '<div class="table-expand-block">' + statsSummary + barsHtml +
-            '<div class="table-scroll-wrap"><table class="results-table"><thead><tr>' +
-              '<th>' + escapeHtml(dict.th_rank || 'Rank') + '</th>' +
-              '<th>' + escapeHtml(dict.th_cand || 'Candidate') + '</th>' +
-              '<th>' + escapeHtml(dict.th_party || 'Party') + '</th>' +
-              '<th>' + escapeHtml(dict.th_votes || 'Votes') + '</th>' +
-              '<th>' + escapeHtml(dict.th_pct || 'Vote %') + '</th>' +
-              '<th>' + escapeHtml(dict.th_margin || 'Margin') + '</th>' +
-              '<th>' + escapeHtml(dict.th_aff || 'Affidavit') + '</th>' +
+            '<div class="table-scroll-wrap"><table class="results-table"><caption class="sr-only">' + escapeHtml(eTitle) + '</caption><thead><tr>' +
+              '<th scope="col">' + escapeHtml(dict.th_rank || 'Rank') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_cand || 'Candidate') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_party || 'Party') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_votes || 'Votes') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_pct || 'Vote %') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_margin || 'Margin') + '</th>' +
+              '<th scope="col">' + escapeHtml(dict.th_aff || 'Affidavit') + '</th>' +
             '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + expandBtn + '</div>';
         } else if (isUpcoming) {
           const notes = e['notes_' + currentLang] || e.notes_gu || e.notes_en || 'Official notification pending.';

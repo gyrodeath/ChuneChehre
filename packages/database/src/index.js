@@ -483,8 +483,10 @@ class DatabaseStore {
       const w = this.wards.get(wardId);
       if (w?.local_body_id) targetLb = this.localBodies.get(w.local_body_id);
     } else if (dist) {
-      // Find matching municipal corporation in this district
-      targetLb = Array.from(this.localBodies.values()).find(lb => lb.admin_unit_id === dist.unit_id);
+      // Find matching municipal corporation in this district (must be municipal_corp, never dist_panchayat)
+      targetLb = Array.from(this.localBodies.values()).find(
+        lb => lb.body_type === 'municipal_corp' && lb.admin_unit_id === dist.unit_id
+      );
     }
 
     if (targetLb) {
@@ -564,6 +566,19 @@ class DatabaseStore {
           });
         }
       }
+    } else if (dist) {
+      ladder.push({
+        tier: 2,
+        level: 'municipal_corp',
+        level_name_en: `Urban Local Body (${dist.name_en})`,
+        level_name_gu: `શહેરી સ્થાનિક સ્વરાજ્ય (${dist.name_gu})`,
+        level_name_hi: `शहरी स्थानीय निकाय (${dist.name_hi})`,
+        status: 'not_applicable',
+        coverage_badge: 'Rural / Nagarpalika Governed',
+        message_en: `${dist.name_en} district does not have a Municipal Corporation. Check Tier 3 District Panchayat, Taluka Panchayat, or Municipality below.`,
+        message_gu: `${dist.name_en} જિલ્લામાં મહાનગરપાલિકા નથી. નીચે ટાયર ૩ જિલ્લા પંચાયત, તાલુકા પંચાયત અથવા નગરપાલિકા જુઓ.`,
+        message_hi: `${dist.name_en} जिले में कोई नगर निगम नहीं है। नीचे टियर 3 जिला पंचायत, तालुका पंचायत या नगर पालिका देखें।`
+      });
     } else {
       ladder.push({
         tier: 2,
@@ -658,11 +673,18 @@ class DatabaseStore {
   }
 
   // List all people with equal-treatment filters and alphabetical/neutral sort
-  listPeople({ level, partyId, query, limit = 50, offset = 0 } = {}) {
+  listPeople({ level, partyId, query, limit = 50, offset = 0, fields } = {}) {
     this.load();
-    let items = Array.from(this.people.values()).map(p => this.getPersonById(p.person_id));
+    const safeLimit = Math.min(1000, Math.max(1, Number.isFinite(+limit) ? parseInt(limit, 10) : 50));
+    const safeOffset = Math.max(0, Number.isFinite(+offset) ? parseInt(offset, 10) : 0);
 
-    if (level) {
+    let items = Array.from(this.people.values())
+      .filter(p => !p.is_aggregate_row)
+      .map(p => this.getPersonById(p.person_id));
+
+    if (level === 'former') {
+      items = items.filter(p => p.offices.some(o => o.is_current === false));
+    } else if (level) {
       items = items.filter(p => p.offices.some(o => o.level === level && o.is_current));
     }
 
@@ -685,12 +707,40 @@ class DatabaseStore {
     items.sort((a, b) => a.canonical_name_en.localeCompare(b.canonical_name_en));
 
     const total = items.length;
-    const paginated = items.slice(offset, offset + limit);
+    let paginated = items.slice(safeOffset, safeOffset + safeLimit);
+    if (fields === 'summary') {
+      paginated = paginated.map(p => ({
+        person_id: p.person_id,
+        canonical_name_en: p.canonical_name_en,
+        canonical_name_gu: p.canonical_name_gu,
+        canonical_name_hi: p.canonical_name_hi,
+        party: p.party ? {
+          party_id: p.party.party_id,
+          abbreviation: p.party.abbreviation,
+          name_en: p.party.name_en,
+          name_gu: p.party.name_gu,
+          name_hi: p.party.name_hi
+        } : null,
+        offices: p.offices.slice(0, 1).map(o => ({
+          office_name_en: o.office_name_en,
+          office_name_gu: o.office_name_gu,
+          office_name_hi: o.office_name_hi,
+          level: o.level,
+          is_current: o.is_current
+        })),
+        constituency: p.constituency ? {
+          constituency_id: p.constituency.constituency_id,
+          name_en: p.constituency.name_en,
+          name_gu: p.constituency.name_gu,
+          name_hi: p.constituency.name_hi
+        } : null
+      }));
+    }
 
     return {
       total,
-      limit,
-      offset,
+      limit: safeLimit,
+      offset: safeOffset,
       items: paginated
     };
   }
@@ -775,25 +825,42 @@ class DatabaseStore {
   // Submit correction or right of reply (Feature F6)
   submitCorrection({ target_table, target_id, submission_type, message, submitted_by, contact_email, reply_text, reply_evidence_url }) {
     this.load();
+    const ALLOWED_TYPES = new Set(['error_report', 'source_submission', 'add_source', 'right_of_reply', 'duplicate_merge']);
+    if (!ALLOWED_TYPES.has(submission_type)) {
+      throw new Error(`Invalid submission_type "${submission_type}". Must be one of: ${Array.from(ALLOWED_TYPES).join(', ')}`);
+    }
+    const trimmedMsg = typeof message === 'string' ? message.trim() : '';
+    if (trimmedMsg.length < 5 || trimmedMsg.length > 4000) {
+      throw new Error('Message must be between 5 and 4000 non-whitespace characters.');
+    }
+    const cleanEmail = typeof contact_email === 'string' ? contact_email.trim() : '';
+    if (cleanEmail && (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(cleanEmail) || cleanEmail.length > 254)) {
+      throw new Error('Invalid contact_email format.');
+    }
+    const cleanSubmitter = typeof submitted_by === 'string' ? submitted_by.trim().slice(0, 120) : '';
+
     // Hash email for privacy (DPDP Act compliance)
-    const contact_email_hash = contact_email
-      ? crypto.createHash('sha256').update(contact_email.trim().toLowerCase()).digest('hex')
+    const contact_email_hash = cleanEmail
+      ? crypto.createHash('sha256').update(cleanEmail.toLowerCase()).digest('hex')
       : null;
 
     const correction = {
       correction_id: crypto.randomUUID(),
-      target_table,
-      target_id,
+      target_table: String(target_table).trim().slice(0, 64),
+      target_id: String(target_id).trim().slice(0, 128),
       submission_type,
-      message,
-      submitted_by: submitted_by || 'Anonymous Citizen',
+      message: trimmedMsg,
+      submitted_by: cleanSubmitter || 'Anonymous Citizen',
       contact_email_hash,
-      reply_text: reply_text || null,
-      reply_evidence_url: reply_evidence_url || null,
+      reply_text: typeof reply_text === 'string' ? reply_text.trim().slice(0, 4000) : null,
+      reply_evidence_url: typeof reply_evidence_url === 'string' ? reply_evidence_url.trim().slice(0, 500) : null,
       status: 'received',
       created_at: new Date().toISOString()
     };
 
+    if (this.corrections.length >= 1000) {
+      this.corrections.shift();
+    }
     this.corrections.push(correction);
     return correction;
   }

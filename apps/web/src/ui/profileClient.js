@@ -55,12 +55,16 @@ export function getProfileClientScript() {
 
     function renderLegalTaxonomyBar(currentStatus, dict) {
       const meta = getLegalStatusMeta(currentStatus);
+      const isTerminal = meta.stageIdx === 4;
+      const terminalLbl = isTerminal
+        ? String(currentStatus || 'Outcome').toUpperCase()
+        : (dict.tax_outcome || 'Outcome');
       const stages = [
         dict.tax_allegation || 'Allegation',
         dict.tax_fir || 'FIR',
         dict.tax_chargesheet || 'Chargesheet',
         dict.tax_trial || 'Trial',
-        dict.tax_outcome || String(currentStatus || 'Outcome').toUpperCase()
+        terminalLbl
       ];
       let html = '<div class="legal-stepper" aria-label="Legal status progression">';
       stages.forEach((lbl, idx) => {
@@ -203,7 +207,9 @@ export function getProfileClientScript() {
       const modal = document.getElementById('modal-profile');
       if (modal) {
         modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-cfilter') === activeCasesFilter);
+          const isAct = btn.getAttribute('data-cfilter') === activeCasesFilter;
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
       }
       renderAllCasesLedger();
@@ -222,7 +228,9 @@ export function getProfileClientScript() {
       const modal = document.getElementById('modal-profile');
       if (modal) {
         modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
-          btn.classList.toggle('active', btn.getAttribute('data-cfilter') === 'all');
+          const isAct = btn.getAttribute('data-cfilter') === 'all';
+          btn.classList.toggle('active', isAct);
+          btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
       }
       switchProfileTab('all-cases');
@@ -279,12 +287,21 @@ export function getProfileClientScript() {
       '</div>';
       document.body.appendChild(modal);
 
-      const res = await fetch('/api/v1/politicians/' + encodeURIComponent(id));
-      if (!res.ok) {
-        modal.querySelector('.dialog-body').innerHTML = '<div class="empty-state">' + escapeHtml(dict.no_results_found || 'Profile not found') + '</div>';
+      let res;
+      let data;
+      try {
+        res = await fetch('/api/v1/politicians/' + encodeURIComponent(id));
+        if (!res.ok) {
+          modal.querySelector('.dialog-body').innerHTML = '<div class="empty-state" role="alert">' + escapeHtml(dict.no_results_found || 'Profile not found') + '</div>';
+          return;
+        }
+        data = await res.json();
+      } catch (err) {
+        modal.querySelector('.dialog-body').innerHTML = '<div class="empty-state" role="alert" style="color:var(--error-text);">' +
+          escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) +
+          ' <div style="margin-top:8px;"><button type="button" class="btn-secondary" onclick="viewProfile(\\'' + escapeHtml(id) + '\\')">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
         return;
       }
-      const data = await res.json();
       const p = data.person;
       const primaryName = (() => {
         // Use canonical name unless it is a placeholder like "Representative AC‑45 (BJP)"
@@ -352,14 +369,18 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
       if (data.affidavits && data.affidavits.length) {
         affHtml = '<div class="stack-md">';
         data.affidavits.forEach(aff => {
-          const inc = aff.declared_income ? ('FY ' + (aff.declared_income.financial_year || '') + ': ₹' + ((aff.declared_income.self_inr || 0).toLocaleString('en-IN'))) : dict.badge_pending;
+          const inc = (aff.declared_income && aff.declared_income.self_inr !== undefined && aff.declared_income.self_inr !== null)
+            ? ('FY ' + (aff.declared_income.financial_year || '') + ': ₹' + ((aff.declared_income.self_inr || 0).toLocaleString('en-IN')))
+            : dict.badge_pending;
+          const assetsStr = aff.declared_assets?.formatted_total || aff.declared_assets?.['label_' + currentLang] || aff.declared_assets?.label_en || dict.badge_pending;
+          const liabStr = aff.declared_liabilities?.formatted_total || (aff.declared_liabilities?.total_inr === 0 ? dict.nil_text : dict.badge_pending);
           affHtml += '<div class="sub-card">' +
             '<div class="sub-card-head"><strong>Form 26 Affidavit' + (aff.filed_date ? ' (' + escapeHtml(aff.filed_date) + ')' : '') + '</strong>' +
             (aff.affidavit_url ? '<a href="' + escapeHtml(aff.affidavit_url) + '" target="_blank" rel="noopener noreferrer" class="btn-link-action" style="padding:0 6px;">' + svgIcon('fileText', 15) + ' <span>PDF</span> ' + svgIcon('externalLink', 13) + '</a>' : '') +
             '</div>' +
             '<div class="stat-grid-3">' +
-              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.assets_label) + '</span><div class="stat-val">' + escapeHtml(aff.declared_assets?.formatted_total || dict.badge_pending) + '</div></div>' +
-              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.liabilities_label) + '</span><div class="stat-val">' + escapeHtml(aff.declared_liabilities?.formatted_total || dict.nil_text) + '</div></div>' +
+              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.assets_label) + '</span><div class="stat-val">' + escapeHtml(assetsStr) + '</div></div>' +
+              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.liabilities_label) + '</span><div class="stat-val">' + escapeHtml(liabStr) + '</div></div>' +
               '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.education_label) + '</span><div class="stat-val" style="font-size:0.875rem;">' + escapeHtml(aff.education_level || dict.badge_pending) + '</div></div>' +
             '</div>' +
             '<div class="rep-meta" style="margin-top:8px;">' + escapeHtml(dict.income_label || 'Declared Income') + ': ' + escapeHtml(inc) + (aff.education_detail ? ' · ' + escapeHtml(aff.education_detail) : '') + '</div>' +
@@ -441,10 +462,10 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           '</div>' +
           '<div class="cases-ledger-toolbar">' +
             '<div class="cases-filter-row" role="group" aria-label="Filter cases by status">' +
-              '<button type="button" class="cases-filter-chip active" data-cfilter="all" onclick="setCasesFilter(\\'all\\')">' + escapeHtml(dict.filter_all_cases || 'All') + ' (' + allCasesList.length + ')</button>' +
-              (pendCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="pending" onclick="setCasesFilter(\\'pending\\')">' + escapeHtml(dict.cases_pending_lbl || 'Pending / Trial') + ' (' + pendCasesCount + ')</button>' : '') +
-              (convCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="convicted" onclick="setCasesFilter(\\'convicted\\')">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted (Appeal)') + ' (' + convCasesCount + ')</button>' : '') +
-              (resCasesCount ? '<button type="button" class="cases-filter-chip" data-cfilter="resolved" onclick="setCasesFilter(\\'resolved\\')">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved / Acquitted') + ' (' + resCasesCount + ')</button>' : '') +
+              '<button type="button" class="cases-filter-chip active" aria-pressed="true" data-cfilter="all" onclick="setCasesFilter(\\'all\\')">' + escapeHtml(dict.filter_all_cases || 'All') + ' (' + allCasesList.length + ')</button>' +
+              (pendCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="pending" onclick="setCasesFilter(\\'pending\\')">' + escapeHtml(dict.cases_pending_lbl || 'Pending / Trial') + ' (' + pendCasesCount + ')</button>' : '') +
+              (convCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="convicted" onclick="setCasesFilter(\\'convicted\\')">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted (Appeal)') + ' (' + convCasesCount + ')</button>' : '') +
+              (resCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="resolved" onclick="setCasesFilter(\\'resolved\\')">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved / Acquitted') + ' (' + resCasesCount + ')</button>' : '') +
             '</div>' +
             '<input type="search" id="cases-ledger-search" class="cases-search-input" placeholder="' + escapeHtml(dict.filter_cases_placeholder || 'Filter by case ref, court, or IPC section...') + '" oninput="onCasesSearchInput(this.value)" aria-label="Filter legal cases">' +
           '</div>' +
@@ -485,23 +506,27 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           const partyAbbr = ct.party ? ct.party.abbreviation : dict.independent;
           const isWin = r.is_winner || r.rank === 1;
 
-          barsHtml += '<div class="bar-row">' +
-            '<div class="bar-meta"><span>' + escapeHtml(elTitle) + ' (' + escapeHtml(cname) + ')</span><strong><span data-count="' + pct + '" data-decimals="1" data-suffix="%">' + pct + '%</span></strong></div>' +
-            '<div class="bar-track" role="img" aria-label="' + escapeHtml(elTitle) + ': ' + pct + '%"><div class="bar-fill" data-width="' + Math.min(100, Math.max(pct, 2)) + '%"></div></div>' +
-          '</div>';
+          if (pct > 0) {
+            barsHtml += '<div class="bar-row">' +
+              '<div class="bar-meta"><span>' + escapeHtml(elTitle) + ' (' + escapeHtml(cname) + ')</span><strong><span data-count="' + pct + '" data-decimals="1" data-suffix="%">' + pct + '%</span></strong></div>' +
+              '<div class="bar-track" role="img" aria-label="' + escapeHtml(elTitle) + ': ' + pct + '%"><div class="bar-fill" data-width="' + Math.min(100, Math.max(pct, 2)) + '%"></div></div>' +
+            '</div>';
+          } else {
+            barsHtml += '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(elTitle) + ' (' + escapeHtml(cname) + ')</span><span class="rep-meta">' + escapeHtml(dict.badge_pending || 'Data not yet available') + '</span></div></div>';
+          }
 
           rowsHtml += '<tr class="' + (isWin ? 'winner-row' : '') + '">' +
             '<td>' + escapeHtml(el.election_year || '—') + '</td>' +
             '<td>' + escapeHtml(cname) + '</td>' +
             '<td>' + escapeHtml(partyAbbr) + '</td>' +
-            '<td><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : 'N/A') + '</span></td>' +
-            '<td>' + (pct ? pct + '%' : 'N/A') + '</td>' +
+            '<td><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : dict.badge_pending) + '</span></td>' +
+            '<td>' + (pct ? pct + '%' : dict.badge_pending) + '</td>' +
             '<td>' + (r.rank || '—') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</td>' +
           '</tr>';
         });
         barsHtml += '</div>';
         contestsHtml = barsHtml +
-          '<div class="table-scroll-wrap"><table class="results-table"><thead><tr><th>Year</th><th>Seat</th><th>Party</th><th>Votes</th><th>Vote %</th><th>Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+          '<div class="table-scroll-wrap"><table class="results-table"><caption class="sr-only">' + escapeHtml(dict.electoral_history_title || 'Electoral Performance') + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Seat</th><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Vote %</th><th scope="col">Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
       } else {
         contestsHtml = '<div class="empty-state">' + escapeHtml(dict.no_data_level) + '</div>';
       }

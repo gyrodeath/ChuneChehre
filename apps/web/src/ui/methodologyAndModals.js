@@ -64,7 +64,7 @@ export function renderCorrectionModal() {
       <div class="dialog-body">
         <div class="field" style="margin-bottom: 12px;">
           <label for="corr-type" data-i18n="corr_lbl_type">સુધારા પ્રકાર (Type)</label>
-          <select id="corr-type">
+          <select id="corr-type" aria-label="Correction submission type">
             <option value="error_report" data-i18n="corr_opt_error">તથ્યલક્ષી ભૂલ રિપોર્ટ (Factual Error Report)</option>
             <option value="source_submission" data-i18n="corr_opt_source">નવો સત્તાવાર સ્રોત (Submit Verified Source)</option>
             <option value="right_of_reply" data-i18n="corr_opt_reply">પ્રતિનિધિ તરફથી સત્તાવાર પ્રત્યુત્તર (Official Right of Reply)</option>
@@ -72,15 +72,15 @@ export function renderCorrectionModal() {
         </div>
         <div class="field" style="margin-bottom: 12px;">
           <label for="corr-name" data-i18n="corr_lbl_name">તમારું નામ (Name - Optional)</label>
-          <input type="text" id="corr-name" placeholder="તમારું નામ...">
+          <input type="text" id="corr-name" aria-label="Your Name (Optional)" placeholder="તમારું નામ...">
         </div>
         <div class="field" style="margin-bottom: 12px;">
           <label for="corr-email" data-i18n="corr_lbl_email">સંપર્ક ઈમેલ (Email - DPDP સુરક્ષિત / Encrypted Hash)</label>
-          <input type="email" id="corr-email" placeholder="email@domain.com">
+          <input type="email" id="corr-email" aria-label="Contact Email (DPDP Protected)" placeholder="email@domain.com">
         </div>
         <div class="field" style="margin-bottom: 12px;">
           <label for="corr-msg" data-i18n="corr_lbl_msg">વિગત / પુરાવા લિંક (Details & Evidence URL)</label>
-          <textarea id="corr-msg" rows="4"></textarea>
+          <textarea id="corr-msg" aria-label="Correction details and evidence URL" rows="4" maxlength="4000"></textarea>
         </div>
         <div id="corr-feedback" class="inline-alert" role="status" aria-live="polite" style="display:none; margin-bottom: 12px;"></div>
         <div class="dialog-footer-actions">

@@ -1,8 +1,8 @@
 {
-  "timestamp": "2026-12-12T09:52:12.515Z",
+  "timestamp": "2026-12-12T18:00:07.539Z",
   "metrics": {
     "total_sources": 27,
-    "total_politicians_indexed": 323,
+    "total_politicians_indexed": 328,
     "total_vidhan_sabha_seats": 182,
     "total_lok_sabha_seats": 26,
     "total_districts": 34,

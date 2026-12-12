@@ -2395,11 +2395,11 @@
   },
   {
     "person_id": "person-dp-bharuch-pramukh",
-    "canonical_name_en": "Alkeshbhai Patel",
-    "canonical_name_gu": "અલ્કેશભાઈ પટેલ",
-    "canonical_name_hi": "अल्केशभाई पटेल",
+    "canonical_name_en": "Mahendrasinh Vansadiya",
+    "canonical_name_gu": "મહેન્દ્રસિંહ વાંસદિયા",
+    "canonical_name_hi": "महेंद्रसिंह वांसदिया",
     "transliterated_names": [
-      "alkeshbhai patel"
+      "mahendrasinh vansadiya"
     ],
     "gender": "M",
     "current_party_id": "party-bjp",
@@ -2908,13 +2908,13 @@
   },
   {
     "person_id": "person-dp-valsad-pramukh",
-    "canonical_name_en": "Alkeshbhai Patel",
-    "canonical_name_gu": "અલ્કેશભાઈ પટેલ",
-    "canonical_name_hi": "अल्केशभाई पटेल",
+    "canonical_name_en": "Hetalben Patel",
+    "canonical_name_gu": "હેતલબેન પટેલ",
+    "canonical_name_hi": "हेतलबेन पटेल",
     "transliterated_names": [
-      "alkeshbhai patel"
+      "hetalben patel"
     ],
-    "gender": "M",
+    "gender": "F",
     "current_party_id": "party-bjp",
     "photo_url": "/static/photos/dp-valsad.jpg",
     "photo_source_id": "src-panchayat-gujarat",
@@ -3413,11 +3413,12 @@
   },
   {
     "person_id": "person-gp-vav-gam-sarpanch",
-    "canonical_name_en": "Shankarbhai Chaudhary",
-    "canonical_name_gu": "શંકરભાઈ ચૌધરી",
-    "canonical_name_hi": "शंकरभाई चौधरी",
+    "canonical_name_en": "Bhikhaji Rajput (Vav Gam)",
+    "canonical_name_gu": "ભીખાજી રાજપૂત (વાવ ગામ)",
+    "canonical_name_hi": "भीखाजी राजपूत (वाव ग्राम)",
     "transliterated_names": [
-      "shankarbhai chaudhary"
+      "bhikhaji rajput",
+      "vav gam sarpanch"
     ],
     "gender": "M",
     "current_party_id": "party-ind",
@@ -4018,5 +4019,61 @@
     "photo_url": "/photos/rs-mansingh-parmar.jpg",
     "photo_source_id": "src-rajyasabha-nic",
     "is_active": true
+  },
+  {
+    "person_id": "p-bharatsinh-dabhi",
+    "canonical_name_en": "Dabhi Bharatsinhji Shankarji",
+    "canonical_name_gu": "ભરતસિંહજી શંકરજી ડાભી",
+    "canonical_name_hi": "भरतसिंहजी शंकरजी डाभी",
+    "gender": "M",
+    "dob_year": 1955,
+    "photo_url": "/photos/bharatsinh-dabhi.jpg",
+    "photo_source_id": "src-sansad-in",
+    "is_active": true
+  },
+  {
+    "person_id": "p-manibhai-vaghela-bjp",
+    "canonical_name_en": "Manibhai Jethabhai Vaghela",
+    "canonical_name_gu": "મણીભાઈ જેઠાભાઈ વાઘેલા",
+    "canonical_name_hi": "मणिभाई जेठाभाई वाघेला",
+    "gender": "M",
+    "dob_year": null,
+    "photo_url": null,
+    "photo_source_id": "src-eci-results-2022",
+    "is_active": false
+  },
+  {
+    "person_id": "p-rekha-chaudhary-bjp",
+    "canonical_name_en": "Dr. Rekhaben Hiteshbhai Chaudhary",
+    "canonical_name_gu": "ડો. રેખાબેન હિતેશભાઈ ચૌધરી",
+    "canonical_name_hi": "डॉ. रेखाबेन हितेशभाई चौधरी",
+    "gender": "F",
+    "dob_year": null,
+    "photo_url": null,
+    "photo_source_id": "src-eci-results-2022",
+    "is_active": false
+  },
+  {
+    "person_id": "p-sonal-patel-inc",
+    "canonical_name_en": "Sonal Ramanbhai Patel",
+    "canonical_name_gu": "સોનલ રમણભાઈ પટેલ",
+    "canonical_name_hi": "सोनल रमणभाई पटेल",
+    "gender": "F",
+    "dob_year": null,
+    "photo_url": null,
+    "photo_source_id": "src-eci-results-2022",
+    "is_active": false
+  },
+  {
+    "person_id": "p-other-candidates-agg",
+    "canonical_name_en": "Other Candidates (Remaining Valid Votes)",
+    "canonical_name_gu": "અન્ય ઉમેદવારો (બાકી માન્ય મત)",
+    "canonical_name_hi": "अन्य उम्मीदवार (शेष वैध मत)",
+    "gender": "M",
+    "dob_year": null,
+    "photo_url": null,
+    "photo_source_id": "src-eci-results-2022",
+    "is_active": false,
+    "is_aggregate_row": true
   }
 ]

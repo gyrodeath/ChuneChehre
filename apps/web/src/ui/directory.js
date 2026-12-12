@@ -9,11 +9,11 @@ export function renderDirectorySection() {
       <div class="input-grid">
         <div class="field field-search">
           <label for="search-input" id="lbl-search" data-i18n="search_label">નામ અથવા બેઠક સર્ચ કરો (ગુજરાતી, हिन्दी, English)</label>
-          <input type="text" id="search-input" placeholder="e.g. Bhupendra, પટેલ, Jignesh, હર્ષ, Banaskantha..." oninput="onSearch()">
+          <input type="text" id="search-input" aria-label="Search representative by name or constituency" placeholder="e.g. Bhupendra, પટેલ, Jignesh, હર્ષ, Banaskantha..." oninput="onSearch()">
         </div>
         <div class="field field-filter">
           <label for="filter-level" id="lbl-filter" data-i18n="filter_level_label">સ્તર (Governance Level)</label>
-          <select id="filter-level" onchange="onSearch()">
+          <select id="filter-level" aria-label="Governance level filter" onchange="onSearch()">
             <option value="" data-i18n="opt_all_levels">બધા સ્તર...</option>
             <option value="chief_minister" data-i18n="opt_cm">મુખ્યમંત્રી (Chief Minister)</option>
             <option value="cabinet_minister" data-i18n="opt_cabinet">મંત્રીમંડળ (Ministers)</option>
@@ -25,6 +25,7 @@ export function renderDirectorySection() {
             <option value="municipality" data-i18n="opt_muni">નગરપાલિકા પ્રમુખ (Municipality Presidents)</option>
             <option value="taluka_panchayat" data-i18n="opt_tp">તાલુકા પંચાયત પ્રમુખ (Taluka Panchayat Presidents)</option>
             <option value="gram_panchayat" data-i18n="opt_gp">સરપંચ (Gram Panchayat Sarpanch)</option>
+            <option value="former" data-i18n="opt_former">પૂર્વ જનપ્રતિનિધિઓ (Former Office-Holders)</option>
           </select>
         </div>
       </div>

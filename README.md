@@ -10,8 +10,8 @@ Every fact displayed on the platform—from election margins and Form 26 asset a
 
 ## Core Features
 
-- **Locate Your Sevak (`/api/v1/locate`)**: Resolve your stacked representation ladder—from local bodies (Municipal Corporations, Municipalities, District/Taluka/Gram Panchayats) to Vidhan Sabha MLAs, Lok Sabha MPs, Rajya Sabha MPs, and State/Union executive offices—via administrative selection, 6-digit PIN code (with overlapping-constituency disambiguation), or coordinates.
-- **Multi-Script Search & Directory (`/api/v1/politicians`)**: Search across Gujarati (`ગુજરાતી`), Devanagari (`हिन्दी`), and Latin (`English`) scripts with phonetic normalization (`packages/search`), sorted neutrally/alphabetically.
+- **Locate Your Sevak (`/api/v1/locate`)**: Resolve your stacked representation ladder—from local bodies (Municipal Corporations, Municipalities, District/Taluka/Gram Panchayats) to Vidhan Sabha MLAs, Lok Sabha MPs, Rajya Sabha MPs, and State/Union executive offices—via District, Assembly Constituency, Taluka, and Gram Panchayat dropdowns, Municipal Corporation & Ward lookup, 6-digit PIN code (with overlapping-constituency disambiguation), or coordinates.
+- **Multi-Script Search & Directory (`/api/v1/politicians`)**: Search across Gujarati (`ગુજરાતી`), Devanagari (`हिन्दी`), and Latin (`English`) scripts with full phonetic transliteration & consonantal skeleton matching (`packages/search`), filterable by governance tier (including `former` office-holders) and sorted neutrally/alphabetically.
 - **Equal-Treatment Politician Dossiers (`/api/v1/politicians/:id`)**: Identical template and field ordering regardless of party affiliation, displaying:
   - Offices held & party history
   - Statutory Form 26 affidavits over time
@@ -21,8 +21,8 @@ Every fact displayed on the platform—from election margins and Form 26 asset a
 - **Gujarat 34-District & 182-Seat Insights Explorer (`/api/v1/insights`)**: Interactive 34-district grid (including Vav-Tharad) with regional filters (Kachchh, North, Saurashtra, Central, South), statewide party/reservation/Form 26 summaries, and per-district constituency drill-downs.
 - **Side-by-Side Representative Comparison (`/api/v1/compare`)**: Equal-treatment comparison matrix and floating Compare Dock to compare any two representatives across assets, liabilities, education, income, Form 26 legal case counts, election results, achievements, and legislative activity.
 - **Corrections, Right of Reply & Public Change Log (`/api/v1/corrections`, `/api/v1/changelog`)**: Public channel for citizens to submit source-backed error reports and for representatives to submit verified responses, backed by an immutable public change log.
-- **Open Data & OpenAPI 3.1 (`/api/openapi.json`, `/api/v1/export/*`)**: Machine-readable JSON exports and OpenAPI specification.
-- **Privacy & Security by Design**: Zero third-party analytics/tracking cookies, self-hosted `.woff2` fonts, OWASP ASVS L2 HTTP security headers (CSP, HSTS, `X-Frame-Options: DENY`), and automated DPDP Act data-minimization checks blocking private fields (Aadhaar, PAN, personal phone/email, home address).
+- **Open Data, SEO & Server-Rendered Pages (`/api/openapi.json`, `/api/v1/export/*`, `/politicians/:id`, `/methodology`)**: Machine-readable JSON exports, OpenAPI 3.1 specification, crawlable SSR politician & methodology pages with JSON-LD metadata, `hreflang` language routes (`/gu/`, `/hi/`, `/en/`), `/sitemap.xml`, and `/robots.txt`.
+- **Privacy, Performance & Security by Design**: Zero third-party analytics/tracking cookies, self-hosted `.woff2` fonts, OWASP ASVS L2 HTTP security headers (CSP, HSTS, `X-Frame-Options: DENY`), gzip compression, per-IP API rate limiting, keyboard modal focus trapping, and automated DPDP Act data-minimization checks blocking private fields (Aadhaar, PAN, personal phone/email, home address).
 
 ---
 
@@ -103,6 +103,8 @@ Full specification available at `/api/openapi.json` (`apps/web/src/openapi.json`
 | `GET` | `/api/v1/boundaries` | Gujarat boundaries GeoJSON |
 | `GET` | `/api/v1/export/politicians.json` | Open data JSON export of indexed representatives |
 | `GET` | `/api/v1/export/elections.json` | Open data JSON export of election datasets |
+| `GET` | `/politicians/:id` | Server-rendered representative dossier page (HTML + JSON-LD) |
+| `GET` | `/methodology`, `/sitemap.xml`, `/robots.txt` | Standalone methodology page and search-engine discovery routes |
 
 ---
 

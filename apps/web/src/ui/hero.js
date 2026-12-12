@@ -37,14 +37,26 @@ export function renderHeroSection() {
         <div id="mode-dropdown" class="input-grid" role="tabpanel" aria-labelledby="tab-drop">
           <div class="field">
             <label for="sel-district" id="lbl-district" data-i18n="label_district">જિલ્લો (District - 34 Districts)</label>
-            <select id="sel-district" onchange="onDistrictChange()">
+            <select id="sel-district" aria-label="District" onchange="onDistrictChange()">
               <option value="" data-i18n="opt_select_district">બધા જિલ્લાઓ...</option>
             </select>
           </div>
           <div class="field">
             <label for="sel-ac" id="lbl-ac" data-i18n="label_ac">વિધાનસભા બેઠક (Assembly Constituency - 182 Seats)</label>
-            <select id="sel-ac" onchange="loadLadder()">
+            <select id="sel-ac" aria-label="Assembly Constituency" onchange="loadLadder()">
               <option value="" data-i18n="opt_select_ac">બેઠક પસંદ કરો...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sel-taluka" id="lbl-taluka" data-i18n="label_taluka">તાલુકો / તાલુકા પંચાયત (Taluka)</label>
+            <select id="sel-taluka" aria-label="Taluka Panchayat" onchange="onTalukaOrGPChange()">
+              <option value="" data-i18n="opt_select_taluka">તાલુકો પસંદ કરો (વૈકલ્પિક)...</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="sel-gp" id="lbl-gp" data-i18n="label_gp">ગામ / ગ્રામ પંચાયત (Village / Gram Panchayat)</label>
+            <select id="sel-gp" aria-label="Gram Panchayat" onchange="onTalukaOrGPChange()">
+              <option value="" data-i18n="opt_select_gp">ગ્રામ પંચાયત પસંદ કરો (વૈકલ્પિક)...</option>
             </select>
           </div>
         </div>
@@ -53,13 +65,13 @@ export function renderHeroSection() {
         <div id="mode-mc" style="display:none;" class="input-grid" role="tabpanel" aria-labelledby="tab-mc">
           <div class="field">
             <label for="sel-mc" id="lbl-mc" data-i18n="label_mc">મહાનગરપાલિકા (Municipal Corporation - 17 Corps)</label>
-            <select id="sel-mc" onchange="onMCChange()">
+            <select id="sel-mc" aria-label="Municipal Corporation" onchange="onMCChange()">
               <option value="" data-i18n="opt_select_mc">મહાનગરપાલિકા પસંદ કરો...</option>
             </select>
           </div>
           <div class="field">
             <label for="sel-ward" id="lbl-ward" data-i18n="label_ward">વોર્ડ (Ward)</label>
-            <select id="sel-ward" onchange="loadLadderMC()">
+            <select id="sel-ward" aria-label="Ward" onchange="loadLadderMC()">
               <option value="" data-i18n="opt_select_ward">પહેલા મહાનગરપાલિકા પસંદ કરો...</option>
             </select>
           </div>
@@ -69,7 +81,7 @@ export function renderHeroSection() {
         <div id="mode-pincode" style="display:none;" class="input-grid" role="tabpanel" aria-labelledby="tab-pin">
           <div class="field field-search">
             <label for="input-pin" id="lbl-pincode" data-i18n="label_pincode">૬-અંકનો પિન કોડ (PIN Code)</label>
-            <input type="text" id="input-pin" inputmode="numeric" pattern="[0-9]{6}" placeholder="e.g. 380061, 385535, 382010" maxlength="6" onkeydown="if(event.key==='Enter')lookupPin()">
+            <input type="text" id="input-pin" aria-label="6-digit PIN Code" inputmode="numeric" pattern="[0-9]{6}" placeholder="e.g. 380061, 385535, 382010" maxlength="6" onkeydown="if(event.key==='Enter')lookupPin()">
           </div>
           <div class="field field-filter">
             <button type="button" class="btn-locate" id="btn-pin" onclick="lookupPin()">

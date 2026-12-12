@@ -4316,7 +4316,7 @@
   },
   {
     "office_id": "off-mp-patan",
-    "person_id": "p-chandanji-thakor",
+    "person_id": "p-bharatsinh-dabhi",
     "office_name_en": "Member of Parliament (Lok Sabha)",
     "office_name_gu": "સંસદ સભ્ય (લોકસભા)",
     "office_name_hi": "संसद सदस्य (लोकसभा)",
@@ -4326,7 +4326,7 @@
     "is_current": true,
     "constituency_id": "pc-patan",
     "portfolio": null,
-    "source_id": "src-sansad-in"
+    "source_id": "src-eci-results-2024"
   },
   {
     "office_id": "off-mp-mahesana",
@@ -4873,5 +4873,33 @@
     "constituency_id": "ac-157",
     "portfolio": "Tribal Development, Labour and Employment",
     "source_id": "src-gla-official"
+  },
+  {
+    "office_id": "off-chandanji-thakor-former",
+    "person_id": "p-chandanji-thakor",
+    "office_name_en": "Former Member of Legislative Assembly (Sidhpur)",
+    "office_name_gu": "પૂર્વ ધારાસભ્ય (સિદ્ધપુર)",
+    "office_name_hi": "पूर्व विधायक (सिद्धपुर)",
+    "level": "vidhan_sabha",
+    "term_start": "2017-12-18",
+    "term_end": "2022-12-08",
+    "is_current": false,
+    "constituency_id": "ac-19",
+    "portfolio": null,
+    "source_id": "src-eci-results-2022"
+  },
+  {
+    "office_id": "off-geniben-former-mla-vav",
+    "person_id": "p-geniben-thakor",
+    "office_name_en": "Former Member of Legislative Assembly (Vav)",
+    "office_name_gu": "પૂર્વ ધારાસભ્ય (વાવ)",
+    "office_name_hi": "पूर्व विधायक (वाव)",
+    "level": "vidhan_sabha",
+    "term_start": "2017-12-18",
+    "term_end": "2024-06-05",
+    "is_current": false,
+    "constituency_id": "ac-7",
+    "portfolio": null,
+    "source_id": "src-eci-vav-bypoll-2024"
   }
 ]

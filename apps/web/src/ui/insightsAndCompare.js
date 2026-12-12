@@ -71,7 +71,7 @@ export function renderCompareSection() {
         <div class="compare-selects-row">
           <div class="field">
             <label for="compare-select-a" data-i18n="compare_label_a">પ્રથમ પ્રતિનિધિ (Representative A)</label>
-            <select id="compare-select-a" onchange="onCompareSelectChange()"></select>
+            <select id="compare-select-a" aria-label="Select Representative A for comparison" onchange="onCompareSelectChange()"></select>
           </div>
           <div class="compare-swap-col">
             <button type="button" class="btn-secondary compare-swap-btn" id="btn-swap-compare" onclick="swapCompareSelections()" aria-label="Swap Representative A and B" title="Swap A and B">
@@ -81,7 +81,7 @@ export function renderCompareSection() {
           </div>
           <div class="field">
             <label for="compare-select-b" data-i18n="compare_label_b">બીજા પ્રતિનિધિ (Representative B)</label>
-            <select id="compare-select-b" onchange="onCompareSelectChange()"></select>
+            <select id="compare-select-b" aria-label="Select Representative B for comparison" onchange="onCompareSelectChange()"></select>
           </div>
         </div>
         <div class="compare-actions-row">
@@ -176,7 +176,9 @@ export function getInsightsAndCompareClientScript() {
     function setInsightsRegion(region) {
       activeInsightsRegion = region || 'all';
       document.querySelectorAll('#section-insights .region-filter-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.getAttribute('data-region') === activeInsightsRegion);
+        const isAct = btn.getAttribute('data-region') === activeInsightsRegion;
+        btn.classList.toggle('active', isAct);
+        btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
       });
       if (insightsData && insightsData.districts) {
         const matching = activeInsightsRegion === 'all'
@@ -197,7 +199,7 @@ export function getInsightsAndCompareClientScript() {
     function selectDistrictAndAcFromInsights(distId, acId) {
       const distSel = document.getElementById('sel-district');
       const acSel = document.getElementById('sel-ac');
-      if (typeof switchTab === 'function') switchTab('dropdown');
+      if (typeof switchMode === 'function') switchMode('dropdown');
       if (distSel) distSel.value = distId;
       const filtered = allConstituencies.filter(c => c.admin_unit_id === distId);
       if (typeof populateACDropdown === 'function') populateACDropdown(filtered);
@@ -245,7 +247,7 @@ export function getInsightsAndCompareClientScript() {
           const pName = currentLang === 'en' ? pb.name_en : (currentLang === 'hi' ? (pb.name_hi || pb.name_en) : (pb.name_gu || pb.name_en));
           partyRows += '<div class="bar-row">' +
             '<div class="bar-meta"><span>' + escapeHtml(pName) + ' (' + escapeHtml(pb.abbreviation) + ')</span><strong>' + pb.count + ' (' + pct + '%)</strong></div>' +
-            '<div class="bar-track"><div class="bar-fill" style="width:' + Math.max(2, parseFloat(pct)) + '%"></div></div>' +
+            '<div class="bar-track" role="img" aria-label="' + escapeHtml(pName) + ': ' + pb.count + ' seats (' + pct + '%)"><div class="bar-fill" style="width:' + Math.max(2, parseFloat(pct)) + '%"></div></div>' +
           '</div>';
         });
 
@@ -263,11 +265,11 @@ export function getInsightsAndCompareClientScript() {
           '</div>' +
           '<div class="chart-card" style="margin-bottom:0;">' +
             '<div class="chart-title">' + svgIcon('scales', 16) + ' <span>' + escapeHtml(dict.insights_res_chart || 'Reservation & Form 26 Transparency Overview') + '</span></div>' +
-            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_gen_lbl || 'General (GEN)') + '</span><strong>' + s.reservation_split.GEN + ' (' + genPct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + genPct + '%"></div></div></div>' +
-            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_st_lbl || 'Scheduled Tribe (ST)') + '</span><strong>' + s.reservation_split.ST + ' (' + stPct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + stPct + '%"></div></div></div>' +
-            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_sc_lbl || 'Scheduled Caste (SC)') + '</span><strong>' + s.reservation_split.SC + ' (' + scPct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + scPct + '%"></div></div></div>' +
-            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.kpi_zero_cases || 'MLAs Declaring 0 Cases (Form 26)') + '</span><strong>' + s.mlas_zero_cases + ' (' + cleanPct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + cleanPct + '%"></div></div></div>' +
-            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.kpi_with_cases || 'MLAs Declaring >=1 Case (Form 26)') + '</span><strong>' + s.mlas_with_declared_cases + ' (' + casePct + '%)</strong></div><div class="bar-track"><div class="bar-fill" style="width:' + casePct + '%"></div></div></div>' +
+            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_gen_lbl || 'General (GEN)') + '</span><strong>' + s.reservation_split.GEN + ' (' + genPct + '%)</strong></div><div class="bar-track" role="img" aria-label="General seats: ' + s.reservation_split.GEN + ' (' + genPct + '%)"><div class="bar-fill" style="width:' + genPct + '%"></div></div></div>' +
+            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_st_lbl || 'Scheduled Tribe (ST)') + '</span><strong>' + s.reservation_split.ST + ' (' + stPct + '%)</strong></div><div class="bar-track" role="img" aria-label="Scheduled Tribe seats: ' + s.reservation_split.ST + ' (' + stPct + '%)"><div class="bar-fill" style="width:' + stPct + '%"></div></div></div>' +
+            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.res_sc_lbl || 'Scheduled Caste (SC)') + '</span><strong>' + s.reservation_split.SC + ' (' + scPct + '%)</strong></div><div class="bar-track" role="img" aria-label="Scheduled Caste seats: ' + s.reservation_split.SC + ' (' + scPct + '%)"><div class="bar-fill" style="width:' + scPct + '%"></div></div></div>' +
+            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.kpi_zero_cases || 'MLAs Declaring 0 Cases (Form 26)') + '</span><strong>' + s.mlas_zero_cases + ' (' + cleanPct + '%)</strong></div><div class="bar-track" role="img" aria-label="Zero declared cases: ' + s.mlas_zero_cases + ' (' + cleanPct + '%)"><div class="bar-fill" style="width:' + cleanPct + '%"></div></div></div>' +
+            '<div class="bar-row"><div class="bar-meta"><span>' + escapeHtml(dict.kpi_with_cases || 'MLAs Declaring >=1 Case (Form 26)') + '</span><strong>' + s.mlas_with_declared_cases + ' (' + casePct + '%)</strong></div><div class="bar-track" role="img" aria-label="Declared cases >= 1: ' + s.mlas_with_declared_cases + ' (' + casePct + '%)"><div class="bar-fill" style="width:' + casePct + '%"></div></div></div>' +
           '</div>';
       }
 
@@ -368,7 +370,7 @@ export function getInsightsAndCompareClientScript() {
     // -----------------------------------------------------------------------
     async function loadCompareCandidatesPool() {
       try {
-        const res = await fetch('/api/v1/politicians?limit=500');
+        const res = await fetch('/api/v1/politicians?limit=500&fields=summary');
         if (!res.ok) return;
         const data = await res.json();
         allCompareCandidates = data.items || [];
@@ -479,9 +481,11 @@ export function getInsightsAndCompareClientScript() {
       if (!dock || !slots) return;
       if (!compareQueue.length) {
         dock.setAttribute('hidden', '');
+        document.body.classList.remove('has-compare-dock');
         return;
       }
       dock.removeAttribute('hidden');
+      document.body.classList.add('has-compare-dock');
       const dict = I18N[currentLang];
       const byId = new Map(allCompareCandidates.map(c => [c.person_id, c]));
       let html = '';

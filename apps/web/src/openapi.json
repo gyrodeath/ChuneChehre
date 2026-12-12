@@ -50,8 +50,9 @@
         "description": "Browse and filter politicians across ruling, opposition, independent, and former members with equal treatment and multi-script search.",
         "parameters": [
           { "name": "q", "in": "query", "schema": { "type": "string" }, "description": "Search query in Gujarati, Devanagari, or Latin script" },
-          { "name": "level", "in": "query", "schema": { "type": "string" } },
+          { "name": "level", "in": "query", "schema": { "type": "string" }, "description": "Filter by governance tier or 'former' for former office-holders" },
           { "name": "partyId", "in": "query", "schema": { "type": "string" } },
+          { "name": "fields", "in": "query", "schema": { "type": "string", "enum": ["summary"] }, "description": "Optional projection ('summary' returns lightweight fields for dropdowns/pickers)" },
           { "name": "limit", "in": "query", "schema": { "type": "integer", "default": 50 } },
           { "name": "offset", "in": "query", "schema": { "type": "integer", "default": 0 } }
         ],

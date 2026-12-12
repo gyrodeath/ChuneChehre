@@ -417,10 +417,10 @@ export function renderStyles() {
     }
     .lang-btn {
       width: auto;
-      height: 32px;
-      min-height: 32px;
+      min-height: var(--touch-min);
+      height: auto;
       min-width: 44px;
-      padding: 0 10px;
+      padding: 6px 12px;
       background: transparent;
       color: var(--text-secondary);
       border: 1px solid transparent;
@@ -437,9 +437,10 @@ export function renderStyles() {
       border-color: var(--accent);
     }
     .theme-btn {
-      width: 38px;
-      height: 38px;
-      min-height: 38px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      min-width: 44px;
       padding: 0;
       display: inline-flex;
       align-items: center;
@@ -464,9 +465,10 @@ export function renderStyles() {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      width: 38px;
-      height: 38px;
-      min-height: 38px;
+      width: 44px;
+      height: 44px;
+      min-height: 44px;
+      min-width: 44px;
       padding: 0;
       background: var(--bg-subtle);
       border: 1px solid var(--border-subtle);
@@ -654,10 +656,13 @@ export function renderStyles() {
       }
       .tab-btn {
         width: 100% !important;
+        min-height: 48px !important;
         justify-content: center !important;
         text-align: center !important;
         font-size: 0.8rem !important;
         padding: 8px 6px !important;
+        white-space: normal !important;
+        line-height: 1.25 !important;
       }
       .tab-indicator { display: none !important; }
     }
@@ -1473,8 +1478,8 @@ export function renderStyles() {
     }
     .cases-filter-chip {
       width: auto;
-      min-height: 36px;
-      padding: 4px 12px;
+      min-height: var(--touch-min);
+      padding: 8px 14px;
       border-radius: var(--radius-pill);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
@@ -1931,8 +1936,8 @@ export function renderStyles() {
     }
     .btn-compare-toggle {
       width: auto;
-      min-height: 34px;
-      padding: 4px 10px;
+      min-height: var(--touch-min);
+      padding: 8px 12px;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border-strong);
       background: var(--bg-surface);
@@ -1990,17 +1995,22 @@ export function renderStyles() {
       .compare-dock { bottom: 10px; padding: 8px 10px; }
       .compare-dock-inner { gap: 6px; }
     }
-    .btn-sm { min-height: 36px; padding: 6px 12px; font-size: 0.82rem; width: auto; }
+    body.has-compare-dock { padding-bottom: 96px; }
+    .btn-sm { min-height: var(--touch-min); padding: 8px 14px; font-size: 0.82rem; width: auto; }
     .dock-remove-btn {
       background: transparent;
       border: none;
       color: inherit;
-      font-size: 1rem;
+      font-size: 1.1rem;
       line-height: 1;
       cursor: pointer;
-      padding: 0 2px;
+      padding: 8px;
       width: auto;
-      min-height: auto;
+      min-width: var(--touch-min);
+      min-height: var(--touch-min);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     /* Respect prefers-reduced-motion */
