@@ -2,10 +2,11 @@
 // Self-hosted SVG Icon Registry & Non-Partisan Civic Brand Mark
 // Zero external dependencies or icon CDNs.
 
-export const BRAND_LOGO_SVG = `<svg class="brand-mark" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect x="2" y="2" width="28" height="28" rx="8" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="1.5"/>
-  <path d="M8 23H24M10.5 20V13.5M16 20V11M21.5 20V13.5M9 11.5L16 7.5L23 11.5" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="16" cy="11" r="1.25" fill="var(--accent)"/>
+export const BRAND_LOGO_SVG = `<svg class="brand-mark" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+  <rect x="2" y="2" width="30" height="30" rx="4" fill="var(--bg-subtle)" stroke="var(--accent)" stroke-width="1.5"/>
+  <rect x="2" y="2" width="30" height="4" rx="1" fill="var(--seal-accent)"/>
+  <path d="M9 25H25M11.5 22V14.5M17 22V12.5M22.5 22V14.5M9.5 13L17 8.5L24.5 13" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="17" cy="11.5" r="1.25" fill="var(--seal-accent)"/>
 </svg>`;
 
 export const GUJARAT_OUTLINE_SVG = `<svg class="hero-map-bg" viewBox="0 0 400 340" fill="none" aria-hidden="true">
@@ -30,6 +31,7 @@ const ICON_PATHS = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   arrowRight: '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+  arrowLeft: '<path d="M19 12H5m6-6-6 6 6 6"/>',
   download: '<path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>',
   externalLink: '<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
   gavel: '<path d="m14 13-7.5 7.5c-.83.83-2.17.83-3 0a2.12 2.12 0 0 1 0-3L11 10M16 16l6-6M8 8l6-6M9 7l8 8M21 11l-8-8"/>',

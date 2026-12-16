@@ -258,6 +258,13 @@ export function getProfileClientScript() {
     function closeProfileModal() {
       const modal = document.getElementById('modal-profile');
       if (modal) modal.remove();
+      if (window.history && window.history.replaceState) {
+        const u = new URL(window.location.href);
+        if (u.searchParams.has('politician')) {
+          u.searchParams.delete('politician');
+          window.history.replaceState(null, '', u.pathname + (u.searchParams.toString() ? '?' + u.searchParams.toString() : '') + u.hash);
+        }
+      }
       if (lastFocusedBeforeModal && lastFocusedBeforeModal.focus) {
         lastFocusedBeforeModal.focus();
       }
@@ -269,10 +276,16 @@ export function getProfileClientScript() {
       const existing = document.getElementById('modal-profile');
       if (existing) existing.remove();
 
+      if (window.history && window.history.replaceState && id) {
+        const u = new URL(window.location.href);
+        u.searchParams.set('politician', id);
+        window.history.replaceState(null, '', u.pathname + '?' + u.searchParams.toString() + u.hash);
+      }
+
       const dict = I18N[currentLang];
       const modal = document.createElement('div');
       modal.id = 'modal-profile';
-      modal.className = 'dialog-backdrop';
+      modal.className = 'dialog-backdrop is-drawer-backdrop';
       modal.setAttribute('role', 'dialog');
       modal.setAttribute('aria-modal', 'true');
       modal.setAttribute('aria-labelledby', 'profile-dialog-title');
@@ -415,7 +428,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           (pendCasesCount ? '<span class="case-stat-pill is-pending">' + escapeHtml(dict.cases_pending_lbl || 'Pending') + ': <strong>' + pendCasesCount + '</strong></span>' : '') +
           (convCasesCount ? '<span class="case-stat-pill is-convicted">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted') + ': <strong>' + convCasesCount + '</strong></span>' : '') +
           (resCasesCount ? '<span class="case-stat-pill is-resolved">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved') + ': <strong>' + resCasesCount + '</strong></span>' : '') +
-          (allCasesList.length > 2 ? '<button type="button" class="btn-view-all-inline" onclick="openAllCasesView()">' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ') &rarr;</button>' : '') +
+          (allCasesList.length > 2 ? '<button type="button" class="btn-view-all-inline" onclick="openAllCasesView()"><span>' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ')</span> ' + svgIcon('arrowRight', 14) + '</button>' : '') +
         '</div>';
 
         const previewSlice = allCasesList.slice(0, 2);
@@ -454,7 +467,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
       if (allCasesList.length) {
         allCasesPanelHtml =
           '<div class="cases-ledger-header">' +
-            '<button type="button" class="btn-secondary" style="font-size:0.84rem;" onclick="switchProfileTab(\\'record\\')">&#8592; <span>' + escapeHtml(dict.back_to_summary || 'Back to Cases & Work') + '</span></button>' +
+            '<button type="button" class="btn-secondary" style="font-size:0.84rem;" onclick="switchProfileTab(\\'record\\')">' + svgIcon('arrowLeft', 15) + ' <span>' + escapeHtml(dict.back_to_summary || 'Back to Cases & Work') + '</span></button>' +
             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
               '<h3 style="margin:0;font-size:1rem;">' + escapeHtml(dict.cases_title) + '</h3>' +
               '<span class="case-stat-pill" id="cases-ledger-match-count">' + allCasesList.length + ' / ' + allCasesList.length + '</span>' +
@@ -519,14 +532,14 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
             '<td>' + escapeHtml(el.election_year || '—') + '</td>' +
             '<td>' + escapeHtml(cname) + '</td>' +
             '<td>' + escapeHtml(partyAbbr) + '</td>' +
-            '<td><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : dict.badge_pending) + '</span></td>' +
-            '<td>' + (pct ? pct + '%' : dict.badge_pending) + '</td>' +
-            '<td>' + (r.rank || '—') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</td>' +
+            '<td class="num"><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : dict.badge_pending) + '</span></td>' +
+            '<td class="num">' + (pct ? pct + '%' : dict.badge_pending) + '</td>' +
+            '<td class="num">' + (r.rank || '—') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</td>' +
           '</tr>';
         });
         barsHtml += '</div>';
         contestsHtml = barsHtml +
-          '<div class="table-scroll-wrap"><table class="results-table"><caption class="sr-only">' + escapeHtml(dict.electoral_history_title || 'Electoral Performance') + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Seat</th><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Vote %</th><th scope="col">Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+          '<div class="table-scroll-wrap"><table class="results-table"><caption class="sr-only">' + escapeHtml(dict.electoral_history_title || 'Electoral Performance') + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Seat</th><th scope="col">Party</th><th scope="col" class="num">Votes</th><th scope="col" class="num">Vote %</th><th scope="col" class="num">Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
       } else {
         contestsHtml = '<div class="empty-state">' + escapeHtml(dict.no_data_level) + '</div>';
       }
@@ -577,10 +590,11 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
             '<div class="rep-details">' +
               '<h2 id="profile-dialog-title" class="card-title">' + escapeHtml(primaryName) + '</h2>' +
               '<div class="rep-meta">' + allScripts + '</div>' +
-              '<div class="rep-meta" style="margin-top:4px;font-weight:600;color:var(--text-secondary);">' + escapeHtml(officeStr) + ' · ' + escapeHtml(partyStr) + ' · ' + escapeHtml(constName) + '</div>' +
+              '<div class="rep-meta" style="margin-top:4px;font-weight:600;color:var(--text-secondary);">' + escapeHtml(officeStr) + ', ' + escapeHtml(partyStr) + ', ' + escapeHtml(constName) + '</div>' +
             '</div>' +
           '</div>' +
           '<div class="dialog-header-actions">' +
+            '<a class="btn-secondary" style="font-size:0.8rem;" href="/politicians/' + encodeURIComponent(p.person_id) + '">' + svgIcon('externalLink', 14) + ' <span>' + escapeHtml(dict.ssr_permalink_btn || 'Page') + '</span></a>' +
             '<button type="button" class="btn-compare-toggle' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ' is-added' : '') + '" onclick="toggleProfileModalCompare(\\'' + escapeHtml(p.person_id) + '\\', this)">' + svgIcon('compare', 14) + ' <span>' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ('✓ ' + escapeHtml(dict.compared_added || 'Added')) : ('+ ' + escapeHtml(dict.compare_short || 'Compare'))) + '</span></button>' +
             '<button type="button" class="btn-secondary" style="font-size:0.8rem;" onclick="openTargetCorrection(\\'person\\', \\'' + escapeHtml(p.person_id) + '\\')">' + svgIcon('alertCircle', 15) + ' <span>' + escapeHtml(dict.report_btn_short || 'Correction') + '</span></button>' +
             '<button type="button" class="icon-close-btn" onclick="closeProfileModal()" aria-label="' + escapeHtml(dict.close_btn) + '">' + svgIcon('xMark', 18) + '</button>' +

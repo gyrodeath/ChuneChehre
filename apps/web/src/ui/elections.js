@@ -1,4 +1,4 @@
-// ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા)
+// ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)
 // Feature F5: Elections in My Region UI Section & Client Renderer
 
 import { getSvgIcon } from './icons.js';
@@ -9,13 +9,13 @@ export function renderElectionsSection() {
     <section id="section-elections" class="section-block" aria-labelledby="elections-title">
       <div class="elections-header">
         <div>
-          <h2 class="section-heading" id="elections-title" data-i18n="elections_title" style="margin: 0 0 4px 0;">મારા વિસ્તારની ચૂંટણીઓ (Elections in My Region)</h2>
-          <p id="elections-desc" class="rep-meta" data-i18n="elections_desc">તમારા વિસ્તારની ભૂતકાળની અને આગામી ચૂંટણીઓ, સત્તાવાર તારીખો, ઉમેદવારો અને પરિણામો.</p>
+          <h2 class="section-heading" id="elections-title" data-i18n="elections_title" style="margin: 0 0 4px 0;">Elections in My Region</h2>
+          <p id="elections-desc" class="rep-meta" data-i18n="elections_desc">View past and upcoming elections for your region, official schedules, candidate affidavits, and certified results.</p>
         </div>
         <div class="elections-filter-wrap">
-          <label for="sel-elections-ac" class="sr-only" data-i18n="label_ac">વિધાનસભા બેઠક</label>
+          <label for="sel-elections-ac" class="sr-only" data-i18n="label_ac">Assembly Constituency</label>
           <select id="sel-elections-ac" aria-label="Filter elections by Assembly Constituency" onchange="onElectionRegionChange()">
-            <option value="" data-i18n="all_elections_opt">બધી ચૂંટણીઓ (All Gujarat Elections)...</option>
+            <option value="" data-i18n="all_elections_opt">All Gujarat Elections...</option>
           </select>
         </div>
       </div>
@@ -24,7 +24,7 @@ export function renderElectionsSection() {
       <div class="rpa-banner" role="note">
         <div class="rpa-banner-text">
           ${getSvgIcon('lock', 18)}
-          <span id="rpa-silence-notice" data-i18n="rpa_silence_badge"><strong>ચૂંટણી કાયદો કલમ ૧૨૬/૧૨૬A સુરક્ષા:</strong> ૪૮ કલાક સાયલન્સ પિરિયડમાં માત્ર સત્તાવાર બૂથ માહિતી જ દર્શાવાય છે. કોઈ પણ ઓપિનિયન પોલ કે એક્ઝિટ પોલ પ્રસિદ્ધ થતા નથી.</span>
+          <span id="rpa-silence-notice" data-i18n="rpa_silence_badge"><strong>RPA 1951 s.126/126A Compliant:</strong> 48-hour statutory silence window strictly enforced. Zero opinion polls or exit polls.</span>
         </div>
         <span class="tier-badge badge-verified">ECI &amp; SEC Certified</span>
       </div>
@@ -80,8 +80,7 @@ export function getElectionsClientScript() {
         return;
       }
 
-      const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      items.forEach((e, eIdx) => {
+      items.forEach((e) => {
         const card = document.createElement('article');
         card.className = 'ladder-card';
         const isUpcoming = e.status && e.status.startsWith('upcoming');
@@ -142,15 +141,15 @@ export function getElectionsClientScript() {
             const nameHtml = p
               ? '<button type="button" class="table-person-btn" onclick="viewProfile(this.dataset.pid)" data-pid="' + escapeHtml(p.person_id) + '">' + escapeHtml(pName) + '</button>'
               : escapeHtml(pName);
-            const winnerBadge = isWinner ? ' <span class="tier-badge badge-verified" style="font-size:0.72rem;padding:2px 8px;">' + escapeHtml(dict.winner_label) + '</span>' : '';
+            const winnerBadge = isWinner ? ' <span class="tier-badge badge-verified" style="font-size:0.74rem;padding:2px 8px;">' + escapeHtml(dict.winner_label) + '</span>' : '';
             const isExtra = idx >= capCount;
             rowsHtml += '<tr class="' + (isWinner ? 'winner-row ' : '') + (isExtra ? 'extra-cand-row' : '') + '"' + (isExtra ? ' style="display:none;"' : '') + '>' +
               '<td style="font-weight:700;">' + (isWinner ? svgIcon('award', 14) + ' ' : '') + (r?.rank || (idx + 1)) + '</td>' +
               '<td>' + nameHtml + winnerBadge + '</td>' +
               '<td class="rep-meta">' + escapeHtml(partyStr) + '</td>' +
-              '<td style="font-weight:600;">' + escapeHtml(votes) + '</td>' +
-              '<td>' + escapeHtml(pct) + '</td>' +
-              '<td class="rep-meta">' + escapeHtml(margin) + '</td>' +
+              '<td class="num" style="font-weight:600;">' + escapeHtml(votes) + '</td>' +
+              '<td class="num">' + escapeHtml(pct) + '</td>' +
+              '<td class="num rep-meta">' + escapeHtml(margin) + '</td>' +
               '<td>' + affLink + '</td>' +
             '</tr>';
           });
@@ -158,10 +157,10 @@ export function getElectionsClientScript() {
           let statsSummary = '';
           if (e.total_voters || e.turnout_pct) {
             statsSummary = '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">' +
-              (e.total_voters ? '<span class="stat-pill">' + escapeHtml(dict.voters_label) + ': ' + e.total_voters.toLocaleString('en-IN') + '</span>' : '') +
-              (e.total_votes_polled ? '<span class="stat-pill">' + escapeHtml(dict.polled_label || 'Polled') + ': ' + e.total_votes_polled.toLocaleString('en-IN') + '</span>' : '') +
-              (e.turnout_pct ? '<span class="stat-pill is-accent">' + escapeHtml(dict.turnout_label) + ': ' + e.turnout_pct + '%</span>' : '') +
-              (e.nota_votes ? '<span class="stat-pill">' + escapeHtml(dict.nota_label) + ': ' + e.nota_votes.toLocaleString('en-IN') + '</span>' : '') +
+              (e.total_voters ? '<span class="stat-pill tabular-num">' + escapeHtml(dict.voters_label) + ': ' + e.total_voters.toLocaleString('en-IN') + '</span>' : '') +
+              (e.total_votes_polled ? '<span class="stat-pill tabular-num">' + escapeHtml(dict.polled_label || 'Polled') + ': ' + e.total_votes_polled.toLocaleString('en-IN') + '</span>' : '') +
+              (e.turnout_pct ? '<span class="stat-pill is-accent tabular-num">' + escapeHtml(dict.turnout_label) + ': ' + e.turnout_pct + '%</span>' : '') +
+              (e.nota_votes ? '<span class="stat-pill tabular-num">' + escapeHtml(dict.nota_label) + ': ' + e.nota_votes.toLocaleString('en-IN') + '</span>' : '') +
             '</div>';
           }
 
@@ -176,9 +175,9 @@ export function getElectionsClientScript() {
               '<th scope="col">' + escapeHtml(dict.th_rank || 'Rank') + '</th>' +
               '<th scope="col">' + escapeHtml(dict.th_cand || 'Candidate') + '</th>' +
               '<th scope="col">' + escapeHtml(dict.th_party || 'Party') + '</th>' +
-              '<th scope="col">' + escapeHtml(dict.th_votes || 'Votes') + '</th>' +
-              '<th scope="col">' + escapeHtml(dict.th_pct || 'Vote %') + '</th>' +
-              '<th scope="col">' + escapeHtml(dict.th_margin || 'Margin') + '</th>' +
+              '<th scope="col" class="num">' + escapeHtml(dict.th_votes || 'Votes') + '</th>' +
+              '<th scope="col" class="num">' + escapeHtml(dict.th_pct || 'Vote %') + '</th>' +
+              '<th scope="col" class="num">' + escapeHtml(dict.th_margin || 'Margin') + '</th>' +
               '<th scope="col">' + escapeHtml(dict.th_aff || 'Affidavit') + '</th>' +
             '</tr></thead><tbody>' + rowsHtml + '</tbody></table></div>' + expandBtn + '</div>';
         } else if (isUpcoming) {
@@ -190,7 +189,7 @@ export function getElectionsClientScript() {
         const srcUrl = e.source?.url || 'https://results.eci.gov.in';
 
         card.innerHTML = '<div class="card-header">' +
-          '<div><span class="tier-label">' + escapeHtml(e.election_type.toUpperCase()) + ' · ' + escapeHtml(regionName) + ' · ' + escapeHtml(e.phase || 'Single Phase') + '</span>' +
+          '<div><span class="tier-label">' + escapeHtml(String(e.election_type || '').replace(/_/g, ' ')) + ' — ' + escapeHtml(regionName) + ' (' + escapeHtml(e.phase || 'Single Phase') + ')</span>' +
           '<h3 class="card-title">' + escapeHtml(eTitle) + '</h3></div>' +
           '<span class="tier-badge ' + badgeClass + '">' + badgeIcon + ' <span>' + escapeHtml(badgeText) + '</span></span>' +
         '</div>' +
@@ -201,11 +200,6 @@ export function getElectionsClientScript() {
           '<span class="rep-meta">' + escapeHtml(e.silence_period_rules || 'RPA 1951 s.126/126A Compliant') + '</span>' +
         '</div>';
         cont.appendChild(card);
-
-        if (!reduceMotion && card.animate) {
-          card.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'translateY(0)' }],
-            { duration: 220, delay: Math.min(eIdx * 45, 220), easing: 'cubic-bezier(0.22, 1, 0.36, 1)', fill: 'both' });
-        }
       });
       animateMetersAndCounts(cont);
     }

@@ -1,0 +1,156 @@
+/* Disciplined Material 3 Motion System:
+   State Layers, Bounded Pointer Ink Ripples, Shared-Axis Workspace Transitions,
+   Drawer Glides & Reduced-Motion Safety */
+
+/* M3 State Layer & Tactile Press */
+.btn-primary,
+.btn-locate,
+.btn-secondary,
+.btn-link-action,
+.btn-compare-toggle,
+.btn-source-pop,
+.btn-view-all-cases,
+.tab-btn,
+.lang-btn,
+.theme-btn,
+.hamburger-btn,
+.icon-close-btn,
+.quick-pick-chip,
+.district-tile,
+.cases-filter-chip,
+.profile-tab-btn,
+.pilot-btn,
+.header-nav .nav-item,
+.header-nav .nav-utility,
+.mobile-nav-item {
+  transition:
+    background-color var(--m3-dur-short) var(--m3-ease-emphasized),
+    color var(--m3-dur-short) var(--m3-ease-emphasized),
+    border-color var(--m3-dur-short) var(--m3-ease-emphasized),
+    transform 100ms var(--m3-ease-emphasized);
+}
+
+.btn-primary:active,
+.btn-locate:active,
+.btn-secondary:active,
+.btn-compare-toggle:active,
+.btn-view-all-cases:active,
+.tab-btn:active,
+.quick-pick-chip:active,
+.district-tile:active,
+.cases-filter-chip:active,
+.pilot-btn:active {
+  transform: scale(0.985);
+}
+
+/* M3 Bounded Ink Ripple */
+.m3-ripple-ink {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--m3-ripple-color);
+  transform: scale(0);
+  pointer-events: none;
+  animation: m3RippleExpand 420ms var(--m3-ease-decel) forwards;
+}
+.btn-primary .m3-ripple-ink,
+.btn-locate .m3-ripple-ink,
+.btn-view-all-cases .m3-ripple-ink,
+.tab-btn.active .m3-ripple-ink,
+.lang-btn.active .m3-ripple-ink,
+.district-tile.is-selected .m3-ripple-ink {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes m3RippleExpand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+/* M3 Shared-Axis Workspace View Transition */
+.workspace-view.is-entering {
+  animation: m3SharedAxisIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
+}
+@keyframes m3SharedAxisIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* M3 Dossier Drawer & Dialog Entrance */
+.dialog-backdrop.is-drawer-backdrop .profile-sheet {
+  animation: m3DrawerSlideIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
+}
+.dialog-backdrop:not(.is-drawer-backdrop) .dialog-sheet {
+  animation: m3DialogScaleIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
+}
+@keyframes m3DrawerSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes m3DialogScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.97) translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+@media (max-width: 767px) {
+  .dialog-backdrop.is-drawer-backdrop .profile-sheet {
+    animation-name: m3DialogScaleIn;
+  }
+}
+
+/* Source Popover Reveal */
+.source-popover:not([hidden]) {
+  animation: m3PopoverIn var(--m3-dur-short) var(--m3-ease-decel) both;
+}
+@keyframes m3PopoverIn {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Skeleton Loading Shimmer */
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-subtle) 50%, var(--bg-subtle) 75%);
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+  animation: ccShimmer 1.4s infinite linear;
+}
+@keyframes ccShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+/* Respect Reduced Motion Strictly */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .m3-ripple-ink { display: none !important; }
+  .hero-map-bg { display: none; }
+}

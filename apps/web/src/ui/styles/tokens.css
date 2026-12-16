@@ -1,0 +1,240 @@
+/* ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)
+   Design Tokens: Gazette of India Archival Registry + Material 3 Motion */
+
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/assets/fonts/inter-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/assets/fonts/inter-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/assets/fonts/inter-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/assets/fonts/noto-sans-gujarati-gujarati-400-normal.woff2') format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839;
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/assets/fonts/noto-sans-gujarati-gujarati-600-normal.woff2') format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839;
+}
+@font-face {
+  font-family: 'Noto Sans Gujarati';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/assets/fonts/noto-sans-gujarati-gujarati-700-normal.woff2') format('woff2');
+  unicode-range: U+0951-0952,U+0964-0965,U+0A80-0AFF,U+200C-200D,U+20B9,U+25CC,U+A830-A839;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/assets/fonts/noto-sans-devanagari-devanagari-400-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/assets/fonts/noto-sans-devanagari-devanagari-600-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+@font-face {
+  font-family: 'Noto Sans Devanagari';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/assets/fonts/noto-sans-devanagari-devanagari-700-normal.woff2') format('woff2');
+  unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Gazette of India Light Palette */
+  --bg-canvas: #F7F5F0;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFECE4;
+  --bg-header: rgba(255, 255, 255, 0.96);
+  --bg-footer: #14181F;
+
+  --text-primary: #14181F;
+  --text-secondary: #343D4B;
+  --text-muted: #525B68;
+  --border-subtle: #DDD7CB;
+  --border-strong: #B8B0A0;
+
+  /* Primary Interactive Accent: Judicial Indigo */
+  --accent: #163A5F;
+  --accent-hover: #0F2B47;
+  --accent-on: #FFFFFF;
+  --accent-soft: #EBF1F7;
+  --accent-text: #163A5F;
+  --accent-border: #B5C7DB;
+  --focus-ring: #163A5F;
+
+  /* Gazette Seal Accent (Masthead & Active Workspace Rule ONLY) */
+  --seal-accent: #8A3324;
+  --seal-soft: #F9EFECEB;
+  --seal-border: #DFC3BC;
+
+  /* Compatibility aliases */
+  --bg: var(--bg-canvas);
+  --card-bg: var(--bg-surface);
+  --text: var(--text-primary);
+  --muted: var(--text-muted);
+  --border: var(--border-subtle);
+
+  /* Calm Color-Blind-Safe Status & Legal Taxonomy (Zero Alarming Red) */
+  --verified-bg: #E6F4F1;
+  --verified-text: #0F5146;
+  --verified-border: #99D5C9;
+  --pending-bg: #FEF6E0;
+  --pending-text: #73490B;
+  --pending-border: #E9C774;
+
+  --legal-resolved-bg: #E6F4F1;
+  --legal-resolved-text: #0F5146;
+  --legal-resolved-border: #99D5C9;
+  --legal-process-bg: #EDF1F5;
+  --legal-process-text: #334155;
+  --legal-process-border: #C4CED9;
+  --legal-trial-bg: #FEF6E0;
+  --legal-trial-text: #73490B;
+  --legal-trial-border: #E9C774;
+  --legal-convicted-bg: #F3ECFA;
+  --legal-convicted-text: #552182;
+  --legal-convicted-border: #D2B5ED;
+
+  --error-bg: #FBF1F1;
+  --error-text: #7A2323;
+  --error-border: #E3B6B6;
+
+  /* Typography Scale */
+  --font-sans: 'Inter', 'Noto Sans Gujarati', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Kohinoor Gujarati', 'Kohinoor Devanagari', sans-serif;
+  --text-sm: 0.875rem;   /* 14px */
+  --text-base: 1rem;     /* 16px */
+  --text-lg: 1.25rem;    /* 20px */
+  --text-xl: 1.625rem;   /* 26px */
+  --text-2xl: 2.125rem;  /* 34px */
+
+  /* Spacing & Restrained Gazette Radii */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-8: 48px;
+  --sp-10: 64px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-pill: 9999px;
+  --container-max: 1180px;
+
+  /* Crisp Registry Elevation */
+  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
+  --shadow-md: 0 4px 12px rgba(20, 24, 31, 0.08);
+  --shadow-lg: 0 14px 36px rgba(20, 24, 31, 0.16);
+
+  /* Material 3 Motion Tokens */
+  --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --m3-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-dur-short: 160ms;
+  --m3-dur-medium: 240ms;
+  --m3-dur-long: 420ms;
+  --m3-state-hover: rgba(22, 58, 95, 0.07);
+  --m3-state-press: rgba(22, 58, 95, 0.14);
+  --m3-ripple-color: rgba(22, 58, 95, 0.18);
+
+  --dur-fast: var(--m3-dur-short);
+  --dur-base: var(--m3-dur-medium);
+  --dur-slow: var(--m3-dur-long);
+  --ease-out: var(--m3-ease-emphasized);
+  --touch-min: 44px;
+}
+
+[data-theme="dark"] {
+  --bg-canvas: #0E1116;
+  --bg-surface: #161B22;
+  --bg-subtle: #1E2530;
+  --bg-header: rgba(18, 23, 30, 0.96);
+  --bg-footer: #090B0E;
+
+  --text-primary: #F0EFEA;
+  --text-secondary: #CBD2DC;
+  --text-muted: #9AA4B2;
+  --border-subtle: #2A323E;
+  --border-strong: #414B5A;
+
+  --accent: #6BA4E0;
+  --accent-hover: #8BB9E8;
+  --accent-on: #091524;
+  --accent-soft: rgba(107, 164, 224, 0.14);
+  --accent-text: #8FC0F0;
+  --accent-border: rgba(107, 164, 224, 0.35);
+  --focus-ring: #8FC0F0;
+
+  --seal-accent: #D48472;
+  --seal-soft: rgba(212, 132, 114, 0.12);
+  --seal-border: rgba(212, 132, 114, 0.35);
+
+  --verified-bg: rgba(45, 212, 191, 0.12);
+  --verified-text: #6EE7D8;
+  --verified-border: rgba(94, 234, 212, 0.32);
+  --pending-bg: rgba(250, 204, 21, 0.12);
+  --pending-text: #FDE047;
+  --pending-border: rgba(250, 204, 21, 0.32);
+
+  --legal-resolved-bg: rgba(45, 212, 191, 0.14);
+  --legal-resolved-text: #6EE7D8;
+  --legal-resolved-border: rgba(94, 234, 212, 0.32);
+  --legal-process-bg: #1E2530;
+  --legal-process-text: #CBD2DC;
+  --legal-process-border: #3B4656;
+  --legal-trial-bg: rgba(250, 204, 21, 0.14);
+  --legal-trial-text: #FDE047;
+  --legal-trial-border: rgba(250, 204, 21, 0.32);
+  --legal-convicted-bg: rgba(192, 132, 252, 0.14);
+  --legal-convicted-text: #E9D5FF;
+  --legal-convicted-border: rgba(216, 180, 254, 0.32);
+
+  --error-bg: rgba(248, 113, 113, 0.12);
+  --error-text: #FCA5A5;
+  --error-border: rgba(248, 113, 113, 0.32);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.65);
+
+  --m3-state-hover: rgba(143, 192, 240, 0.1);
+  --m3-state-press: rgba(143, 192, 240, 0.18);
+  --m3-ripple-color: rgba(143, 192, 240, 0.24);
+}

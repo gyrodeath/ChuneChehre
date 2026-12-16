@@ -1,7 +1,7 @@
-// ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા)
+// ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)
 // Feature Modules:
 // 1. Interactive Gujarat 34-District & 182-Constituency Insights Explorer
-// 2. Side-by-Side Equal-Treatment Representative Comparison + Sticky Compare Dock
+// 2. Side-by-Side Equal-Treatment Representative Comparison + Neutral Quick Presets + Compare Dock
 
 import { getSvgIcon } from './icons.js';
 
@@ -11,8 +11,8 @@ export function renderInsightsSection() {
     <section id="section-insights" class="section-block" aria-labelledby="insights-title">
       <div class="section-head-inline">
         <div>
-          <h2 class="section-heading" id="insights-title" data-i18n="insights_title">ગુજરાત જિલ્લા અને બેઠક વિશ્લેષણ (Gujarat Insights Explorer)</h2>
-          <p class="rep-meta" data-i18n="insights_subtitle">તમામ ૩૪ જિલ્લાઓ અને ૧૮૨ વિધાનસભા બેઠકોના સત્તાવાર આંકડા — પક્ષવાર, અનામત અને ફોર્મ ૨૬ વિગતો.</p>
+          <h2 class="section-heading" id="insights-title" data-i18n="insights_title">Gujarat District &amp; Constituency Insights</h2>
+          <p class="rep-meta" data-i18n="insights_subtitle">Factual, non-partisan breakdown across all 34 Gujarat districts and 182 Assembly seats — party split, reservations, and Form 26 disclosures.</p>
         </div>
         <span class="tier-badge badge-verified">
           ${getSvgIcon('barChart', 14)}
@@ -32,14 +32,14 @@ export function renderInsightsSection() {
       <div class="insights-explorer-grid">
         <div class="insights-map-card">
           <div class="insights-card-head">
-            <h3 data-i18n="insights_map_heading">૩૪ જિલ્લા નકશો (Interactive 34-District Grid)</h3>
+            <h3 data-i18n="insights_map_heading">Interactive 34-District Gujarat Grid</h3>
             <div class="region-filter-bar" role="group" aria-label="Filter districts by region">
-              <button type="button" class="cases-filter-chip region-filter-chip active" data-region="all" onclick="setInsightsRegion('all')" data-i18n="reg_all">બધા (34)</button>
-              <button type="button" class="cases-filter-chip region-filter-chip" data-region="kachchh" onclick="setInsightsRegion('kachchh')" data-i18n="reg_kachchh">કચ્છ</button>
-              <button type="button" class="cases-filter-chip region-filter-chip" data-region="north" onclick="setInsightsRegion('north')" data-i18n="reg_north">ઉત્તર ગુજરાત</button>
-              <button type="button" class="cases-filter-chip region-filter-chip" data-region="saurashtra" onclick="setInsightsRegion('saurashtra')" data-i18n="reg_saurashtra">સૌરાષ્ટ્ર</button>
-              <button type="button" class="cases-filter-chip region-filter-chip" data-region="central" onclick="setInsightsRegion('central')" data-i18n="reg_central">મધ્ય ગુજરાત</button>
-              <button type="button" class="cases-filter-chip region-filter-chip" data-region="south" onclick="setInsightsRegion('south')" data-i18n="reg_south">દક્ષિણ ગુજરાત</button>
+              <button type="button" class="cases-filter-chip region-filter-chip active" data-region="all" onclick="setInsightsRegion('all')" data-i18n="reg_all">All (34)</button>
+              <button type="button" class="cases-filter-chip region-filter-chip" data-region="kachchh" onclick="setInsightsRegion('kachchh')" data-i18n="reg_kachchh">Kachchh</button>
+              <button type="button" class="cases-filter-chip region-filter-chip" data-region="north" onclick="setInsightsRegion('north')" data-i18n="reg_north">North Gujarat</button>
+              <button type="button" class="cases-filter-chip region-filter-chip" data-region="saurashtra" onclick="setInsightsRegion('saurashtra')" data-i18n="reg_saurashtra">Saurashtra</button>
+              <button type="button" class="cases-filter-chip region-filter-chip" data-region="central" onclick="setInsightsRegion('central')" data-i18n="reg_central">Central Gujarat</button>
+              <button type="button" class="cases-filter-chip region-filter-chip" data-region="south" onclick="setInsightsRegion('south')" data-i18n="reg_south">South Gujarat</button>
             </div>
           </div>
           <div id="gujarat-district-cartogram" class="district-cartogram-grid" role="region" aria-label="Interactive Gujarat 34 Districts Selector"></div>
@@ -58,8 +58,8 @@ export function renderCompareSection() {
     <section id="section-compare" class="section-block" aria-labelledby="compare-title">
       <div class="section-head-inline">
         <div>
-          <h2 class="section-heading" id="compare-title" data-i18n="compare_title">બે પ્રતિનિધિઓની તટસ્થ સરખામણી (Compare Two Sevaks)</h2>
-          <p class="rep-meta" data-i18n="compare_subtitle">સમાન માપદંડો પર આધારિત તટસ્થ સરખામણી — સંપત્તિ, શિક્ષણ, કેસ વિગતો અને ચૂંટણી પરિણામ.</p>
+          <h2 class="section-heading" id="compare-title" data-i18n="compare_title">Compare Two Representatives</h2>
+          <p class="rep-meta" data-i18n="compare_subtitle">Neutral side-by-side comparison using identical official fields — assets, education, Form 26 cases, and election outcomes.</p>
         </div>
         <span class="tier-badge badge-verified">
           ${getSvgIcon('compare', 14)}
@@ -70,26 +70,32 @@ export function renderCompareSection() {
       <div class="compare-picker-card">
         <div class="compare-selects-row">
           <div class="field">
-            <label for="compare-select-a" data-i18n="compare_label_a">પ્રથમ પ્રતિનિધિ (Representative A)</label>
+            <label for="compare-select-a" data-i18n="compare_label_a">Representative A</label>
             <select id="compare-select-a" aria-label="Select Representative A for comparison" onchange="onCompareSelectChange()"></select>
           </div>
           <div class="compare-swap-col">
             <button type="button" class="btn-secondary compare-swap-btn" id="btn-swap-compare" onclick="swapCompareSelections()" aria-label="Swap Representative A and B" title="Swap A and B">
               ${getSvgIcon('compare', 16)}
-              <span data-i18n="compare_swap_btn">અદલાબદલી</span>
+              <span data-i18n="compare_swap_btn">Swap</span>
             </button>
           </div>
           <div class="field">
-            <label for="compare-select-b" data-i18n="compare_label_b">બીજા પ્રતિનિધિ (Representative B)</label>
+            <label for="compare-select-b" data-i18n="compare_label_b">Representative B</label>
             <select id="compare-select-b" aria-label="Select Representative B for comparison" onchange="onCompareSelectChange()"></select>
           </div>
         </div>
         <div class="compare-actions-row">
           <button type="button" class="btn-primary" id="btn-run-compare" onclick="runComparison()">
             ${getSvgIcon('scales', 15)}
-            <span data-i18n="compare_run_btn">સરખામણી કરો (Compare)</span>
+            <span data-i18n="compare_run_btn">Compare</span>
           </button>
-          <button type="button" class="btn-secondary" id="btn-clear-compare" onclick="clearComparison()" data-i18n="compare_clear_btn">રીસેટ (Reset)</button>
+          <button type="button" class="btn-secondary" id="btn-clear-compare" onclick="clearComparison()" data-i18n="compare_clear_btn">Reset</button>
+        </div>
+        <div class="compare-presets-bar" role="group" aria-label="Quick comparison presets">
+          <span class="quick-picks-label" data-i18n="compare_presets_label">Neutral examples:</span>
+          <button type="button" class="quick-pick-chip" onclick="applyComparePreset('p-bhupendra-patel', 'p-amit-chavda')" data-i18n="cmp_preset_1">Chief Minister &amp; Opposition Leader</button>
+          <button type="button" class="quick-pick-chip" onclick="applyComparePreset('p-harsh-sanghavi', 'p-chaitar-vasava')" data-i18n="cmp_preset_2">Cabinet Minister &amp; Opposition MLA</button>
+          <button type="button" class="quick-pick-chip" onclick="applyComparePreset('p-amit-shah', 'p-geniben-thakor')" data-i18n="cmp_preset_3">Gandhinagar &amp; Banaskantha MPs</button>
         </div>
       </div>
 
@@ -105,9 +111,9 @@ export function renderCompareDock() {
         <div class="compare-dock-actions">
           <button type="button" class="btn-primary btn-sm" id="btn-dock-compare" onclick="openCompareSection()">
             ${getSvgIcon('compare', 14)}
-            <span data-i18n="compare_dock_go">સરખામણી જુઓ</span>
+            <span data-i18n="compare_dock_go">Compare Now</span>
           </button>
-          <button type="button" class="icon-close-btn" style="min-width:34px;min-height:34px;" onclick="clearCompareQueue()" aria-label="Clear compare tray">
+          <button type="button" class="icon-close-btn" style="min-width:36px;min-height:36px;" onclick="clearCompareQueue()" aria-label="Clear compare tray">
             ${getSvgIcon('xMark', 15)}
           </button>
         </div>
@@ -121,10 +127,10 @@ export function getInsightsAndCompareClientScript() {
     let activeInsightsRegion = 'all';
     let selectedInsightsDistrictId = 'dist-ahmedabad';
     let allCompareCandidates = [];
-    let compareQueue = ['p-bhupendra-patel', 'p-jignesh-mevani'];
+    let compareQueue = [];
     let lastComparePayload = null;
 
-    // Geographic grid coordinates (col 1..6, row 1..6) for authentic 34-district Gujarat Cartogram
+    // Geographic grid coordinates (col 1..6, row 1..7) for 34-district Gujarat Cartogram
     const GUJARAT_TILE_COORDS = {
       'dist-kutch': { col: 1, row: 1, colSpan: 2, rowSpan: 2 },
       'dist-vav-tharad': { col: 3, row: 1 },
@@ -197,6 +203,10 @@ export function getInsightsAndCompareClientScript() {
     }
 
     function selectDistrictAndAcFromInsights(distId, acId) {
+      if (typeof switchWorkspaceView === 'function') {
+        switchWorkspaceView('locate');
+      }
+      if (typeof clearQuickPickSelection === 'function') clearQuickPickSelection();
       const distSel = document.getElementById('sel-district');
       const acSel = document.getElementById('sel-ac');
       if (typeof switchMode === 'function') switchMode('dropdown');
@@ -205,8 +215,6 @@ export function getInsightsAndCompareClientScript() {
       if (typeof populateACDropdown === 'function') populateACDropdown(filtered);
       if (acSel) acSel.value = acId;
       if (typeof loadLadder === 'function') loadLadder(acId);
-      const target = document.getElementById('ladder-title');
-      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function renderInsightsUI() {
@@ -225,17 +233,17 @@ export function getInsightsAndCompareClientScript() {
           '<div class="insight-kpi-card">' +
             '<span class="insight-kpi-label">' + escapeHtml(dict.kpi_vs_seats || 'Vidhan Sabha Seats') + '</span>' +
             '<div class="insight-kpi-val">' + s.total_vidhan_sabha_seats + '</div>' +
-            '<span class="rep-meta">' + escapeHtml(dict.res_gen_short || 'GEN') + ' ' + s.reservation_split.GEN + ' · ' + escapeHtml(dict.res_sc_short || 'SC') + ' ' + s.reservation_split.SC + ' · ' + escapeHtml(dict.res_st_short || 'ST') + ' ' + s.reservation_split.ST + '</span>' +
+            '<span class="rep-meta">' + escapeHtml(dict.res_gen_short || 'GEN') + ' ' + s.reservation_split.GEN + ', ' + escapeHtml(dict.res_sc_short || 'SC') + ' ' + s.reservation_split.SC + ', ' + escapeHtml(dict.res_st_short || 'ST') + ' ' + s.reservation_split.ST + '</span>' +
           '</div>' +
           '<div class="insight-kpi-card">' +
-            '<span class="insight-kpi-label">' + escapeHtml(dict.kpi_parliament || 'Parliament MPs (GJ)') + '</span>' +
+            '<span class="insight-kpi-label">' + escapeHtml(dict.kpi_parliament || 'Parliament MPs') + '</span>' +
             '<div class="insight-kpi-val">' + (s.total_lok_sabha_seats + s.total_rajya_sabha_seats) + '</div>' +
-            '<span class="rep-meta">' + escapeHtml(dict.ls_label || 'Lok Sabha') + ' ' + s.total_lok_sabha_seats + ' · ' + escapeHtml(dict.rs_label || 'Rajya Sabha') + ' ' + s.total_rajya_sabha_seats + '</span>' +
+            '<span class="rep-meta">' + escapeHtml(dict.ls_label || 'Lok Sabha') + ' ' + s.total_lok_sabha_seats + ', ' + escapeHtml(dict.rs_label || 'Rajya Sabha') + ' ' + s.total_rajya_sabha_seats + '</span>' +
           '</div>' +
           '<div class="insight-kpi-card">' +
             '<span class="insight-kpi-label">' + escapeHtml(dict.kpi_form26 || 'Form 26 Case Disclosures') + '</span>' +
             '<div class="insight-kpi-val">' + s.mlas_with_declared_cases + ' / ' + s.total_vidhan_sabha_seats + '</div>' +
-            '<span class="rep-meta">' + s.total_legal_cases_tracked + ' ' + escapeHtml(dict.kpi_cases_tracked || 'total cases tracked · ') + s.women_mlas_count + ' ' + escapeHtml(dict.kpi_women_mlas || 'women MLAs') + '</span>' +
+            '<span class="rep-meta">' + s.total_legal_cases_tracked + ' ' + escapeHtml(dict.kpi_cases_tracked || 'cases tracked, ') + s.women_mlas_count + ' ' + escapeHtml(dict.kpi_women_mlas || 'women MLAs') + '</span>' +
           '</div>';
       }
 
@@ -303,7 +311,7 @@ export function getInsightsAndCompareClientScript() {
           styleAttr +
           ' onclick="selectInsightsDistrict(\\'' + escapeHtml(d.unit_id) + '\\')" aria-pressed="' + (active ? 'true' : 'false') + '">' +
           '<span class="dtile-name">' + escapeHtml(dName) + '</span>' +
-          '<span class="dtile-meta">' + d.ac_count + ' ' + escapeHtml(seatLabel) + (d.is_new_2025 ? ' · 2025' : '') + '</span>' +
+          '<span class="dtile-meta">' + d.ac_count + ' ' + escapeHtml(seatLabel) + (d.is_new_2025 ? ' (2025)' : '') + '</span>' +
         '</button>';
       });
       cartEl.innerHTML = tilesHtml;
@@ -314,8 +322,7 @@ export function getInsightsAndCompareClientScript() {
         return;
       }
 
-      const dTitle = (currentLang === 'en' ? dist.name_en : (currentLang === 'hi' ? (dist.name_hi || dist.name_en) : (dist.name_gu || dist.name_en))) +
-        (currentLang !== 'en' ? ' (' + dist.name_en + ')' : '');
+      const dTitle = currentLang === 'en' ? dist.name_en : (currentLang === 'hi' ? (dist.name_hi || dist.name_en) : (dist.name_gu || dist.name_en));
 
       const partyBadges = Object.entries(dist.party_counts || {})
         .sort((a, b) => b[1] - a[1])
@@ -339,7 +346,7 @@ export function getInsightsAndCompareClientScript() {
               (mla ? '<span class="case-stat-pill">' + escapeHtml(mla.party_abbr) + '</span>' : '') +
               (mla && mla.cases_count > 0 ? '<span class="case-stat-pill is-pending">' + mla.cases_count + ' ' + escapeHtml(caseLbl) + '</span>' : '') +
             '</div>' +
-            '<div class="rep-meta">' + escapeHtml(mlaName) + (mla && mla.formatted_assets ? ' · ' + escapeHtml(mla.formatted_assets) : '') + '</div>' +
+            '<div class="rep-meta">' + escapeHtml(mlaName) + (mla && mla.formatted_assets ? ' — ' + escapeHtml(mla.formatted_assets) : '') + '</div>' +
           '</div>' +
           '<div class="insight-ac-actions">' +
             '<button type="button" class="btn-secondary btn-xs" onclick="selectDistrictAndAcFromInsights(\\'' + escapeHtml(dist.unit_id) + '\\', \\'' + escapeHtml(ac.constituency_id) + '\\')">' + escapeHtml(dict.btn_ladder_jump || 'Ladder') + '</button>' +
@@ -355,8 +362,8 @@ export function getInsightsAndCompareClientScript() {
             '<h3 style="margin:0;">' + escapeHtml(dTitle) + '</h3>' +
             '<div class="rep-meta" style="margin-top:4px;">' +
               dist.ac_count + ' ' + escapeHtml(dict.kpi_vs_seats || 'Vidhan Sabha Seats') +
-              ' · GEN ' + dist.reservation_counts.GEN + ' / SC ' + dist.reservation_counts.SC + ' / ST ' + dist.reservation_counts.ST +
-              (dist.local_bodies_count ? ' · ' + dist.local_bodies_count + ' ' + escapeHtml(dict.local_bodies_lbl || 'Local Bodies') : '') +
+              ' (GEN ' + dist.reservation_counts.GEN + ', SC ' + dist.reservation_counts.SC + ', ST ' + dist.reservation_counts.ST + ')' +
+              (dist.local_bodies_count ? ' — ' + dist.local_bodies_count + ' ' + escapeHtml(dict.local_bodies_lbl || 'Local Bodies') : '') +
             '</div>' +
           '</div>' +
           (dist.is_new_2025 ? '<span class="tier-badge badge-verified">Oct 2025 Gazette</span>' : '') +
@@ -366,7 +373,7 @@ export function getInsightsAndCompareClientScript() {
     }
 
     // -----------------------------------------------------------------------
-    // Feature #1: Side-by-Side Representative Comparison
+    // Side-by-Side Representative Comparison (Neutral Clean Default + Presets)
     // -----------------------------------------------------------------------
     async function loadCompareCandidatesPool() {
       try {
@@ -387,8 +394,8 @@ export function getInsightsAndCompareClientScript() {
       const selB = document.getElementById('compare-select-b');
       if (!selA || !selB || !allCompareCandidates.length) return;
       const dict = I18N[currentLang];
-      const prevA = compareQueue[0] || selA.value || 'p-bhupendra-patel';
-      const prevB = compareQueue[1] || selB.value || 'p-jignesh-mevani';
+      const prevA = compareQueue[0] || selA.value || '';
+      const prevB = compareQueue[1] || selB.value || '';
 
       const buildOptions = (sel, selectedId) => {
         sel.innerHTML = '<option value="">' + escapeHtml(dict.compare_pick_prompt || 'Select representative...') + '</option>';
@@ -398,13 +405,25 @@ export function getInsightsAndCompareClientScript() {
           const pName = formatPersonName(p);
           const seat = p.constituency ? (p.constituency['name_' + currentLang] || p.constituency.name_en) : (p.localBody ? (p.localBody['name_' + currentLang] || p.localBody.name_en) : dict.statewide);
           const abbr = p.party?.abbreviation || 'IND';
-          opt.textContent = pName + ' · ' + abbr + ' (' + seat + ')';
+          opt.textContent = pName + ' (' + abbr + ', ' + seat + ')';
           sel.appendChild(opt);
         });
         sel.value = selectedId;
       };
       buildOptions(selA, prevA);
       buildOptions(selB, prevB);
+    }
+
+    function applyComparePreset(idA, idB) {
+      compareQueue = [idA, idB];
+      const selA = document.getElementById('compare-select-a');
+      const selB = document.getElementById('compare-select-b');
+      if (selA) selA.value = idA;
+      if (selB) selB.value = idB;
+      renderCompareDockUI();
+      if (typeof renderInsightsCartogramAndDetail === 'function') renderInsightsCartogramAndDetail();
+      if (typeof refreshDirectoryCompareButtons === 'function') refreshDirectoryCompareButtons();
+      runComparison();
     }
 
     function onCompareSelectChange() {
@@ -417,6 +436,9 @@ export function getInsightsAndCompareClientScript() {
       } else if (a && b && a === b) {
         const cont = document.getElementById('compare-results-container');
         if (cont) cont.innerHTML = '<div class="empty-state">' + escapeHtml(I18N[currentLang].compare_same_err || 'Please select two different representatives to compare.') + '</div>';
+      } else {
+        const cont = document.getElementById('compare-results-container');
+        if (cont) cont.innerHTML = '<div class="empty-state">' + escapeHtml(I18N[currentLang].compare_empty_hint || 'Select any two representatives above (or click + Compare on any card) for a factual side-by-side comparison.') + '</div>';
       }
     }
 
@@ -469,8 +491,9 @@ export function getInsightsAndCompareClientScript() {
     }
 
     function openCompareSection() {
-      const sec = document.getElementById('section-compare');
-      if (sec) sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      if (typeof switchWorkspaceView === 'function') {
+        switchWorkspaceView('compare');
+      }
       runComparison();
     }
 
@@ -479,7 +502,8 @@ export function getInsightsAndCompareClientScript() {
       const slots = document.getElementById('compare-dock-slots');
       const goBtn = document.getElementById('btn-dock-compare');
       if (!dock || !slots) return;
-      if (!compareQueue.length) {
+      const isOnCompareView = typeof activeWorkspaceView !== 'undefined' && activeWorkspaceView === 'compare';
+      if (!compareQueue.length || isOnCompareView) {
         dock.setAttribute('hidden', '');
         document.body.classList.remove('has-compare-dock');
         return;
@@ -551,7 +575,7 @@ export function getInsightsAndCompareClientScript() {
             '<div class="rep-details">' +
               '<span class="tier-label">' + escapeHtml(slotLbl) + '</span>' +
               '<h3 class="rep-name" style="margin:2px 0;">' + escapeHtml(pName) + '</h3>' +
-              '<div class="rep-meta">' + escapeHtml(office) + ' · ' + escapeHtml(party) + '</div>' +
+              '<div class="rep-meta">' + escapeHtml(office) + ', ' + escapeHtml(party) + '</div>' +
               '<div class="rep-meta">' + escapeHtml(dict.seat_prefix) + escapeHtml(seat) + '</div>' +
             '</div>' +
           '</div>' +
@@ -574,8 +598,8 @@ export function getInsightsAndCompareClientScript() {
       const formatAffAssets = (item) => {
         const aff = item.latest_affidavit;
         if (!aff) return '<span class="rep-meta">' + escapeHtml(dict.badge_pending) + '</span>';
-        return '<strong>' + escapeHtml(aff.declared_assets?.formatted_total || dict.badge_pending) + '</strong>' +
-          '<div class="rep-meta">' + escapeHtml(dict.liabilities_label) + ': ' + escapeHtml(aff.declared_liabilities?.formatted_total || dict.nil_text) + '</div>';
+        return '<strong class="tabular-num">' + escapeHtml(aff.declared_assets?.formatted_total || dict.badge_pending) + '</strong>' +
+          '<div class="rep-meta tabular-num">' + escapeHtml(dict.liabilities_label) + ': ' + escapeHtml(aff.declared_liabilities?.formatted_total || dict.nil_text) + '</div>';
       };
 
       const formatAffEduIncome = (item) => {
@@ -583,7 +607,7 @@ export function getInsightsAndCompareClientScript() {
         if (!aff) return '<span class="rep-meta">' + escapeHtml(dict.badge_pending) + '</span>';
         const inc = aff.declared_income?.self_inr ? ('₹' + aff.declared_income.self_inr.toLocaleString('en-IN')) : dict.badge_pending;
         return '<strong>' + escapeHtml(aff.education_level || dict.badge_pending) + '</strong>' +
-          '<div class="rep-meta">' + escapeHtml(dict.income_label || 'Income') + ': ' + escapeHtml(inc) + '</div>';
+          '<div class="rep-meta tabular-num">' + escapeHtml(dict.income_label || 'Income') + ': ' + escapeHtml(inc) + '</div>';
       };
 
       const formatCaseBreakdown = (item) => {
@@ -604,8 +628,8 @@ export function getInsightsAndCompareClientScript() {
         if (!ct || !ct.result) return '<span class="rep-meta">' + escapeHtml(dict.no_data_level) + '</span>';
         const r = ct.result;
         const yr = ct.election?.election_year || '—';
-        return '<strong>' + escapeHtml(yr) + ': ' + escapeHtml(r.vote_share_pct ? r.vote_share_pct + '%' : 'N/A') + '</strong>' +
-          '<div class="rep-meta">' + (r.votes_received ? r.votes_received.toLocaleString('en-IN') + ' ' + escapeHtml(dict.votes_word || 'votes') : '') + (r.margin ? ' · +' + r.margin.toLocaleString('en-IN') : '') + '</div>';
+        return '<strong class="tabular-num">' + escapeHtml(yr) + ': ' + escapeHtml(r.vote_share_pct ? r.vote_share_pct + '%' : 'N/A') + '</strong>' +
+          '<div class="rep-meta tabular-num">' + (r.votes_received ? r.votes_received.toLocaleString('en-IN') + ' ' + escapeHtml(dict.votes_word || 'votes') : '') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</div>';
       };
 
       const formatAchievementsMetric = (item) => {
@@ -621,11 +645,11 @@ export function getInsightsAndCompareClientScript() {
         if (!leg || !leg.detail) return '<span class="rep-meta">' + escapeHtml(dict.badge_pending) + '</span>';
         const d = leg.detail;
         if (d.attendance_pct !== undefined) {
-          return '<strong>' + d.attendance_pct + '% ' + escapeHtml(dict.attendance_word || 'Attendance') + '</strong>' +
+          return '<strong class="tabular-num">' + d.attendance_pct + '% ' + escapeHtml(dict.attendance_word || 'Attendance') + '</strong>' +
             '<div class="rep-meta">' + (d.questions_raised !== undefined ? (escapeHtml(dict.questions_word || 'Questions') + ': ' + d.questions_raised) : escapeHtml(leg.session || '')) + '</div>';
         }
         if (d.utilized_pct !== undefined) {
-          return '<strong>' + d.utilized_pct + '% ' + escapeHtml(dict.mplads_word || 'MPLADS Utilized') + '</strong>' +
+          return '<strong class="tabular-num">' + d.utilized_pct + '% ' + escapeHtml(dict.mplads_word || 'MPLADS Utilized') + '</strong>' +
             '<div class="rep-meta">' + escapeHtml(leg.session || '') + '</div>';
         }
         return escapeHtml(leg.session || dict.official_record);
@@ -637,8 +661,8 @@ export function getInsightsAndCompareClientScript() {
           renderColHeader(itemB, (dict.compare_label_b || 'Representative B')) +
         '</div>' +
         '<div class="compare-table-card">' +
-          renderMetricRow(dict.assets_label + ' & ' + dict.liabilities_label, formatAffAssets(itemA), formatAffAssets(itemB)) +
-          renderMetricRow(dict.education_label + ' & ' + (dict.income_label || 'Income'), formatAffEduIncome(itemA), formatAffEduIncome(itemB)) +
+          renderMetricRow(dict.assets_label + ' / ' + dict.liabilities_label, formatAffAssets(itemA), formatAffAssets(itemB)) +
+          renderMetricRow(dict.education_label + ' / ' + (dict.income_label || 'Income'), formatAffEduIncome(itemA), formatAffEduIncome(itemB)) +
           renderMetricRow(dict.cases_title, formatCaseBreakdown(itemA), formatCaseBreakdown(itemB)) +
           renderMetricRow(dict.electoral_history_title || 'Latest Election Result', formatElectionMetric(itemA), formatElectionMetric(itemB)) +
           renderMetricRow(dict.achievements_title, formatAchievementsMetric(itemA), formatAchievementsMetric(itemB)) +
