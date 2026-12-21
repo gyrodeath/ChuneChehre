@@ -1,6 +1,7 @@
 // ChuneChehre (चुने चेहरे / ચૂંટેલા ચહેરા)
-// Politician Profile Dialog, Sticky Tabs, Equal-Weight Cases/Achievements,
-// Calm Legal Taxonomy Chips, Source Popovers, Electoral Bars & Legislature Metrics
+// Politician Profile Side Sheet Dossier, Sticky Tabs, Equal-Weight Cases/Achievements,
+// 9-Stage Legal Taxonomy Stepper, Source Popovers, Electoral Bars & Legislature Metrics
+// Hybrid M3 Design: Solid opaque side sheet, zero clipping at 980px/390px, Full Details Page link.
 
 export function getProfileClientScript() {
   return `
@@ -9,6 +10,47 @@ export function getProfileClientScript() {
     let activeProfileCases = [];
     let activeCasesFilter = 'all';
     let activeCasesQuery = '';
+
+    const VIEW_ALL_CASES_I18N = {
+      en: 'View Entire List',
+      gu: 'સંપૂર્ણ યાદી જુઓ',
+      hi: 'पूरी सूची देखें'
+    };
+
+    const FULL_PAGE_I18N = {
+      en: 'Open Full Details Page',
+      gu: 'સંપૂર્ણ વિગત પેજ ખોલો',
+      hi: 'पूरा विवरण पेज खोलें'
+    };
+
+    const LEGAL_STAGES_9 = [
+      { key: 'allegation', cat: 'process', tip: 'Unverified allegation prior to formal registration.' },
+      { key: 'fir', cat: 'process', tip: 'First Information Report registered; investigation stage.' },
+      { key: 'chargesheet', cat: 'trial', tip: 'Police chargesheet filed before court.' },
+      { key: 'trial', cat: 'trial', tip: 'Matter under active trial; innocence presumed.' },
+      { key: 'convicted', cat: 'convicted', tip: 'Court finding of guilt; check appellate orders.' },
+      { key: 'acquitted', cat: 'resolved', tip: 'Cleared of charges after trial (resolved).' },
+      { key: 'discharged', cat: 'resolved', tip: 'Released prior to full trial (resolved).' },
+      { key: 'quashed', cat: 'resolved', tip: 'Proceedings set aside by higher court (resolved).' },
+      { key: 'closed', cat: 'resolved', tip: 'Closure accepted / disposed without conviction (resolved).' }
+    ];
+
+    function syncDirLevelChips(val) {
+      const target = String(val || '');
+      document.querySelectorAll('.dir-level-chip').forEach(btn => {
+        const active = (btn.getAttribute('data-level') || '') === target;
+        btn.classList.toggle('is-checked', active);
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+    }
+
+    function selectDirLevelChip(level) {
+      const val = String(level || '');
+      const sel = document.getElementById('filter-level');
+      if (sel) sel.value = val;
+      syncDirLevelChips(val);
+      if (typeof onSearch === 'function') onSearch();
+    }
 
     function openTargetCorrection(table, id) {
       activeCorrectionTarget = { table: table || 'person', id: id || 'general-feedback' };
@@ -23,6 +65,7 @@ export function getProfileClientScript() {
       const dict = (typeof I18N !== 'undefined' && I18N[currentLang]) || {};
       const added = typeof compareQueue !== 'undefined' && compareQueue.includes(personId);
       btn.classList.toggle('is-added', added);
+      btn.setAttribute('aria-pressed', added ? 'true' : 'false');
       const sp = btn.querySelector('span');
       if (sp) {
         sp.textContent = added ? ('✓ ' + (dict.compared_added || 'Added')) : ('+ ' + (dict.compare_short || 'Compare'));
@@ -41,37 +84,44 @@ export function getProfileClientScript() {
 
     function getLegalStatusMeta(status) {
       const s = String(status || '').toLowerCase();
+      let idx = 0;
+      for (let i = 0; i < LEGAL_STAGES_9.length; i++) {
+        if (LEGAL_STAGES_9[i].key === s) { idx = i; break; }
+      }
       if (['acquitted', 'discharged', 'quashed', 'closed'].includes(s)) {
-        return { cls: 'legal-chip-resolved', icon: 'shieldCheck', stageIdx: 4 };
+        return { cls: 'legal-chip-resolved', icon: 'shieldCheck', stageIdx: idx, category: 'resolved' };
       }
       if (s === 'convicted') {
-        return { cls: 'legal-chip-convicted', icon: 'gavel', stageIdx: 4 };
+        return { cls: 'legal-chip-convicted', icon: 'gavel', stageIdx: idx, category: 'convicted' };
       }
       if (s === 'chargesheet' || s === 'trial') {
-        return { cls: 'legal-chip-trial', icon: 'scales', stageIdx: s === 'trial' ? 3 : 2 };
+        return { cls: 'legal-chip-trial', icon: 'scales', stageIdx: idx, category: 'trial' };
       }
-      return { cls: 'legal-chip-process', icon: 'info', stageIdx: s === 'fir' ? 1 : 0 };
+      return { cls: 'legal-chip-process', icon: 'info', stageIdx: s === 'fir' ? 1 : 0, category: 'process' };
     }
 
     function renderLegalTaxonomyBar(currentStatus, dict) {
       const meta = getLegalStatusMeta(currentStatus);
-      const isTerminal = meta.stageIdx === 4;
-      const terminalLbl = isTerminal
-        ? String(currentStatus || 'Outcome').toUpperCase()
-        : (dict.tax_outcome || 'Outcome');
-      const stages = [
-        dict.tax_allegation || 'Allegation',
-        dict.tax_fir || 'FIR',
-        dict.tax_chargesheet || 'Chargesheet',
-        dict.tax_trial || 'Trial',
-        terminalLbl
-      ];
-      let html = '<div class="legal-stepper" aria-label="Legal status progression">';
-      stages.forEach((lbl, idx) => {
+      const isTerminal = meta.stageIdx >= 4;
+      const labels = {
+        allegation: dict.tax_allegation || 'Allegation',
+        fir: dict.tax_fir || 'FIR',
+        chargesheet: dict.tax_chargesheet || 'Chargesheet',
+        trial: dict.tax_trial || 'Trial',
+        convicted: dict.convicted_label || 'Convicted',
+        acquitted: 'Acquitted',
+        discharged: 'Discharged',
+        quashed: 'Quashed',
+        closed: 'Closed'
+      };
+      let html = '<div class="legal-stepper" role="list" aria-label="9-stage legal status progression">';
+      LEGAL_STAGES_9.forEach((st, idx) => {
         const isCurrent = idx === meta.stageIdx;
-        const isDone = idx < meta.stageIdx;
-        const cls = isCurrent ? 'step is-current' : (isDone ? 'step is-done' : 'step');
-        html += '<span class="' + cls + '">' + escapeHtml(lbl) + '</span>';
+        const isDone = (!isTerminal && idx < meta.stageIdx) || (isTerminal && idx < 4);
+        const cls = isCurrent
+          ? ('step is-current cat-' + st.cat)
+          : (isDone ? 'step is-done' : 'step');
+        html += '<span class="' + cls + '" role="listitem"' + (isCurrent ? ' aria-current="step"' : '') + ' data-tooltip="' + escapeHtml(st.tip) + '">' + escapeHtml(labels[st.key] || st.key) + '</span>';
       });
       html += '</div>';
       return html;
@@ -82,15 +132,16 @@ export function getProfileClientScript() {
       const sUrl = overrideUrl || (src && src.url) || '#';
       const sDate = (src && src.retrieval_date) || '2026-11-20';
       const sConf = (src && src.confidence_tag) || (dict.official_record || 'Official Record');
+      const dateSegment = sDate ? (' · ' + escapeHtml(dict.last_verified_lbl || 'Verified') + ': ' + escapeHtml(sDate)) : '';
       return '<div class="source-pop-wrap">' +
-        '<button type="button" class="btn-source-pop" aria-expanded="false" onclick="toggleSourcePopover(this)">' +
+        '<button type="button" class="btn-source-pop m3-ripple" aria-expanded="false" onclick="toggleSourcePopover(this)">' +
           svgIcon('shieldCheck', 14) +
-          '<span>' + escapeHtml(sConf) + ' · ' + escapeHtml(dict.last_verified_lbl || 'Verified') + ': ' + escapeHtml(sDate) + '</span>' +
+          '<span>' + escapeHtml(sConf) + dateSegment + '</span>' +
           svgIcon('chevronDown', 13) +
         '</button>' +
         '<div class="source-popover" role="region" hidden>' +
           '<div class="pop-title">' + escapeHtml(sName) + '</div>' +
-          '<div class="pop-meta">' + escapeHtml(dict.last_verified_lbl || 'Last verified') + ': <strong>' + escapeHtml(sDate) + '</strong> · ' + escapeHtml(sConf) + '</div>' +
+          (sDate ? '<div class="pop-meta">' + escapeHtml(dict.last_verified_lbl || 'Last verified') + ': <strong>' + escapeHtml(sDate) + '</strong> · ' + escapeHtml(sConf) + '</div>' : '') +
           (sUrl && sUrl !== '#'
             ? '<a class="pop-link" href="' + escapeHtml(sUrl) + '" target="_blank" rel="noopener noreferrer">' + svgIcon('externalLink', 14) + ' <span>' + escapeHtml(dict.open_source_link || 'Open primary source') + '</span></a>'
             : '') +
@@ -100,6 +151,7 @@ export function getProfileClientScript() {
 
     function toggleSourcePopover(btn) {
       const pop = btn.nextElementSibling;
+      if (!pop) return;
       const isOpen = !pop.hasAttribute('hidden');
       document.querySelectorAll('.source-popover:not([hidden])').forEach(p => {
         p.setAttribute('hidden', '');
@@ -108,6 +160,13 @@ export function getProfileClientScript() {
       if (!isOpen) {
         pop.removeAttribute('hidden');
         btn.setAttribute('aria-expanded', 'true');
+        pop.style.left = '0';
+        pop.style.right = 'auto';
+        const rect = pop.getBoundingClientRect();
+        if (rect.right > window.innerWidth - 12) {
+          pop.style.left = 'auto';
+          pop.style.right = '0';
+        }
       }
     }
 
@@ -138,7 +197,7 @@ export function getProfileClientScript() {
           return;
         }
         const start = performance.now();
-        const dur = 580;
+        const dur = 540;
         function tick(now) {
           const t = Math.min((now - start) / dur, 1);
           const eased = 1 - Math.pow(1 - t, 3);
@@ -159,7 +218,7 @@ export function getProfileClientScript() {
         : (stLower === 'convicted' ? (dict.convicted_label || 'Convicted') : dict.pending_trial);
       return '<div class="sub-card">' +
         '<div class="sub-card-head">' +
-          '<strong>' + escapeHtml(dict.court_ref) + escapeHtml(c.case_ref) + '</strong>' +
+          '<strong class="tabular-num">' + escapeHtml(dict.court_ref) + escapeHtml(c.case_ref) + '</strong>' +
           '<span class="legal-chip ' + meta.cls + '">' + svgIcon(meta.icon, 14) + ' <span>' + escapeHtml(statusLabel) + ' (' + escapeHtml(c.current_status) + ')</span></span>' +
         '</div>' +
         renderLegalTaxonomyBar(c.current_status, dict) +
@@ -209,6 +268,7 @@ export function getProfileClientScript() {
         modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
           const isAct = btn.getAttribute('data-cfilter') === activeCasesFilter;
           btn.classList.toggle('active', isAct);
+          btn.classList.toggle('is-checked', isAct);
           btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
       }
@@ -230,6 +290,7 @@ export function getProfileClientScript() {
         modal.querySelectorAll('.cases-filter-chip').forEach(btn => {
           const isAct = btn.getAttribute('data-cfilter') === 'all';
           btn.classList.toggle('active', isAct);
+          btn.classList.toggle('is-checked', isAct);
           btn.setAttribute('aria-pressed', isAct ? 'true' : 'false');
         });
       }
@@ -255,7 +316,18 @@ export function getProfileClientScript() {
       });
     }
 
+    function handleProfileKeydown(ev) {
+      if (ev.key === 'Escape') {
+        const modal = document.getElementById('modal-profile');
+        if (modal) {
+          ev.preventDefault();
+          closeProfileModal();
+        }
+      }
+    }
+
     function closeProfileModal() {
+      document.removeEventListener('keydown', handleProfileKeydown);
       const modal = document.getElementById('modal-profile');
       if (modal) modal.remove();
       if (window.history && window.history.replaceState) {
@@ -275,6 +347,7 @@ export function getProfileClientScript() {
       lastFocusedBeforeModal = document.activeElement;
       const existing = document.getElementById('modal-profile');
       if (existing) existing.remove();
+      document.removeEventListener('keydown', handleProfileKeydown);
 
       if (window.history && window.history.replaceState && id) {
         const u = new URL(window.location.href);
@@ -291,38 +364,43 @@ export function getProfileClientScript() {
       modal.setAttribute('aria-labelledby', 'profile-dialog-title');
       modal.onclick = (e) => { if (e.target === modal) closeProfileModal(); };
 
-      modal.innerHTML = '<div class="dialog-sheet profile-sheet">' +
-        '<div class="dialog-header">' +
-          '<h2 id="profile-dialog-title">' + escapeHtml(dict.loading_profile || 'Loading profile...') + '</h2>' +
+      const sheetShellStyle = 'background:var(--surface-3,var(--bg-surface));opacity:1;width:min(760px,100vw);max-width:100vw;box-sizing:border-box;';
+      modal.innerHTML = '<div class="dialog-sheet profile-sheet" style="' + sheetShellStyle + '">' +
+        '<div class="dialog-header" style="min-width:0;flex-wrap:wrap;">' +
+          '<h2 id="profile-dialog-title" style="min-width:0;">' + escapeHtml(dict.loading_profile || 'Loading profile...') + '</h2>' +
           '<button type="button" class="icon-close-btn" onclick="closeProfileModal()" aria-label="' + escapeHtml(dict.close_btn) + '">' + svgIcon('xMark', 18) + '</button>' +
         '</div>' +
+        '<div class="m3-progress-linear" role="status" aria-label="Loading profile"><div class="m3-progress-linear-bar"></div></div>' +
         '<div class="dialog-body"><div class="skeleton skeleton-card"></div><div class="skeleton skeleton-card" style="margin-top:12px;"></div></div>' +
       '</div>';
       document.body.appendChild(modal);
+      document.addEventListener('keydown', handleProfileKeydown);
 
       let res;
       let data;
       try {
         res = await fetch('/api/v1/politicians/' + encodeURIComponent(id));
         if (!res.ok) {
+          const bar = modal.querySelector('.m3-progress-linear');
+          if (bar) bar.remove();
           modal.querySelector('.dialog-body').innerHTML = '<div class="empty-state" role="alert">' + escapeHtml(dict.no_results_found || 'Profile not found') + '</div>';
           return;
         }
         data = await res.json();
       } catch (err) {
+        const bar = modal.querySelector('.m3-progress-linear');
+        if (bar) bar.remove();
         modal.querySelector('.dialog-body').innerHTML = '<div class="empty-state" role="alert" style="color:var(--error-text);">' +
           escapeHtml((dict.net_err || 'Network error:') + ' ' + err.message) +
-          ' <div style="margin-top:8px;"><button type="button" class="btn-secondary" onclick="viewProfile(\\'' + escapeHtml(id) + '\\')">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
+          ' <div style="margin-top:8px;"><button type="button" class="btn-secondary m3-btn m3-btn--outlined" onclick="viewProfile(\\'' + escapeHtml(id) + '\\')">' + escapeHtml(dict.retry_btn || 'Retry') + '</button></div></div>';
         return;
       }
       const p = data.person;
       const primaryName = (() => {
-        // Use canonical name unless it is a placeholder like "Representative AC‑45 (BJP)"
         const langKey = currentLang === 'en' ? 'canonical_name_en' : (currentLang === 'hi' ? 'canonical_name_hi' : 'canonical_name_gu');
         const name = p[langKey] || p.canonical_name_en || '';
-        const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
+        const placeholder = /^representative\\s+ac-\\d+(\\s*\\(.*\\))?$/i;
         if (placeholder.test(name.trim())) {
-          // Fall back to constituency name if available
           if (p.constituency) {
             return p.constituency['name_' + currentLang] || p.constituency.name_gu || p.constituency.name_en;
           }
@@ -330,31 +408,25 @@ export function getProfileClientScript() {
         }
         return name;
       })();
-      // Build the "all scripts" line (Gujarati · Hindi · English) with fallback for placeholders
-const getDisplayName = (lang) => {
-  const key = lang === 'en' ? 'canonical_name_en' : (lang === 'hi' ? 'canonical_name_hi' : 'canonical_name_gu');
-  const name = p[key] || p.canonical_name_en || '';
-  const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
-  if (placeholder.test(name.trim()) && p.constituency) {
-    // Return the constituency name in the same language if available
-    const consKey = 'name_' + lang;
-    return p.constituency[consKey] || p.constituency.name_gu || p.constituency.name_en;
-  }
-  return name;
-};
-const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDisplayName('hi')) + ' · ' + escapeHtml(getDisplayName('en'));
+      const getDisplayName = (lang) => {
+        const key = lang === 'en' ? 'canonical_name_en' : (lang === 'hi' ? 'canonical_name_hi' : 'canonical_name_gu');
+        const name = p[key] || p.canonical_name_en || '';
+        const placeholder = /^representative\\s+ac-\\d+(\\s*\\(.*\\))?$/i;
+        if (placeholder.test(name.trim()) && p.constituency) {
+          const consKey = 'name_' + lang;
+          return p.constituency[consKey] || p.constituency.name_gu || p.constituency.name_en;
+        }
+        return name;
+      };
+      const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDisplayName('hi')) + ' · ' + escapeHtml(getDisplayName('en'));
       const officeStr = formatOfficeName(p.currentOffice);
       const partyStr = formatPartyName(p.party);
       const constName = (() => {
         if (!p.constituency) return dict.statewide;
         const langKey = 'name_' + currentLang;
-        const rawName = p.constituency[langKey] ||
-                       p.constituency.name_gu ||
-                       p.constituency.name_en;
-        // Detect placeholder like “Representative AC‑45” possibly with party suffix e.g. "(BJP)"
-        const placeholder = /^representative\s+ac-\d+(\s*\(.*\))?$/i;
+        const rawName = p.constituency[langKey] || p.constituency.name_gu || p.constituency.name_en;
+        const placeholder = /^representative\\s+ac-\\d+(\\s*\\(.*\\))?$/i;
         if (rawName && placeholder.test(rawName.trim())) {
-          // Use the concrete constituency name if available
           return p.constituency.constituency_name || rawName;
         }
         return rawName || dict.statewide;
@@ -391,12 +463,12 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
             '<div class="sub-card-head"><strong>Form 26 Affidavit' + (aff.filed_date ? ' (' + escapeHtml(aff.filed_date) + ')' : '') + '</strong>' +
             (aff.affidavit_url ? '<a href="' + escapeHtml(aff.affidavit_url) + '" target="_blank" rel="noopener noreferrer" class="btn-link-action" style="padding:0 6px;">' + svgIcon('fileText', 15) + ' <span>PDF</span> ' + svgIcon('externalLink', 13) + '</a>' : '') +
             '</div>' +
-            '<div class="stat-grid-3">' +
-              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.assets_label) + '</span><div class="stat-val">' + escapeHtml(assetsStr) + '</div></div>' +
-              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.liabilities_label) + '</span><div class="stat-val">' + escapeHtml(liabStr) + '</div></div>' +
+            '<div class="stat-grid-3" style="min-width:0;">' +
+              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.assets_label) + '</span><div class="stat-val tabular-num">' + escapeHtml(assetsStr) + '</div></div>' +
+              '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.liabilities_label) + '</span><div class="stat-val tabular-num">' + escapeHtml(liabStr) + '</div></div>' +
               '<div class="stat-tile"><span class="stat-lbl">' + escapeHtml(dict.education_label) + '</span><div class="stat-val" style="font-size:0.875rem;">' + escapeHtml(aff.education_level || dict.badge_pending) + '</div></div>' +
             '</div>' +
-            '<div class="rep-meta" style="margin-top:8px;">' + escapeHtml(dict.income_label || 'Declared Income') + ': ' + escapeHtml(inc) + (aff.education_detail ? ' · ' + escapeHtml(aff.education_detail) : '') + '</div>' +
+            '<div class="rep-meta" style="margin-top:8px;">' + escapeHtml(dict.income_label || 'Declared Income') + ': <span class="tabular-num">' + escapeHtml(inc) + '</span>' + (aff.education_detail ? ' · ' + escapeHtml(aff.education_detail) : '') + '</div>' +
             '<div style="margin-top:8px;">' + renderSourcePopover(aff.source, aff.affidavit_url, dict) + '</div>' +
           '</div>';
         });
@@ -421,14 +493,17 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
         else pendCasesCount++;
       });
 
+      const viewAllLabel = dict.view_all_cases_btn || VIEW_ALL_CASES_I18N[currentLang] || 'View Entire List';
+      const fullPageLabel = dict.full_details_page || FULL_PAGE_I18N[currentLang] || 'Open Full Details Page';
+
       let casesHtml = '';
       if (allCasesList.length) {
         let statsHtml = '<div class="cases-summary-bar">' +
-          '<span class="case-stat-pill">' + escapeHtml(dict.cases_total_lbl || 'Total') + ': <strong>' + allCasesList.length + '</strong></span>' +
-          (pendCasesCount ? '<span class="case-stat-pill is-pending">' + escapeHtml(dict.cases_pending_lbl || 'Pending') + ': <strong>' + pendCasesCount + '</strong></span>' : '') +
-          (convCasesCount ? '<span class="case-stat-pill is-convicted">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted') + ': <strong>' + convCasesCount + '</strong></span>' : '') +
-          (resCasesCount ? '<span class="case-stat-pill is-resolved">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved') + ': <strong>' + resCasesCount + '</strong></span>' : '') +
-          (allCasesList.length > 2 ? '<button type="button" class="btn-view-all-inline" onclick="openAllCasesView()"><span>' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ')</span> ' + svgIcon('arrowRight', 14) + '</button>' : '') +
+          '<span class="case-stat-pill tabular-num">' + escapeHtml(dict.cases_total_lbl || 'Total') + ': <strong>' + allCasesList.length + '</strong></span>' +
+          (pendCasesCount ? '<span class="case-stat-pill is-pending tabular-num">' + escapeHtml(dict.cases_pending_lbl || 'Pending') + ': <strong>' + pendCasesCount + '</strong></span>' : '') +
+          (convCasesCount ? '<span class="case-stat-pill is-convicted tabular-num">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted') + ': <strong>' + convCasesCount + '</strong></span>' : '') +
+          (resCasesCount ? '<span class="case-stat-pill is-resolved tabular-num">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved') + ': <strong>' + resCasesCount + '</strong></span>' : '') +
+          (allCasesList.length > 2 ? '<button type="button" class="btn-view-all-inline m3-ripple" onclick="openAllCasesView()"><span>' + escapeHtml(viewAllLabel) + ' (' + allCasesList.length + ')</span> ' + svgIcon('arrowRight', 14) + '</button>' : '') +
         '</div>';
 
         const previewSlice = allCasesList.slice(0, 2);
@@ -442,9 +517,9 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
         if (allCasesList.length > 2) {
           viewAllHtml = '<div class="cases-preview-footer">' +
             '<p class="rep-meta" style="margin:0;">' + escapeHtml(dict.showing_preview_note || 'Showing the first 2 records inline. Open the entire list to view all records without overflow.') + '</p>' +
-            '<button type="button" class="btn-view-all-cases" id="btn-view-entire-cases" onclick="openAllCasesView()">' +
+            '<button type="button" class="btn-view-all-cases m3-btn m3-btn--tonal m3-ripple" id="btn-view-entire-cases" onclick="openAllCasesView()">' +
               svgIcon('scales', 16) +
-              '<span>' + escapeHtml(dict.view_all_cases_btn || 'View Entire List') + ' (' + allCasesList.length + ')</span>' +
+              '<span>' + escapeHtml(viewAllLabel) + ' (' + allCasesList.length + ')</span>' +
               svgIcon('arrowRight', 15) +
             '</button>' +
           '</div>';
@@ -466,21 +541,27 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
       let allCasesPanelHtml = '';
       if (allCasesList.length) {
         allCasesPanelHtml =
-          '<div class="cases-ledger-header">' +
-            '<button type="button" class="btn-secondary" style="font-size:0.84rem;" onclick="switchProfileTab(\\'record\\')">' + svgIcon('arrowLeft', 15) + ' <span>' + escapeHtml(dict.back_to_summary || 'Back to Cases & Work') + '</span></button>' +
+          '<div class="cases-ledger-header" style="flex-wrap:wrap;gap:10px;">' +
+            '<button type="button" class="btn-secondary m3-btn m3-btn--text m3-ripple" style="font-size:0.84rem;" onclick="switchProfileTab(\\'record\\')">' + svgIcon('arrowLeft', 15) + ' <span>' + escapeHtml(dict.back_to_summary || 'Back to Cases & Work') + '</span></button>' +
             '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">' +
               '<h3 style="margin:0;font-size:1rem;">' + escapeHtml(dict.cases_title) + '</h3>' +
-              '<span class="case-stat-pill" id="cases-ledger-match-count">' + allCasesList.length + ' / ' + allCasesList.length + '</span>' +
+              '<span class="case-stat-pill tabular-num" id="cases-ledger-match-count">' + allCasesList.length + ' / ' + allCasesList.length + '</span>' +
             '</div>' +
           '</div>' +
           '<div class="cases-ledger-toolbar">' +
-            '<div class="cases-filter-row" role="group" aria-label="Filter cases by status">' +
-              '<button type="button" class="cases-filter-chip active" aria-pressed="true" data-cfilter="all" onclick="setCasesFilter(\\'all\\')">' + escapeHtml(dict.filter_all_cases || 'All') + ' (' + allCasesList.length + ')</button>' +
-              (pendCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="pending" onclick="setCasesFilter(\\'pending\\')">' + escapeHtml(dict.cases_pending_lbl || 'Pending / Trial') + ' (' + pendCasesCount + ')</button>' : '') +
-              (convCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="convicted" onclick="setCasesFilter(\\'convicted\\')">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted (Appeal)') + ' (' + convCasesCount + ')</button>' : '') +
-              (resCasesCount ? '<button type="button" class="cases-filter-chip" aria-pressed="false" data-cfilter="resolved" onclick="setCasesFilter(\\'resolved\\')">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved / Acquitted') + ' (' + resCasesCount + ')</button>' : '') +
+            '<div class="cases-filter-row m3-chip-row" role="group" aria-label="Filter cases by status">' +
+              '<button type="button" class="cases-filter-chip m3-chip active is-checked" aria-pressed="true" data-cfilter="all" onclick="setCasesFilter(\\'all\\')">' + escapeHtml(dict.filter_all_cases || 'All') + ' (' + allCasesList.length + ')</button>' +
+              (pendCasesCount ? '<button type="button" class="cases-filter-chip m3-chip" aria-pressed="false" data-cfilter="pending" onclick="setCasesFilter(\\'pending\\')">' + escapeHtml(dict.cases_pending_lbl || 'Pending / Trial') + ' (' + pendCasesCount + ')</button>' : '') +
+              (convCasesCount ? '<button type="button" class="cases-filter-chip m3-chip" aria-pressed="false" data-cfilter="convicted" onclick="setCasesFilter(\\'convicted\\')">' + escapeHtml(dict.cases_convicted_lbl || 'Convicted (Appeal)') + ' (' + convCasesCount + ')</button>' : '') +
+              (resCasesCount ? '<button type="button" class="cases-filter-chip m3-chip" aria-pressed="false" data-cfilter="resolved" onclick="setCasesFilter(\\'resolved\\')">' + escapeHtml(dict.cases_resolved_lbl || 'Resolved / Acquitted') + ' (' + resCasesCount + ')</button>' : '') +
             '</div>' +
-            '<input type="search" id="cases-ledger-search" class="cases-search-input" placeholder="' + escapeHtml(dict.filter_cases_placeholder || 'Filter by case ref, court, or IPC section...') + '" oninput="onCasesSearchInput(this.value)" aria-label="Filter legal cases">' +
+            '<div class="m3-field m3-field--with-leading is-filled">' +
+              '<div class="m3-field-box">' +
+                '<span class="m3-field-leading" aria-hidden="true">' + svgIcon('search', 16) + '</span>' +
+                '<input type="search" id="cases-ledger-search" class="cases-search-input m3-field-control" placeholder="' + escapeHtml(dict.filter_cases_placeholder || 'Filter by case ref, court, or IPC section...') + '" oninput="onCasesSearchInput(this.value)" aria-label="Filter legal cases">' +
+                '<label for="cases-ledger-search" class="m3-field-label is-floating">' + escapeHtml(dict.filter_cases_label || 'Filter cases') + '</label>' +
+              '</div>' +
+            '</div>' +
           '</div>' +
           '<div id="all-cases-ledger-list" class="cases-ledger-scroll"></div>';
       }
@@ -496,7 +577,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
               '<span class="tier-badge badge-verified">' + svgIcon('award', 14) + ' <span>' + escapeHtml(a.confidence_tag || dict.official_record) + '</span></span>' +
             '</div>' +
             '<p style="font-size:0.875rem; margin:8px 0; color:var(--text-secondary);">' + escapeHtml(aDesc) + '</p>' +
-            (a.date_from ? '<div class="rep-meta">' + escapeHtml(a.date_from) + ' — ' + escapeHtml(a.date_to || '') + '</div>' : '') +
+            (a.date_from ? '<div class="rep-meta tabular-num">' + escapeHtml(a.date_from) + ' — ' + escapeHtml(a.date_to || '') + '</div>' : '') +
             '<div style="margin-top:8px;">' + renderSourcePopover(a.source, null, dict) + '</div>' +
           '</div>';
         });
@@ -504,7 +585,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
         achHtml = '<div class="sub-card"><p class="rep-meta">' + escapeHtml(dict.no_achievements) + '</p></div>';
       }
 
-      // 4. Electoral Contests Panel (Bar Charts + Table)
+      // 4. Electoral Contests Panel (Bar Charts + Ledger Table)
       let contestsHtml = '';
       if (data.contests && data.contests.length) {
         let barsHtml = '<div class="chart-card"><div class="chart-title">' + svgIcon('barChart', 16) + ' <span>' + escapeHtml(dict.vote_share_chart_title || 'Vote Share & Turnout Performance') + '</span></div>';
@@ -521,7 +602,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
 
           if (pct > 0) {
             barsHtml += '<div class="bar-row">' +
-              '<div class="bar-meta"><span>' + escapeHtml(elTitle) + ' (' + escapeHtml(cname) + ')</span><strong><span data-count="' + pct + '" data-decimals="1" data-suffix="%">' + pct + '%</span></strong></div>' +
+              '<div class="bar-meta"><span>' + escapeHtml(elTitle) + ' (' + escapeHtml(cname) + ')</span><strong class="tabular-num"><span data-count="' + pct + '" data-decimals="1" data-suffix="%">' + pct + '%</span></strong></div>' +
               '<div class="bar-track" role="img" aria-label="' + escapeHtml(elTitle) + ': ' + pct + '%"><div class="bar-fill" data-width="' + Math.min(100, Math.max(pct, 2)) + '%"></div></div>' +
             '</div>';
           } else {
@@ -529,17 +610,17 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           }
 
           rowsHtml += '<tr class="' + (isWin ? 'winner-row' : '') + '">' +
-            '<td>' + escapeHtml(el.election_year || '—') + '</td>' +
+            '<td class="tabular-num">' + escapeHtml(el.election_year || '—') + '</td>' +
             '<td>' + escapeHtml(cname) + '</td>' +
             '<td>' + escapeHtml(partyAbbr) + '</td>' +
-            '<td class="num"><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : dict.badge_pending) + '</span></td>' +
-            '<td class="num">' + (pct ? pct + '%' : dict.badge_pending) + '</td>' +
-            '<td class="num">' + (r.rank || '—') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</td>' +
+            '<td class="num tabular-num"><span data-count="' + votesNum + '">' + (votesNum ? votesNum.toLocaleString('en-IN') : dict.badge_pending) + '</span></td>' +
+            '<td class="num tabular-num">' + (pct ? pct + '%' : dict.badge_pending) + '</td>' +
+            '<td class="num tabular-num">' + (r.rank || '—') + (r.margin ? ' (+' + r.margin.toLocaleString('en-IN') + ')' : '') + '</td>' +
           '</tr>';
         });
         barsHtml += '</div>';
         contestsHtml = barsHtml +
-          '<div class="table-scroll-wrap"><table class="results-table"><caption class="sr-only">' + escapeHtml(dict.electoral_history_title || 'Electoral Performance') + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Seat</th><th scope="col">Party</th><th scope="col" class="num">Votes</th><th scope="col" class="num">Vote %</th><th scope="col" class="num">Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
+          '<div class="table-scroll-wrap"><table class="results-table ed-ledger-table"><caption class="sr-only">' + escapeHtml(dict.electoral_history_title || 'Electoral Performance') + '</caption><thead><tr><th scope="col">Year</th><th scope="col">Seat</th><th scope="col">Party</th><th scope="col" class="num">Votes</th><th scope="col" class="num">Vote %</th><th scope="col" class="num">Rank / Margin</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>';
       } else {
         contestsHtml = '<div class="empty-state">' + escapeHtml(dict.no_data_level) + '</div>';
       }
@@ -554,24 +635,24 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           const attLabel = d.utilized_pct ? (dict.fund_utilized_lbl || 'MPLADS Utilized') : (dict.attendance_lbl || 'House Attendance');
           let metricsHtml = '';
           if (d.total_sittings !== undefined) {
-            metricsHtml += '<div class="stat-pill">' + escapeHtml(d.sittings_attended + '/' + d.total_sittings) + ' sittings</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">' + escapeHtml(d.sittings_attended + '/' + d.total_sittings) + ' sittings</div>';
           }
           if (d.bills_piloted !== undefined) {
-            metricsHtml += '<div class="stat-pill">Bills Piloted: ' + d.bills_piloted + '</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">Bills Piloted: ' + d.bills_piloted + '</div>';
           }
           if (d.questions_raised !== undefined) {
-            metricsHtml += '<div class="stat-pill">Questions: ' + d.questions_raised + '</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">Questions: ' + d.questions_raised + '</div>';
           }
           if (d.special_mentions !== undefined) {
-            metricsHtml += '<div class="stat-pill">Debates/Mentions: ' + d.special_mentions + '</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">Debates/Mentions: ' + d.special_mentions + '</div>';
           }
           if (d.allocated_inr !== undefined) {
-            metricsHtml += '<div class="stat-pill">Allocated: ₹' + (d.allocated_inr / 10000000).toFixed(2) + ' Cr</div>';
-            metricsHtml += '<div class="stat-pill">Sanctioned: ₹' + ((d.sanctioned_inr || 0) / 10000000).toFixed(2) + ' Cr</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">Allocated: ₹' + (d.allocated_inr / 10000000).toFixed(2) + ' Cr</div>';
+            metricsHtml += '<div class="stat-pill tabular-num">Sanctioned: ₹' + ((d.sanctioned_inr || 0) / 10000000).toFixed(2) + ' Cr</div>';
           }
           legHtml += '<div class="sub-card">' +
-            '<div class="sub-card-head"><strong>' + escapeHtml(l.session || l.activity_type) + '</strong><span class="tier-badge badge-verified">' + escapeHtml(l.date || '') + '</span></div>' +
-            (attPct ? '<div class="bar-row" style="margin:10px 0;"><div class="bar-meta"><span>' + escapeHtml(attLabel) + '</span><strong><span data-count="' + attPct + '" data-decimals="1" data-suffix="%">' + attPct + '%</span></strong></div><div class="bar-track"><div class="bar-fill" data-width="' + Math.min(100, attPct) + '%"></div></div></div>' : '') +
+            '<div class="sub-card-head"><strong>' + escapeHtml(l.session || l.activity_type) + '</strong><span class="tier-badge badge-verified tabular-num">' + escapeHtml(l.date || '') + '</span></div>' +
+            (attPct ? '<div class="bar-row" style="margin:10px 0;"><div class="bar-meta"><span>' + escapeHtml(attLabel) + '</span><strong class="tabular-num"><span data-count="' + attPct + '" data-decimals="1" data-suffix="%">' + attPct + '%</span></strong></div><div class="bar-track"><div class="bar-fill" data-width="' + Math.min(100, attPct) + '%"></div></div></div>' : '') +
             '<div style="display:flex;flex-wrap:wrap;gap:6px;margin:8px 0;">' + metricsHtml + '</div>' +
             (d.key_sectors ? '<p class="rep-meta">Sectors: ' + escapeHtml(d.key_sectors.join(', ')) + '</p>' : '') +
             '<div style="margin-top:8px;">' + renderSourcePopover(l.source, null, dict) + '</div>' +
@@ -582,21 +663,21 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
         legHtml = '<div class="empty-state">' + escapeHtml(dict.no_leg_data || 'Legislature attendance / MPLADS dataset is currently applicable to Assembly/Parliament members or pending official portal upload.') + '</div>';
       }
 
+      const isCompared = typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id);
       const sheet = modal.querySelector('.profile-sheet');
       sheet.innerHTML =
-        '<div class="dialog-header">' +
-          '<div class="rep-row">' +
+        '<div class="dialog-header" style="min-width:0;flex-wrap:wrap;gap:12px;">' +
+          '<div class="rep-row" style="min-width:0;flex:1 1 240px;">' +
             renderMonogramAvatar(p, 56) +
-            '<div class="rep-details">' +
-              '<h2 id="profile-dialog-title" class="card-title">' + escapeHtml(primaryName) + '</h2>' +
-              '<div class="rep-meta">' + allScripts + '</div>' +
+            '<div class="rep-details" style="min-width:0;">' +
+              '<h2 id="profile-dialog-title" class="card-title" style="word-break:break-word;">' + escapeHtml(primaryName) + '</h2>' +
+              '<div class="rep-meta" style="word-break:break-word;">' + allScripts + '</div>' +
               '<div class="rep-meta" style="margin-top:4px;font-weight:600;color:var(--text-secondary);">' + escapeHtml(officeStr) + ', ' + escapeHtml(partyStr) + ', ' + escapeHtml(constName) + '</div>' +
             '</div>' +
           '</div>' +
-          '<div class="dialog-header-actions">' +
-            '<a class="btn-secondary" style="font-size:0.8rem;" href="/politicians/' + encodeURIComponent(p.person_id) + '">' + svgIcon('externalLink', 14) + ' <span>' + escapeHtml(dict.ssr_permalink_btn || 'Page') + '</span></a>' +
-            '<button type="button" class="btn-compare-toggle' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ' is-added' : '') + '" onclick="toggleProfileModalCompare(\\'' + escapeHtml(p.person_id) + '\\', this)">' + svgIcon('compare', 14) + ' <span>' + (typeof compareQueue !== 'undefined' && compareQueue.includes(p.person_id) ? ('✓ ' + escapeHtml(dict.compared_added || 'Added')) : ('+ ' + escapeHtml(dict.compare_short || 'Compare'))) + '</span></button>' +
-            '<button type="button" class="btn-secondary" style="font-size:0.8rem;" onclick="openTargetCorrection(\\'person\\', \\'' + escapeHtml(p.person_id) + '\\')">' + svgIcon('alertCircle', 15) + ' <span>' + escapeHtml(dict.report_btn_short || 'Correction') + '</span></button>' +
+          '<div class="dialog-header-actions" style="min-width:0;flex-wrap:wrap;">' +
+            '<a class="btn-secondary m3-btn m3-btn--tonal m3-ripple" style="font-size:0.8rem;" href="/politicians/' + encodeURIComponent(p.person_id) + '">' + svgIcon('externalLink', 14) + ' <span>' + escapeHtml(dict.ssr_permalink_btn || 'Page') + '</span></a>' +
+            '<button type="button" class="btn-compare-toggle m3-ripple' + (isCompared ? ' is-added' : '') + '" aria-pressed="' + (isCompared ? 'true' : 'false') + '" onclick="toggleProfileModalCompare(\\'' + escapeHtml(p.person_id) + '\\', this)">' + svgIcon('compare', 14) + ' <span>' + (isCompared ? ('✓ ' + escapeHtml(dict.compared_added || 'Added')) : ('+ ' + escapeHtml(dict.compare_short || 'Compare'))) + '</span></button>' +
             '<button type="button" class="icon-close-btn" onclick="closeProfileModal()" aria-label="' + escapeHtml(dict.close_btn) + '">' + svgIcon('xMark', 18) + '</button>' +
           '</div>' +
         '</div>' +
@@ -607,7 +688,7 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           '<button type="button" class="profile-tab-btn" role="tab" aria-selected="false" data-ptab="legislature" onclick="switchProfileTab(\\'legislature\\')">' + escapeHtml(dict.ptab_legislature || 'Legislature') + '</button>' +
           '<button type="button" class="profile-tab-btn" role="tab" aria-selected="false" data-ptab="overview" onclick="switchProfileTab(\\'overview\\')">' + escapeHtml(dict.ptab_overview || 'Offices') + '</button>' +
         '</div>' +
-        '<div class="dialog-body">' +
+        '<div class="dialog-body" style="min-width:0;">' +
           '<section class="profile-panel" data-ppanel="record" style="display:block;">' +
             '<div class="equal-record-grid">' +
               '<div class="record-col"><h3>' + svgIcon('scales', 17) + ' <span>' + escapeHtml(dict.cases_title) + '</span></h3>' + casesHtml + '</div>' +
@@ -629,7 +710,29 @@ const allScripts = escapeHtml(getDisplayName('gu')) + ' · ' + escapeHtml(getDis
           '<section class="profile-panel" data-ppanel="overview" style="display:none;">' +
             '<h3 class="panel-heading">' + escapeHtml(dict.offices_held_title || 'Offices & Portfolios Held') + '</h3>' + officesHtml +
           '</section>' +
+        '</div>' +
+        '<div class="dialog-footer-actions m3-sheet-footer" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--outline-variant,var(--border-subtle));background:var(--surface-2,var(--bg-subtle));flex-shrink:0;min-width:0;">' +
+          '<button type="button" class="btn-secondary m3-btn m3-btn--text m3-ripple" style="font-size:0.82rem;" onclick="openTargetCorrection(\\'person\\', \\'' + escapeHtml(p.person_id) + '\\')">' + svgIcon('alertCircle', 15) + ' <span>' + escapeHtml(dict.report_btn_short || 'Suggest Correction') + '</span></button>' +
+          '<a class="btn-primary m3-btn m3-btn--filled m3-ripple" style="font-size:0.84rem;text-decoration:none;display:inline-flex;align-items:center;gap:6px;" href="/politicians/' + encodeURIComponent(p.person_id) + '">' + svgIcon('externalLink', 15) + ' <span>' + escapeHtml(fullPageLabel) + '</span></a>' +
         '</div>';
+
+      // Keyboard ArrowLeft/ArrowRight navigation across sticky tabs
+      const tabBtns = Array.from(sheet.querySelectorAll('.profile-tab-btn'));
+      tabBtns.forEach((tb, idx) => {
+        tb.addEventListener('keydown', (ev) => {
+          if (ev.key === 'ArrowRight') {
+            ev.preventDefault();
+            const next = tabBtns[(idx + 1) % tabBtns.length];
+            next.focus();
+            next.click();
+          } else if (ev.key === 'ArrowLeft') {
+            ev.preventDefault();
+            const prev = tabBtns[(idx - 1 + tabBtns.length) % tabBtns.length];
+            prev.focus();
+            prev.click();
+          }
+        });
+      });
 
       const firstClose = modal.querySelector('.icon-close-btn');
       if (firstClose) firstClose.focus();

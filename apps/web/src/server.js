@@ -15,7 +15,7 @@ import { renderStyles } from './ui/styles.js';
 import { getClientIconScript, getSvgIcon } from './ui/icons.js';
 import { getMotionClientScript } from './ui/motion.js';
 import { renderHeader, renderFooter } from './ui/chrome.js';
-import { renderHeroSection } from './ui/hero.js';
+import { renderLandingSection, renderHeroSection } from './ui/hero.js';
 import { renderDirectorySection } from './ui/directory.js';
 import { getProfileClientScript } from './ui/profileClient.js';
 import { renderElectionsSection, getElectionsClientScript } from './ui/elections.js';
@@ -536,25 +536,43 @@ function getSsrSubpageScript() {
   return `<script>
     ${getClientIconScript()}
     ${getMotionClientScript()}
-    let currentTheme = 'light';
+    let currentTheme = 'dark';
+    try {
+      const savedTheme = window.localStorage && localStorage.getItem('cc_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') currentTheme = savedTheme;
+    } catch {}
     function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
+      currentTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      try { if (window.localStorage) localStorage.setItem('cc_theme', currentTheme); } catch {}
       const btn = document.getElementById('theme-toggle');
       const slot = document.getElementById('theme-icon-slot');
-      if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      if (slot) slot.innerHTML = svgIcon(theme === 'dark' ? 'sun' : 'moon', 18);
+      const mSlot = document.getElementById('mobile-theme-icon-slot');
+      const mLbl = document.getElementById('mobile-theme-label');
+      const aria = currentTheme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+      if (btn) {
+        btn.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+        btn.setAttribute('aria-label', aria);
+        btn.setAttribute('title', aria);
+        btn.setAttribute('data-tooltip', aria);
+      }
+      if (slot) slot.innerHTML = svgIcon(currentTheme === 'dark' ? 'sun' : 'moon', 20);
+      if (mSlot) mSlot.innerHTML = svgIcon(currentTheme === 'dark' ? 'sun' : 'moon', 19);
+      if (mLbl) mLbl.textContent = aria;
     }
     function toggleTheme() { applyTheme(currentTheme === 'dark' ? 'light' : 'dark'); }
     function toggleMobileMenu() {
       const btn = document.getElementById('hamburger-btn');
       const menu = document.getElementById('mobile-nav-menu');
+      const backdrop = document.getElementById('mobile-more-backdrop');
       if (!btn || !menu) return;
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
       menu.hidden = isOpen;
-      if (!isOpen) requestAnimationFrame(() => menu.classList.add('is-open'));
-      else menu.classList.remove('is-open');
+      if (backdrop) backdrop.hidden = isOpen;
+      if (!isOpen) requestAnimationFrame(() => { menu.classList.add('is-open'); if (backdrop) backdrop.classList.add('is-open'); });
+      else { menu.classList.remove('is-open'); if (backdrop) backdrop.classList.remove('is-open'); }
     }
     function setLang(lang) {
       if (lang === 'hi' || lang === 'en' || lang === 'gu') {
@@ -562,7 +580,7 @@ function getSsrSubpageScript() {
       }
     }
     window.addEventListener('DOMContentLoaded', () => {
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) applyTheme('dark');
+      applyTheme(currentTheme);
     });
   </script>`;
 }
@@ -668,13 +686,13 @@ function renderPoliticianProfilePageHTML(profile, origin) {
     </section>`;
 
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeServerHtml(p.canonical_name_en)} (${escapeServerHtml(party.abbreviation || 'IND')}) | ChuneChehre Gujarat</title>
   <meta name="description" content="${escapeServerHtml(desc)}">
-  <meta name="theme-color" content="#163A5F">
+  <meta name="theme-color" content="#111418">
   <link rel="canonical" href="${escapeServerHtml(canonicalUrl)}">
   <script type="application/ld+json">${jsonLd}</script>
   <style>${renderStyles()}</style>
@@ -724,13 +742,13 @@ ${getSsrSubpageScript()}
 
 function renderMethodologyPageHTML() {
   return `<!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Methodology &amp; Neutrality Standards | ChuneChehre</title>
   <meta name="description" content="Editorial neutrality charter, official source standards, 9-stage legal status taxonomy, and DPDP compliance policy of ChuneChehre Gujarat.">
-  <meta name="theme-color" content="#163A5F">
+  <meta name="theme-color" content="#111418">
   <style>${renderStyles()}</style>
 </head>
 <body>
@@ -774,7 +792,7 @@ function renderClientHTML(routeLang = 'en', origin = 'http://localhost:3000', pa
   }).replace(/</g, '\\u003c');
 
   return `<!DOCTYPE html>
-<html lang="${routeLang}" dir="ltr">
+<html lang="${routeLang}" dir="ltr" data-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -788,7 +806,7 @@ function renderClientHTML(routeLang = 'en', origin = 'http://localhost:3000', pa
   <link rel="alternate" hreflang="hi" href="${escapeServerHtml(origin)}/hi/">
   <link rel="alternate" hreflang="en" href="${escapeServerHtml(origin)}/en/">
   <link rel="alternate" hreflang="x-default" href="${escapeServerHtml(origin)}/">
-  <meta name="theme-color" content="#163A5F">
+  <meta name="theme-color" content="#111418">
   <script type="application/ld+json">${siteLd}</script>
   <style>${renderStyles()}</style>
 </head>
@@ -796,19 +814,45 @@ function renderClientHTML(routeLang = 'en', origin = 'http://localhost:3000', pa
 ${renderHeader({ routeLang })}
 
   <main id="main-content" tabindex="-1">
-    <div data-workspace-view="locate" class="workspace-view is-active">
-      <div class="locate-workspace-grid">
-        <div class="locate-controls-col">
+    <div data-workspace-view="landing" class="workspace-view is-active">
+${renderLandingSection()}
+    </div>
+
+    <div data-workspace-view="finder" class="workspace-view" hidden>
+      <div class="finder-header-block">
+        <span class="m3-eyebrow" data-i18n="finder_kicker">01 / Politician Finder</span>
+        <h2 class="section-heading" data-i18n="finder_title">Find by area or search all representatives</h2>
+        <p class="m3-section-sub" data-i18n="finder_subtitle">Switch between your civic representation ladder by constituency, ward, PIN, or GPS and the full multi-script Gujarat directory.</p>
+        <div class="finder-mode-switch m3-segmented" role="tablist" aria-label="Politician Finder mode">
+          <button type="button" id="tab-finder-locate" class="m3-seg-btn is-active" data-finder-mode="locate" role="tab" aria-selected="true" aria-pressed="true" onclick="switchFinderTab('locate')">
+            ${getSvgIcon('mapPin', 16)}
+            <span data-i18n="finder_mode_locate">Find by Area</span>
+          </button>
+          <button type="button" id="tab-finder-dir" class="m3-seg-btn" data-finder-mode="directory" role="tab" aria-selected="false" aria-pressed="false" onclick="switchFinderTab('directory')">
+            ${getSvgIcon('search', 16)}
+            <span data-i18n="finder_mode_directory">Search All Representatives</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="finder-pane-locate">
+        <div class="locate-workspace-grid">
+          <div class="locate-controls-col">
 ${renderHeroSection()}
-        </div>
-        <div class="locate-ladder-col">
-          <div class="ladder-column-head">
-            <h2 id="ladder-title" class="section-heading" data-i18n="ladder_title">Your Representation Ladder</h2>
           </div>
-          <div id="ladder-container" class="ladder">
-            <div class="ladder-card" data-state="empty" style="text-align: center; color: var(--muted);" data-i18n="ladder_placeholder">Select a constituency or enter PIN code...</div>
+          <div class="locate-ladder-col">
+            <div class="ladder-column-head">
+              <h2 id="ladder-title" class="section-heading" data-i18n="ladder_title">Your Representation Ladder</h2>
+            </div>
+            <div id="ladder-container" class="ladder">
+              <div class="ladder-card" data-state="empty" style="text-align: center; color: var(--muted);" data-i18n="ladder_placeholder">Select a constituency or enter PIN code...</div>
+            </div>
           </div>
         </div>
+      </div>
+
+      <div id="finder-pane-directory" hidden>
+${renderDirectorySection()}
       </div>
     </div>
 
@@ -822,10 +866,6 @@ ${renderElectionsSection()}
 
     <div data-workspace-view="compare" class="workspace-view" hidden>
 ${renderCompareSection()}
-    </div>
-
-    <div data-workspace-view="directory" class="workspace-view" hidden>
-${renderDirectorySection()}
     </div>
 
     <div data-workspace-view="methodology" class="workspace-view" hidden>
@@ -1081,7 +1121,42 @@ ${renderFooter()}
         corr_err_empty: 'કૃપા કરીને ઓછામાં ઓછા ૫ અક્ષરોમાં વિગતો દાખલ કરો.',
         corr_err_long: 'સંદેશ ૪૦૦૦ અક્ષરોથી વધુ ન હોવો જોઈએ.',
         corr_err_email: 'કૃપા કરીને માન્ય ઈમેલ સરનામું દાખલ કરો અથવા ખાલી રાખો.',
-        corr_submitting: 'મોકલાઈ રહ્યું છે...'
+        corr_submitting: 'મોકલાઈ રહ્યું છે...',
+        nav_home: 'મુખ્ય',
+        nav_finder: 'શોધો',
+        nav_method_short: 'પદ્ધતિ',
+        nav_more: 'વધુ',
+        toggle_theme_lbl: 'લાઇટ / ડાર્ક થીમ બદલો',
+        switch_to_light_aria: 'લાઇટ થીમ ચાલુ કરો',
+        switch_to_dark_aria: 'ડાર્ક થીમ ચાલુ કરો',
+        landing_hero_title: 'ગુજરાતની દરેક બેઠક માટે શાંત, ચકાસાયેલા રેકોર્ડ.',
+        landing_hero_lead: 'તમામ 34 જિલ્લાઓના વર્તમાન ધારાસભ્યો, Form 26 એફિડેવિટ, સ્થાનિક સંસ્થાઓ અને પ્રમાણિત ચૂંટણી પરિણામો — સત્તાવાર જાહેર સ્રોતોમાંથી નિષ્પક્ષ રીતે જુઓ.',
+        landing_cta_primary: 'તમારા પ્રતિનિધિઓ શોધો',
+        landing_cta_secondary: 'પદ્ધતિ અને સ્રોત',
+        landing_scope_kicker: '01 / ગુજરાત નાગરિક વ્યાપ',
+        landing_scope_title: 'પ્રતિનિધિત્વના દરેક સ્તર માટે એક જ રજિસ્ટ્રી',
+        landing_scope_sub: 'વાવ-થરાદ (34મો જિલ્લો, ઓક્ટો 2025) સહિત રાજ્ય, સંસદીય અને સ્થાનિક સંસ્થાઓનો ચકાસાયેલો ડેટા.',
+        landing_tools_kicker: '02 / રજિસ્ટ્રી જુઓ',
+        landing_tools_title: 'સ્વતંત્ર સાધનો, એક શાંત અનુભવ',
+        landing_tool_districts: 'મતવિસ્તાર યાદી અને અનામત ટૅગ સાથે 34 જિલ્લાઓનો ઇન્ટરેક્ટિવ કાર્ટોગ્રામ.',
+        landing_tool_elections: 'સમયપત્રક, મતદાન, SVG મત ટકાવારી ચાર્ટ અને ઉમેદવાર યાદી.',
+        landing_tool_compare: 'કોઈપણ બે ગુજરાત પ્રતિનિધિઓની સમાન-મહત્વ ધરાવતી સરખામણી.',
+        landing_tool_methodology: 'નિષ્પક્ષતા ચાર્ટર, 9-તબક્કાનું કાનૂની વર્ગીકરણ, ફેરફાર લોગ અને ઓપન ડેટા.',
+        finder_kicker: '01 / પ્રતિનિધિ શોધક',
+        finder_title: 'વિસ્તારથી શોધો અથવા તમામ પ્રતિનિધિઓ તપાસો',
+        finder_subtitle: 'મતવિસ્તાર, વોર્ડ, PIN કે GPS દ્વારા તમારી શ્રેણી અને બહુભાષી ડિરેક્ટરી વચ્ચે સરળતાથી બદલો.',
+        finder_mode_locate: 'વિસ્તારથી શોધો',
+        finder_mode_directory: 'તમામ પ્રતિનિધિઓ શોધો',
+        open_full_details: 'સંપૂર્ણ વિગત પેજ ખોલો',
+        sort_neutral_note: 'A–Z નિષ્પક્ષ ક્રમ',
+        insights_dom_party_hint: 'બિંદુ સૌથી વધુ બેઠકો ધરાવતો પક્ષ દર્શાવે છે',
+        loading_profile: 'પ્રોફાઇલ લોડ થઈ રહી છે...',
+        present_label: 'હાલ',
+        full_details_page: 'સંપૂર્ણ વિગત પેજ',
+        filter_cases_label: 'કેસ શોધો',
+        fund_utilized_lbl: 'વપરાયેલ ભંડોળ',
+        attendance_lbl: 'હાજરી',
+        no_leg_data: 'આ હોદ્દા માટે વિધાનસભા / સંસદની હાજરી અને પ્રશ્નોના રેકોર્ડ હજુ પાયલટ ડેટામાં પ્રકાશિત નથી.'
       },
       hi: {
         gazette_edition_lbl: 'गुजरात राज्य सार्वजनिक प्रतिनिधि रजिस्ट्री',
@@ -1310,7 +1385,42 @@ ${renderFooter()}
         corr_err_empty: 'कृपया कम से कम 5 अक्षरों का विवरण दर्ज करें।',
         corr_err_long: 'संदेश 4000 अक्षरों से अधिक नहीं हो सकता।',
         corr_err_email: 'कृपया एक मान्य ईमेल पता दर्ज करें या खाली छोड़ दें।',
-        corr_submitting: 'भेजा जा रहा है...'
+        corr_submitting: 'भेजा जा रहा है...',
+        nav_home: 'मुख्य',
+        nav_finder: 'खोजें',
+        nav_method_short: 'पद्धति',
+        nav_more: 'और',
+        toggle_theme_lbl: 'लाइट / डार्क थीम बदलें',
+        switch_to_light_aria: 'लाइट थीम चालू करें',
+        switch_to_dark_aria: 'डार्क थीम चालू करें',
+        landing_hero_title: 'गुजरात की हर सीट के शांत, सत्यापित रिकॉर्ड।',
+        landing_hero_lead: 'सभी 34 ज़िलों के वर्तमान विधायकों, Form 26 शपथपत्रों, स्थानीय निकायों और प्रमाणित चुनाव परिणामों को आधिकारिक स्रोतों से निष्पक्ष रूप में देखें।',
+        landing_cta_primary: 'अपने प्रतिनिधि खोजें',
+        landing_cta_secondary: 'पद्धति और स्रोत',
+        landing_scope_kicker: '01 / गुजरात नागरिक दायरा',
+        landing_scope_title: 'प्रतिनिधित्व के हर स्तर के लिए एक रजिस्ट्री',
+        landing_scope_sub: 'वाव-थराद (34वां ज़िला, अक्टूबर 2025) सहित राज्य, संसदीय और स्थानीय निकायों का सत्यापित डेटा।',
+        landing_tools_kicker: '02 / रजिस्ट्री देखें',
+        landing_tools_title: 'समर्पित उपकरण, एक शांत अनुभव',
+        landing_tool_districts: 'निर्वाचन क्षेत्र सूची और आरक्षण टैग के साथ 34 ज़िलों का इंटरैक्टिव कार्टोग्राम।',
+        landing_tool_elections: 'कार्यक्रम, मतदान, SVG मत प्रतिशत चार्ट और उम्मीदवार तालिका।',
+        landing_tool_compare: 'किन्हीं दो गुजरात प्रतिनिधियों की समान मानकों पर आमने-सामने तुलना।',
+        landing_tool_methodology: 'निष्पक्षता चार्टर, 9-चरणीय कानूनी वर्गीकरण, परिवर्तन लॉग और ओपन डेटा।',
+        finder_kicker: '01 / प्रतिनिधि खोजक',
+        finder_title: 'क्षेत्र से खोजें या सभी प्रतिनिधि देखें',
+        finder_subtitle: 'निर्वाचन क्षेत्र, वार्ड, PIN या GPS द्वारा प्रतिनिधित्व क्रम और बहुभाषी डायरेक्टरी के बीच स्विच करें।',
+        finder_mode_locate: 'क्षेत्र से खोजें',
+        finder_mode_directory: 'सभी प्रतिनिधि खोजें',
+        open_full_details: 'पूरा विवरण पेज खोलें',
+        sort_neutral_note: 'A–Z निष्पक्ष क्रम',
+        insights_dom_party_hint: 'बिंदु सबसे अधिक सीटों वाले दल को दर्शाता है',
+        loading_profile: 'प्रोफ़ाइल लोड हो रही है...',
+        present_label: 'वर्तमान',
+        full_details_page: 'पूरा विवरण पेज',
+        filter_cases_label: 'मामले खोजें',
+        fund_utilized_lbl: 'उपयोग की गई निधि',
+        attendance_lbl: 'उपस्थिति',
+        no_leg_data: 'इस पद के लिए विधानसभा / संसद की उपस्थिति और प्रश्नों का डेटा पायलट में अभी प्रकाशित नहीं है।'
       },
       en: {
         gazette_edition_lbl: 'Gujarat Public Representative Registry',
@@ -1539,7 +1649,42 @@ ${renderFooter()}
         corr_err_empty: 'Please enter at least 5 non-whitespace characters.',
         corr_err_long: 'Details must not exceed 4000 characters.',
         corr_err_email: 'Please enter a valid email address or leave blank.',
-        corr_submitting: 'Submitting...'
+        corr_submitting: 'Submitting...',
+        nav_home: 'Home',
+        nav_finder: 'Finder',
+        nav_method_short: 'Method',
+        nav_more: 'More',
+        toggle_theme_lbl: 'Switch light / dark theme',
+        switch_to_light_aria: 'Switch to light theme',
+        switch_to_dark_aria: 'Switch to dark theme',
+        landing_hero_title: 'Calm, verified records for every seat in Gujarat.',
+        landing_hero_lead: 'Explore sitting legislators, declared Form 26 affidavits, local bodies, and certified election results across all 34 districts — sourced neutrally from official public records.',
+        landing_cta_primary: 'Find Your Representatives',
+        landing_cta_secondary: 'Methodology & Sources',
+        landing_scope_kicker: '01 / Gujarat Civic Scope',
+        landing_scope_title: 'One registry across every tier of representation',
+        landing_scope_sub: 'Live figures from the verified Gujarat snapshot covering state, parliamentary, and local bodies — including Vav-Tharad (34th district, Oct 2025).',
+        landing_tools_kicker: '02 / Explore the Registry',
+        landing_tools_title: 'Dedicated tools, one calm surface',
+        landing_tool_districts: 'Interactive 34-district cartogram with constituency lists and reservation tags.',
+        landing_tool_elections: 'Schedules, turnout, SVG vote-share bars, and ranked candidate ledgers.',
+        landing_tool_compare: 'Equal-weight side-by-side records for any two Gujarat representatives.',
+        landing_tool_methodology: 'Neutrality charter, 9-stage legal taxonomy, change log, and open data.',
+        finder_kicker: '01 / Politician Finder',
+        finder_title: 'Find by area or search all representatives',
+        finder_subtitle: 'Switch between your civic representation ladder by constituency, ward, PIN, or GPS and the full multi-script Gujarat directory.',
+        finder_mode_locate: 'Find by Area',
+        finder_mode_directory: 'Search All Representatives',
+        open_full_details: 'Open Full Details Page',
+        sort_neutral_note: 'A–Z Neutral Order',
+        insights_dom_party_hint: 'Dot indicates largest party count',
+        loading_profile: 'Loading profile...',
+        present_label: 'Present',
+        full_details_page: 'Full details page',
+        filter_cases_label: 'Filter cases',
+        fund_utilized_lbl: 'Fund utilized',
+        attendance_lbl: 'Attendance',
+        no_leg_data: 'Legislative attendance and question records are not yet published for this office tier in the pilot snapshot.'
       }
     };
 
@@ -1595,10 +1740,12 @@ ${renderFooter()}
       populateMCDropdown();
       populateElectionsACDropdown();
       if (typeof renderInsightsUI === 'function') renderInsightsUI();
+      if (typeof renderLandingScopeWidgets === 'function') renderLandingScopeWidgets();
       if (typeof populateCompareDropdowns === 'function') populateCompareDropdowns();
       if (typeof renderCompareDockUI === 'function') renderCompareDockUI();
       if (typeof renderComparisonMatrix === 'function') renderComparisonMatrix();
       if (typeof refreshDirectoryCompareButtons === 'function') refreshDirectoryCompareButtons();
+      if (typeof applyTheme === 'function') applyTheme(currentTheme);
     }
 
     async function fetchJsonSafe(url, opts) {
@@ -1644,6 +1791,8 @@ ${renderFooter()}
         document.getElementById('sel-ac').value = 'ac-41';
         loadLadder('ac-41');
         loadDirectory();
+        if (typeof loadElections === 'function') loadElections('');
+        if (typeof loadMethodologyChangelogPreview === 'function') loadMethodologyChangelogPreview();
         if (typeof loadInsightsData === 'function') loadInsightsData();
         if (typeof loadCompareCandidatesPool === 'function') loadCompareCandidatesPool();
         const urlPol = new URLSearchParams(location.search).get('politician');
@@ -2014,9 +2163,12 @@ ${renderFooter()}
         } else if (data.status === 'success') {
           renderDisambigBox(null);
           renderLadder(data.ladder);
+          if (typeof showSnackbar === 'function') showSnackbar('PIN ' + pin + ' resolved.');
         } else {
           renderDisambigBox(null);
-          showLocateFeedback(data['message_' + currentLang] || data.message_en || 'PIN code not found.');
+          const msg = data['message_' + currentLang] || data.message_en || 'PIN code not found.';
+          showLocateFeedback(msg);
+          if (typeof showSnackbar === 'function') showSnackbar(msg);
         }
       } catch (err) {
         showLocateFeedback((dict.net_err || 'Network error:') + ' ' + err.message);
@@ -2036,15 +2188,20 @@ ${renderFooter()}
           const lon = pos.coords.longitude.toFixed(2);
           const data = await fetchJsonSafe('/api/v1/locate?lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon));
           if (data.status === 'outside_mapped_polygons') {
-            showLocateFeedback(data['message_' + currentLang] || data.message_en);
+            const msg = data['message_' + currentLang] || data.message_en;
+            showLocateFeedback(msg);
+            if (typeof showSnackbar === 'function') showSnackbar(msg);
           } else {
             renderLadder(data.ladder);
+            if (typeof showSnackbar === 'function') showSnackbar('Location resolved statelessly in browser.');
           }
         } catch (err) {
           showLocateFeedback((dict.net_err || 'Network error:') + ' ' + err.message);
         }
       }, (err) => {
-        showLocateFeedback(dict.geo_error + err.message);
+        const msg = dict.geo_error + err.message;
+        showLocateFeedback(msg);
+        if (typeof showSnackbar === 'function') showSnackbar(msg);
       });
     }
 
@@ -2422,7 +2579,9 @@ ${renderFooter()}
           showCorrAlert(data.error || ('Submission rejected (HTTP ' + res.status + ')'), true);
           return;
         }
-        showCorrAlert(data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.', false);
+        const okMsg = data.message_en || 'સુધારો સફળતાપૂર્વક મોકલવામાં આવ્યો છે.';
+        showCorrAlert(okMsg, false);
+        if (typeof showSnackbar === 'function') showSnackbar(okMsg);
         document.getElementById('corr-msg').value = '';
       } catch (err) {
         showCorrAlert((dict.net_err || 'Network error:') + ' ' + err.message, true);
@@ -2501,33 +2660,97 @@ ${renderFooter()}
       }
     }
 
-    let currentTheme = 'light';
+    async function loadMethodologyChangelogPreview() {
+      const slot = document.getElementById('methodology-changelog-slot');
+      if (!slot) return;
+      try {
+        const data = await fetchJsonSafe('/api/v1/changelog');
+        const logs = (data.items || []).slice(0, 5);
+        if (!logs.length) return;
+        slot.innerHTML = logs.map(l => {
+          const dStr = l.changed_at ? String(l.changed_at).slice(0, 10) : '';
+          return '<div class="sub-card" style="margin-bottom:8px;">' +
+            '<div class="sub-card-head" style="margin-bottom:4px;">' +
+              '<span class="tier-label" style="color:var(--accent-text);">' + escapeHtml(l.change_type + ' · ' + l.target_table + ' (' + l.target_id + ')') + '</span>' +
+              '<span class="rep-meta">' + escapeHtml(dStr) + '</span>' +
+            '</div>' +
+            '<div style="font-weight:600;color:var(--text-primary);font-size:0.9rem;">' + escapeHtml(l.reason) + '</div>' +
+          '</div>';
+        }).join('');
+      } catch {}
+    }
+
+    function switchFinderTab(mode) {
+      const next = mode === 'directory' ? 'directory' : 'locate';
+      if (typeof switchFinderMode === 'function') {
+        switchFinderMode(next);
+        if (next === 'locate' && typeof updateTabIndicator === 'function') {
+          requestAnimationFrame(updateTabIndicator);
+        }
+        return;
+      }
+      const locPane = document.getElementById('finder-pane-locate');
+      const dirPane = document.getElementById('finder-pane-directory');
+      if (locPane) locPane.hidden = (next !== 'locate');
+      if (dirPane) dirPane.hidden = (next !== 'directory');
+      document.querySelectorAll('[data-finder-mode]').forEach(btn => {
+        const on = btn.getAttribute('data-finder-mode') === next;
+        btn.classList.toggle('is-active', on);
+        btn.setAttribute('aria-selected', on ? 'true' : 'false');
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+
+    let currentTheme = 'dark';
+    try {
+      const savedTheme = window.localStorage && localStorage.getItem('cc_theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') currentTheme = savedTheme;
+    } catch {}
     function applyTheme(theme) {
-      currentTheme = theme;
-      document.documentElement.setAttribute('data-theme', theme);
+      currentTheme = theme === 'light' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', currentTheme);
+      try { if (window.localStorage) localStorage.setItem('cc_theme', currentTheme); } catch {}
+      const dict = I18N[currentLang] || I18N.en;
       const btn = document.getElementById('theme-toggle');
       const slot = document.getElementById('theme-icon-slot');
-      if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
-      if (slot) slot.innerHTML = svgIcon(theme === 'dark' ? 'sun' : 'moon', 18);
+      const mSlot = document.getElementById('mobile-theme-icon-slot');
+      const mLbl = document.getElementById('mobile-theme-label');
+      const aria = currentTheme === 'dark'
+        ? (dict.switch_to_light_aria || 'Switch to light theme')
+        : (dict.switch_to_dark_aria || 'Switch to dark theme');
+      if (btn) {
+        btn.setAttribute('aria-pressed', currentTheme === 'dark' ? 'true' : 'false');
+        btn.setAttribute('aria-label', aria);
+        btn.setAttribute('title', aria);
+        btn.setAttribute('data-tooltip', aria);
+      }
+      if (slot) slot.innerHTML = svgIcon(currentTheme === 'dark' ? 'sun' : 'moon', 20);
+      if (mSlot) mSlot.innerHTML = svgIcon(currentTheme === 'dark' ? 'sun' : 'moon', 19);
+      if (mLbl) mLbl.textContent = aria;
     }
     function toggleTheme() {
       applyTheme(currentTheme === 'dark' ? 'light' : 'dark');
     }
 
-    /* Mobile hamburger menu toggle */
+    /* Mobile More bottom sheet toggle */
     function toggleMobileMenu() {
       const btn = document.getElementById('hamburger-btn');
       const menu = document.getElementById('mobile-nav-menu');
+      const backdrop = document.getElementById('mobile-more-backdrop');
       if (!btn || !menu) return;
       const isOpen = btn.getAttribute('aria-expanded') === 'true';
       btn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
       btn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
       menu.hidden = isOpen;
+      if (backdrop) backdrop.hidden = isOpen;
       if (!isOpen) {
-        // Small delay to allow hidden removal before transition
-        requestAnimationFrame(function() { menu.classList.add('is-open'); });
+        requestAnimationFrame(function() {
+          menu.classList.add('is-open');
+          if (backdrop) backdrop.classList.add('is-open');
+        });
       } else {
         menu.classList.remove('is-open');
+        if (backdrop) backdrop.classList.remove('is-open');
       }
     }
 
@@ -2562,9 +2785,11 @@ ${renderFooter()}
       document.querySelectorAll('.lang-btn').forEach(b => {
         const active = b.getAttribute('data-lang') === lang;
         b.classList.toggle('active', active);
+        b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       applyTranslations();
+      applyTheme(currentTheme);
       populateDistrictDropdown();
       const dId = document.getElementById('sel-district').value;
       const filtered = dId ? allConstituencies.filter(c => c.admin_unit_id === dId) : allConstituencies;
@@ -2630,9 +2855,7 @@ ${renderFooter()}
       if (navigator.connection && navigator.connection.saveData) {
         document.documentElement.classList.add('low-power');
       }
-      if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-        applyTheme('dark');
-      }
+      applyTheme(currentTheme);
       if (typeof resolveInitialWorkspaceFromHash === 'function') {
         resolveInitialWorkspaceFromHash();
       }

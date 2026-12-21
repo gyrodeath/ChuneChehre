@@ -1,6 +1,10 @@
 /* ChuneChehre (ચૂંટેલા ચહેરા / चुने चेहरे)
-   Design Tokens: Gazette of India Archival Registry + Material 3 Motion */
+   Production Design Tokens — Hybrid Material Design 3 System
+   Desktop (>= 768px): Civic Quiet (airy tonal surfaces, 24–28px radii)
+   Mobile (< 768px): Editorial Civic Ledger (crisp 12–14px radii, hairline rules)
+   Default Theme: Dark | Civic Indigo + Muted Terracotta Seal | Zero External CDNs */
 
+/* ---------- Self-Hosted Offline Typography ---------- */
 @font-face {
   font-family: 'Inter';
   font-style: normal;
@@ -74,77 +78,208 @@
   unicode-range: U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+20A8,U+20B9,U+20F0,U+25CC,U+A830-A839,U+A8E0-A8FF,U+11B00-11B09;
 }
 
-:root {
-  color-scheme: light dark;
+/* ---------- Core Non-Color Tokens & Default DARK Theme ---------- */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
 
-  /* Gazette of India Light Palette */
-  --bg-canvas: #F7F5F0;
-  --bg-surface: #FFFFFF;
-  --bg-subtle: #EFECE4;
-  --bg-header: rgba(255, 255, 255, 0.96);
-  --bg-footer: #14181F;
+  /* M3 Tonal Surface Ladder — Civic Indigo Seed (Dark Default) */
+  --surface-1: #111418;
+  --surface-2: #1A1F26;
+  --surface-3: #20262F;
+  --surface-4: #272F3A;
 
-  --text-primary: #14181F;
-  --text-secondary: #343D4B;
-  --text-muted: #525B68;
-  --border-subtle: #DDD7CB;
-  --border-strong: #B8B0A0;
+  --on-surface-1: #F0EFEA;
+  --on-surface-2: #BFC6D1;
+  --on-surface-muted: #8E98A7;
 
-  /* Primary Interactive Accent: Judicial Indigo */
-  --accent: #163A5F;
-  --accent-hover: #0F2B47;
-  --accent-on: #FFFFFF;
-  --accent-soft: #EBF1F7;
-  --accent-text: #163A5F;
-  --accent-border: #B5C7DB;
-  --focus-ring: #163A5F;
+  --primary: #A6C8F0;
+  --on-primary: #0D2540;
+  --primary-container: #1E3E62;
+  --on-primary-container: #D3E4FA;
 
-  /* Gazette Seal Accent (Masthead & Active Workspace Rule ONLY) */
-  --seal-accent: #8A3324;
-  --seal-soft: #F9EFECEB;
-  --seal-border: #DFC3BC;
+  --outline: #4B5565;
+  --outline-variant: #2D3542;
 
-  /* Compatibility aliases */
+  /* Muted Terracotta — focal civic seal ONLY */
+  --seal: #D48472;
+  --seal-container: rgba(212, 132, 114, 0.16);
+  --on-seal-container: #F2CFC6;
+
+  /* Calm, Color-Blind-Safe Legal & Status Tones (Zero Alarming Red) */
+  --status-resolved-bg: rgba(77, 182, 165, 0.16);
+  --status-resolved-fg: #84D4C6;
+  --status-resolved-border: rgba(132, 212, 198, 0.34);
+
+  --status-process-bg: rgba(148, 163, 184, 0.15);
+  --status-process-fg: #CBD5E1;
+  --status-process-border: rgba(148, 163, 184, 0.32);
+
+  --status-trial-bg: rgba(226, 179, 86, 0.16);
+  --status-trial-fg: #EAC373;
+  --status-trial-border: rgba(234, 195, 115, 0.36);
+
+  --status-convicted-bg: rgba(178, 152, 212, 0.17);
+  --status-convicted-fg: #CFC0E6;
+  --status-convicted-border: rgba(207, 192, 230, 0.36);
+
+  /* Restrained non-partisan chart tones */
+  --chart-1: #D49164;
+  --chart-2: #6DA8C9;
+  --chart-3: #6BB8A8;
+  --chart-4: #A69CC7;
+  --chart-5: #8E98A7;
+  --chart-6: #D4B46A;
+
+  /* State layers & ripples */
+  --m3-state-hover: rgba(240, 239, 234, 0.08);
+  --m3-state-focus: rgba(166, 200, 240, 0.14);
+  --m3-state-press: rgba(240, 239, 234, 0.14);
+  --m3-ripple-color: rgba(166, 200, 240, 0.24);
+  --m3-ripple-on-primary: rgba(13, 37, 64, 0.22);
+
+  /* Overlays & Elevations */
+  --scrim: rgba(7, 9, 12, 0.68);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.32), 0 1px 2px rgba(0, 0, 0, 0.24);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.38), 0 2px 6px rgba(0, 0, 0, 0.26);
+  --shadow-lg: 0 16px 38px rgba(0, 0, 0, 0.48), 0 4px 12px rgba(0, 0, 0, 0.3);
+  --shadow-snackbar: 0 6px 20px rgba(0, 0, 0, 0.38);
+
+  /* Compatibility Aliases for Existing Production UI Modules */
+  --bg-canvas: var(--surface-1);
+  --bg-surface: var(--surface-3);
+  --bg-subtle: var(--surface-2);
+  --bg-header: rgba(26, 31, 38, 0.94);
+  --bg-footer: #0D1014;
+
+  --text-primary: var(--on-surface-1);
+  --text-secondary: var(--on-surface-2);
+  --text-muted: var(--on-surface-muted);
+  --border-subtle: var(--outline-variant);
+  --border-strong: var(--outline);
+
+  --accent: var(--primary);
+  --accent-hover: #BDD6F5;
+  --accent-on: var(--on-primary);
+  --accent-soft: var(--primary-container);
+  --accent-text: var(--on-primary-container);
+  --accent-border: rgba(166, 200, 240, 0.32);
+  --focus-ring: var(--primary);
+
+  --seal-accent: var(--seal);
+  --seal-soft: var(--seal-container);
+  --seal-border: rgba(212, 132, 114, 0.36);
+
   --bg: var(--bg-canvas);
   --card-bg: var(--bg-surface);
   --text: var(--text-primary);
   --muted: var(--text-muted);
   --border: var(--border-subtle);
 
-  /* Calm Color-Blind-Safe Status & Legal Taxonomy (Zero Alarming Red) */
-  --verified-bg: #E6F4F1;
-  --verified-text: #0F5146;
-  --verified-border: #99D5C9;
-  --pending-bg: #FEF6E0;
-  --pending-text: #73490B;
-  --pending-border: #E9C774;
+  --verified-bg: var(--status-resolved-bg);
+  --verified-text: var(--status-resolved-fg);
+  --verified-border: var(--status-resolved-border);
+  --pending-bg: var(--status-trial-bg);
+  --pending-text: var(--status-trial-fg);
+  --pending-border: var(--status-trial-border);
 
-  --legal-resolved-bg: #E6F4F1;
-  --legal-resolved-text: #0F5146;
-  --legal-resolved-border: #99D5C9;
-  --legal-process-bg: #EDF1F5;
-  --legal-process-text: #334155;
-  --legal-process-border: #C4CED9;
-  --legal-trial-bg: #FEF6E0;
-  --legal-trial-text: #73490B;
-  --legal-trial-border: #E9C774;
-  --legal-convicted-bg: #F3ECFA;
-  --legal-convicted-text: #552182;
-  --legal-convicted-border: #D2B5ED;
+  --legal-resolved-bg: var(--status-resolved-bg);
+  --legal-resolved-text: var(--status-resolved-fg);
+  --legal-resolved-border: var(--status-resolved-border);
+  --legal-process-bg: var(--status-process-bg);
+  --legal-process-text: var(--status-process-fg);
+  --legal-process-border: var(--status-process-border);
+  --legal-trial-bg: var(--status-trial-bg);
+  --legal-trial-text: var(--status-trial-fg);
+  --legal-trial-border: var(--status-trial-border);
+  --legal-convicted-bg: var(--status-convicted-bg);
+  --legal-convicted-text: var(--status-convicted-fg);
+  --legal-convicted-border: var(--status-convicted-border);
 
-  --error-bg: #FBF1F1;
-  --error-text: #7A2323;
-  --error-border: #E3B6B6;
+  --error-bg: var(--seal-container);
+  --error-text: var(--on-seal-container);
+  --error-border: var(--seal-border);
+}
 
-  /* Typography Scale */
-  --font-sans: 'Inter', 'Noto Sans Gujarati', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Kohinoor Gujarati', 'Kohinoor Devanagari', sans-serif;
-  --text-sm: 0.875rem;   /* 14px */
-  --text-base: 1rem;     /* 16px */
-  --text-lg: 1.25rem;    /* 20px */
-  --text-xl: 1.625rem;   /* 26px */
-  --text-2xl: 2.125rem;  /* 34px */
+/* ---------- Light Theme ---------- */
+[data-theme="light"] {
+  color-scheme: light;
 
-  /* Spacing & Restrained Gazette Radii */
+  --surface-1: #FFFFFF;
+  --surface-2: #F2F4F8;
+  --surface-3: #F7F8FB;
+  --surface-4: #EBEEF4;
+
+  --on-surface-1: #181C22;
+  --on-surface-2: #444C58;
+  --on-surface-muted: #5E6775;
+
+  --primary: #163A5F;
+  --on-primary: #FFFFFF;
+  --primary-container: #D4E3F6;
+  --on-primary-container: #0D2540;
+
+  --outline: #737D8C;
+  --outline-variant: #DCE1E9;
+
+  --seal: #8A3324;
+  --seal-container: #F6EAE7;
+  --on-seal-container: #5C1F14;
+
+  --status-resolved-bg: #E6F4F1;
+  --status-resolved-fg: #0F5146;
+  --status-resolved-border: #99D5C9;
+
+  --status-process-bg: #EDF1F5;
+  --status-process-fg: #334155;
+  --status-process-border: #C4CED9;
+
+  --status-trial-bg: #FEF6E0;
+  --status-trial-fg: #73490B;
+  --status-trial-border: #E9C774;
+
+  --status-convicted-bg: #F3ECFA;
+  --status-convicted-fg: #552182;
+  --status-convicted-border: #D2B5ED;
+
+  --chart-1: #B86939;
+  --chart-2: #2E6F9E;
+  --chart-3: #1F7A6D;
+  --chart-4: #6B5C9E;
+  --chart-5: #5E6775;
+  --chart-6: #9B7421;
+
+  --m3-state-hover: rgba(24, 28, 34, 0.06);
+  --m3-state-focus: rgba(22, 58, 95, 0.12);
+  --m3-state-press: rgba(24, 28, 34, 0.12);
+  --m3-ripple-color: rgba(22, 58, 95, 0.18);
+  --m3-ripple-on-primary: rgba(255, 255, 255, 0.28);
+
+  --scrim: rgba(17, 20, 24, 0.44);
+  --shadow-sm: 0 1px 3px rgba(17, 20, 24, 0.08), 0 1px 2px rgba(17, 20, 24, 0.05);
+  --shadow-md: 0 6px 18px rgba(17, 20, 24, 0.1), 0 2px 6px rgba(17, 20, 24, 0.06);
+  --shadow-lg: 0 16px 38px rgba(17, 20, 24, 0.15), 0 4px 12px rgba(17, 20, 24, 0.08);
+  --shadow-snackbar: 0 6px 20px rgba(0, 0, 0, 0.22);
+
+  --bg-header: rgba(255, 255, 255, 0.92);
+  --bg-footer: #181C22;
+  --accent-hover: #0F2B47;
+  --accent-border: #B2C7DE;
+  --seal-border: #DFC3BC;
+}
+
+/* ---------- Typography, Hybrid Radii, Spacing & Motion ---------- */
+:root {
+  --font-display: 'Plus Jakarta Sans', 'DM Sans', 'Avenir Next', 'Inter', 'Noto Sans Gujarati', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'IBM Plex Sans', 'DM Sans', 'Inter', 'Noto Sans Gujarati', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, 'Kohinoor Gujarati', 'Kohinoor Devanagari', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.2rem;
+  --text-xl: 1.625rem;
+  --text-2xl: clamp(2rem, 4vw, 2.85rem);
+
   --sp-1: 4px;
   --sp-2: 8px;
   --sp-3: 12px;
@@ -153,26 +288,29 @@
   --sp-6: 32px;
   --sp-8: 48px;
   --sp-10: 64px;
-  --radius-sm: 4px;
-  --radius-md: 6px;
-  --radius-lg: 8px;
+
+  /* Desktop (>= 768px): Civic Quiet — calm airy column, soft 24–28px radii */
+  --rail-width: 88px;
+  --bottom-nav-h: 74px;
+  --top-utils-h: 60px;
+  --container-max: 1160px;
+
+  --card-radius: 24px;
+  --card-pad: 26px;
+  --radius-xs: 6px;
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 28px;
   --radius-pill: 9999px;
-  --container-max: 1180px;
 
-  /* Crisp Registry Elevation */
-  --shadow-sm: 0 1px 2px rgba(20, 24, 31, 0.05);
-  --shadow-md: 0 4px 12px rgba(20, 24, 31, 0.08);
-  --shadow-lg: 0 14px 36px rgba(20, 24, 31, 0.16);
-
-  /* Material 3 Motion Tokens */
+  /* M3 Motion */
   --m3-ease-emphasized: cubic-bezier(0.2, 0, 0, 1);
   --m3-ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --m3-ease-accel: cubic-bezier(0.3, 0, 0.8, 0.15);
   --m3-dur-short: 160ms;
-  --m3-dur-medium: 240ms;
+  --m3-dur-medium: 260ms;
   --m3-dur-long: 420ms;
-  --m3-state-hover: rgba(22, 58, 95, 0.07);
-  --m3-state-press: rgba(22, 58, 95, 0.14);
-  --m3-ripple-color: rgba(22, 58, 95, 0.18);
 
   --dur-fast: var(--m3-dur-short);
   --dur-base: var(--m3-dur-medium);
@@ -181,60 +319,20 @@
   --touch-min: 44px;
 }
 
-[data-theme="dark"] {
-  --bg-canvas: #0E1116;
-  --bg-surface: #161B22;
-  --bg-subtle: #1E2530;
-  --bg-header: rgba(18, 23, 30, 0.96);
-  --bg-footer: #090B0E;
+/* Mobile (< 768px): Editorial Civic Ledger — crisper 12–14px radii, tighter editorial rhythm */
+@media (max-width: 767px) {
+  :root {
+    --card-radius: 14px;
+    --card-pad: 16px;
+    --radius-sm: 10px;
+    --radius-md: 12px;
+    --radius-lg: 14px;
+    --radius-xl: 18px;
+  }
+}
 
-  --text-primary: #F0EFEA;
-  --text-secondary: #CBD2DC;
-  --text-muted: #9AA4B2;
-  --border-subtle: #2A323E;
-  --border-strong: #414B5A;
-
-  --accent: #6BA4E0;
-  --accent-hover: #8BB9E8;
-  --accent-on: #091524;
-  --accent-soft: rgba(107, 164, 224, 0.14);
-  --accent-text: #8FC0F0;
-  --accent-border: rgba(107, 164, 224, 0.35);
-  --focus-ring: #8FC0F0;
-
-  --seal-accent: #D48472;
-  --seal-soft: rgba(212, 132, 114, 0.12);
-  --seal-border: rgba(212, 132, 114, 0.35);
-
-  --verified-bg: rgba(45, 212, 191, 0.12);
-  --verified-text: #6EE7D8;
-  --verified-border: rgba(94, 234, 212, 0.32);
-  --pending-bg: rgba(250, 204, 21, 0.12);
-  --pending-text: #FDE047;
-  --pending-border: rgba(250, 204, 21, 0.32);
-
-  --legal-resolved-bg: rgba(45, 212, 191, 0.14);
-  --legal-resolved-text: #6EE7D8;
-  --legal-resolved-border: rgba(94, 234, 212, 0.32);
-  --legal-process-bg: #1E2530;
-  --legal-process-text: #CBD2DC;
-  --legal-process-border: #3B4656;
-  --legal-trial-bg: rgba(250, 204, 21, 0.14);
-  --legal-trial-text: #FDE047;
-  --legal-trial-border: rgba(250, 204, 21, 0.32);
-  --legal-convicted-bg: rgba(192, 132, 252, 0.14);
-  --legal-convicted-text: #E9D5FF;
-  --legal-convicted-border: rgba(216, 180, 254, 0.32);
-
-  --error-bg: rgba(248, 113, 113, 0.12);
-  --error-text: #FCA5A5;
-  --error-border: rgba(248, 113, 113, 0.32);
-
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 16px 36px rgba(0, 0, 0, 0.65);
-
-  --m3-state-hover: rgba(143, 192, 240, 0.1);
-  --m3-state-press: rgba(143, 192, 240, 0.18);
-  --m3-ripple-color: rgba(143, 192, 240, 0.24);
+/* Indic Vertical Clearance (prevents Gujarati / Hindi matra clipping) */
+html[lang="gu"],
+html[lang="hi"] {
+  --indic-lh: 1.62;
 }

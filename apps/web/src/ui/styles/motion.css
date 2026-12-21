@@ -1,8 +1,7 @@
 /* Disciplined Material 3 Motion System:
-   State Layers, Bounded Pointer Ink Ripples, Shared-Axis Workspace Transitions,
-   Drawer Glides & Reduced-Motion Safety */
+   State Layers, Bounded Pointer Ink Ripples, Shared-Axis View Switching,
+   Side-Sheet Glides, Bottom-Sheet Rise & Reduced-Motion Safety */
 
-/* M3 State Layer & Tactile Press */
 .btn-primary,
 .btn-locate,
 .btn-secondary,
@@ -10,29 +9,37 @@
 .btn-compare-toggle,
 .btn-source-pop,
 .btn-view-all-cases,
+.m3-btn,
+.m3-seg-btn,
+.m3-chip,
 .tab-btn,
 .lang-btn,
 .theme-btn,
-.hamburger-btn,
 .icon-close-btn,
 .quick-pick-chip,
 .district-tile,
 .cases-filter-chip,
 .profile-tab-btn,
 .pilot-btn,
+.m3-rail-item,
+.m3-rail-pill,
 .header-nav .nav-item,
-.header-nav .nav-utility,
-.mobile-nav-item {
+.nav-item-pill,
+.mobile-bottom-item,
+.mobile-bottom-pill,
+.mobile-more-item {
   transition:
     background-color var(--m3-dur-short) var(--m3-ease-emphasized),
     color var(--m3-dur-short) var(--m3-ease-emphasized),
     border-color var(--m3-dur-short) var(--m3-ease-emphasized),
+    box-shadow var(--m3-dur-short) var(--m3-ease-emphasized),
     transform 100ms var(--m3-ease-emphasized);
 }
 
 .btn-primary:active,
 .btn-locate:active,
 .btn-secondary:active,
+.m3-btn:active,
 .btn-compare-toggle:active,
 .btn-view-all-cases:active,
 .tab-btn:active,
@@ -50,17 +57,14 @@
   background: var(--m3-ripple-color);
   transform: scale(0);
   pointer-events: none;
-  animation: m3RippleExpand 420ms var(--m3-ease-decel) forwards;
+  animation: m3RippleExpand 440ms var(--m3-ease-decel) forwards;
 }
 .btn-primary .m3-ripple-ink,
 .btn-locate .m3-ripple-ink,
 .btn-view-all-cases .m3-ripple-ink,
-.tab-btn.active .m3-ripple-ink,
-.lang-btn.active .m3-ripple-ink,
-.district-tile.is-selected .m3-ripple-ink {
-  background: rgba(255, 255, 255, 0.28);
+.m3-btn--filled .m3-ripple-ink {
+  background: var(--m3-ripple-on-primary);
 }
-
 @keyframes m3RippleExpand {
   to {
     transform: scale(1);
@@ -68,51 +72,40 @@
   }
 }
 
-/* M3 Shared-Axis Workspace View Transition */
+/* Shared-Axis Workspace View Transition */
 .workspace-view.is-entering {
   animation: m3SharedAxisIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
 }
 @keyframes m3SharedAxisIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* M3 Dossier Drawer & Dialog Entrance */
+/* Dossier Side Sheet & Dialog Entrance */
 .dialog-backdrop.is-drawer-backdrop .profile-sheet {
   animation: m3DrawerSlideIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
 }
 .dialog-backdrop:not(.is-drawer-backdrop) .dialog-sheet {
   animation: m3DialogScaleIn var(--m3-dur-medium) var(--m3-ease-emphasized) both;
 }
+.mobile-more-backdrop:not([hidden]) .mobile-more-sheet {
+  animation: m3BottomSheetUp var(--m3-dur-medium) var(--m3-ease-emphasized) both;
+}
 @keyframes m3DrawerSlideIn {
-  from {
-    opacity: 0;
-    transform: translateX(28px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { transform: translateX(32px); opacity: 0.92; }
+  to { transform: translateX(0); opacity: 1; }
+}
+@keyframes m3BottomSheetUp {
+  from { transform: translateY(32px); opacity: 0.92; }
+  to { transform: translateY(0); opacity: 1; }
 }
 @keyframes m3DialogScaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.97) translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1) translateY(0);
-  }
+  from { opacity: 0; transform: scale(0.96) translateY(8px); }
+  to { opacity: 1; transform: scale(1) translateY(0); }
 }
 @media (max-width: 767px) {
   .dialog-backdrop.is-drawer-backdrop .profile-sheet {
-    animation-name: m3DialogScaleIn;
+    animation-name: m3BottomSheetUp;
   }
 }
 
@@ -121,19 +114,13 @@
   animation: m3PopoverIn var(--m3-dur-short) var(--m3-ease-decel) both;
 }
 @keyframes m3PopoverIn {
-  from {
-    opacity: 0;
-    transform: translateY(4px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Skeleton Loading Shimmer */
+/* Skeleton Shimmer */
 .skeleton {
-  background: linear-gradient(90deg, var(--bg-subtle) 25%, var(--border-subtle) 50%, var(--bg-subtle) 75%);
+  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-4) 50%, var(--surface-2) 75%);
   background-size: 200% 100%;
   border-radius: var(--radius-sm);
   animation: ccShimmer 1.4s infinite linear;
@@ -143,7 +130,7 @@
   100% { background-position: -200% 0; }
 }
 
-/* Respect Reduced Motion Strictly */
+/* Strict Reduced-Motion Guard */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {

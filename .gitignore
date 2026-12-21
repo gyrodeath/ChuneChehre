@@ -13,3 +13,5 @@ coverage
 .terraform
 *.tfstate
 *.tfstate.backup
+.agents/
+design-exploration/
